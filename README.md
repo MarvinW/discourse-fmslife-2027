@@ -7,7 +7,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : chaque sujet es
 - `scss/listes.scss` : listes de sujets, épinglés en tuiles, catégories
 - `scss/sujet.scss` : titre du sujet et messages
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre, éditeur
-- `scss/mobile.scss` : adaptations mobiles
+- `scss/adaptations-mobiles.scss` : adaptations mobiles
 
 Palettes fournies : **2027 Nuit** et **2027 Jour**. Toutes les couleurs du thème dérivent de la palette choisie.
 
