@@ -1,0 +1,42 @@
+/* Mobile : mêmes cartes, marges resserrées */
+.d-header {
+  height: 68px;
+}
+
+.d-header > .wrap > .contents {
+  height: 52px;
+  margin-top: 8px;
+  padding-inline: 12px 6px;
+}
+
+.topic-list,
+.topic-list .topic-list-body {
+  display: block;
+  border: 0;
+}
+
+.topic-list .topic-list-item {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.topic-list .topic-list-item > .topic-list-data {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 14px;
+  border: 0;
+}
+
+.topic-post .post__body {
+  padding: 14px;
+}
+
+.welcome-banner {
+  background-image: none;
+}
+
+.topic-post .topic-avatar {
+  margin: 8px 8px 0 10px;
+}

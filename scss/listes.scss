@@ -1,0 +1,209 @@
+/* Listes de sujets.
+   La lumière de catégorie est dessinée par ::before de l'étiquette de catégorie, étirée sur
+   toute la carte : c'est l'étiquette qui porte la couleur (--category-badge-color), donc une
+   nouvelle catégorie est prise en compte sans toucher au thème. */
+.topic-list .topic-list-item {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: 0;
+  border-radius: var(--n-r);
+  background: var(--n-carte);
+}
+
+/* Discourse positionne l'étiquette : sans ceci la lumière y resterait enfermée */
+.topic-list .badge-category__wrapper,
+.topic-list .topic-item-stats {
+  position: static;
+}
+
+.topic-list .badge-category__wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(46% 230% at 0% 50%, var(--category-badge-color), transparent);
+  opacity: var(--n-lumiere);
+  transition: opacity 0.25s;
+}
+
+.topic-list .topic-list-item:hover .badge-category__wrapper::before,
+.topic-list .topic-list-item:focus-within .badge-category__wrapper::before {
+  opacity: var(--n-lumiere-forte);
+}
+
+.topic-list .topic-list-item .title {
+  color: var(--primary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.topic-list .topic-list-item.visited .title:not(.badge) {
+  color: var(--n-doux);
+}
+
+.topic-list .link-bottom-line,
+.topic-list .discourse-tag,
+.topic-list .topic-excerpt,
+.topic-list .num a,
+.topic-list .num.activity a,
+.topic-list .num .number {
+  color: var(--n-doux);
+}
+
+.topic-list .num.posts .number {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.topic-list .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-category.--style-square::before {
+  border-radius: 50%;
+}
+
+.badge-notification.new-posts,
+.badge-notification.unread-posts {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+/* Ordinateur : grille à deux colonnes, les épinglés en tuiles */
+@media (min-width: 768px) {
+  .desktop-view .topic-list {
+    display: block;
+    border: 0;
+  }
+
+  .desktop-view .topic-list-header,
+  .desktop-view .topic-list-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    border: 0;
+  }
+
+  .desktop-view .topic-list-header > tr,
+  .desktop-view .topic-list-body > tr {
+    grid-column: 1 / -1;
+  }
+
+  .desktop-view .topic-list-header > tr,
+  .desktop-view .topic-list-body > .topic-list-item {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline: 20px 12px;
+  }
+
+  .desktop-view .topic-list-header > tr:has(> .bulk-select),
+  .desktop-view .topic-list-body > .topic-list-item:has(> .bulk-select) {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .desktop-view .topic-list tr > .topic-list-data {
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    padding: 14px 0;
+    border: 0;
+  }
+
+  .desktop-view .topic-list-header tr > .topic-list-data {
+    padding-block: 6px;
+    color: var(--n-doux);
+  }
+
+  .desktop-view .topic-list tr > .posters {
+    width: 152px;
+  }
+
+  .desktop-view .topic-list tr > .num {
+    width: 84px;
+    text-align: center;
+  }
+
+  .desktop-view .topic-list-item > .posters {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    height: auto;
+    justify-content: flex-end;
+  }
+
+  .desktop-view .topic-list-item > .posters > a {
+    margin: 0 0 0 -7px;
+  }
+
+  .desktop-view .topic-list-item > .posters .avatar {
+    box-shadow: 0 0 0 2px var(--n-carte);
+  }
+}
+
+@media (min-width: 1000px) {
+  .desktop-view .topic-list-body > .topic-list-item.pinned {
+    grid-column: auto;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-rows: 1fr auto;
+    min-height: 160px;
+    padding: 10px 12px 6px 22px;
+    border-radius: var(--n-r-grand);
+  }
+
+  .desktop-view .topic-list-body > .topic-list-item.pinned > .main-link {
+    grid-column: 1 / -1;
+    align-self: start;
+    padding-right: 10px;
+  }
+
+  .desktop-view .topic-list-body > .topic-list-item.pinned > .posters {
+    justify-content: flex-start;
+    width: auto;
+    padding-left: 7px;
+  }
+
+  /* le pack retire la colonne des auteurs : le nombre de réponses s'aligne alors sur le titre */
+  .desktop-view .topic-list-body > .topic-list-item.pinned > .main-link + .posts {
+    text-align: left;
+  }
+
+  .desktop-view .topic-list-body > .topic-list-item.pinned .title {
+    font-size: 1.35em;
+    line-height: 1.2;
+  }
+
+  .desktop-view .topic-list-body > .topic-list-item.pinned .topic-excerpt {
+    margin-top: 8px;
+  }
+
+  .desktop-view .topic-list-body > .topic-list-item.pinned .badge-category__wrapper::before {
+    background: radial-gradient(110% 130% at 0% 0%, var(--category-badge-color), transparent);
+    opacity: var(--n-lumiere-forte);
+  }
+
+  /* dernier épinglé d'un nombre impair : toute la largeur, sans trou à côté */
+  .desktop-view .topic-list-body > .topic-list-item.pinned:nth-child(odd):not(:has(+ .pinned)) {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+/* Page des catégories */
+.category-boxes .category-box,
+.category-boxes-with-topics .category-box {
+  border: 0;
+  border-radius: var(--n-r-grand);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--category-badge-color, var(--tertiary)) var(--n-lumiere-forte), var(--n-carte)), var(--n-carte) 85%);
+}
+
+.category-list tbody tr {
+  border-color: var(--n-trait);
+}

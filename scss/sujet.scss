@@ -1,0 +1,115 @@
+/* Titre du sujet, éclairé par sa catégorie comme dans la liste */
+#topic-title {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: var(--n-r-grand);
+  background: var(--n-carte);
+}
+
+#topic-title .badge-category__wrapper {
+  position: static;
+}
+
+#topic-title .badge-category__wrapper:last-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(75% 220% at 0% 0%, var(--category-badge-color), transparent);
+  opacity: var(--n-lumiere-forte);
+}
+
+#topic-title h1 {
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+#topic-title .discourse-tag {
+  color: var(--n-doux);
+}
+
+.topic-post {
+  margin-bottom: 10px;
+}
+
+/* Messages. Pas de !important ici : les habillages de récits du pack doivent pouvoir passer. */
+.topic-post .post__body {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--n-r-grand);
+  padding: 18px 24px 12px;
+  background: var(--n-carte);
+}
+
+.topic-post .topic-avatar {
+  margin-right: 12px;
+  border: 0;
+}
+
+.topic-post .names .username a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.topic-post.topic-owner .names .username a {
+  color: var(--tertiary);
+}
+
+.cooked {
+  line-height: 1.65;
+}
+
+.cooked img:not(.emoji, .avatar, .thumbnail) {
+  border-radius: 12px;
+}
+
+.cooked blockquote,
+.cooked aside.quote .title,
+.cooked aside.onebox,
+.cooked pre code {
+  border: 0;
+  background: var(--n-carte-haute);
+}
+
+.cooked aside.onebox,
+.cooked pre code {
+  border-radius: var(--n-r);
+}
+
+.cooked blockquote {
+  border-radius: var(--n-r);
+}
+
+.cooked aside.quote .title {
+  border-radius: var(--n-r) var(--n-r) 0 0;
+}
+
+.cooked aside.quote blockquote {
+  border-radius: 0 0 var(--n-r) var(--n-r);
+}
+
+.topic-map {
+  border: 0;
+  border-radius: var(--n-r);
+}
+
+.topic-timeline .timeline-scrollarea {
+  border-left-color: var(--n-trait);
+}
+
+.topic-timeline .timeline-handle {
+  border-radius: 999px;
+  background: var(--tertiary);
+}
+
+.small-action {
+  border: 0;
+}

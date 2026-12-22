@@ -1,0 +1,36 @@
+/* Tout ce qui s'ouvre par-dessus la page */
+.menu-panel,
+.fk-d-menu__inner-content,
+.select-kit .select-kit-body,
+.d-modal__container,
+.user-card .card-content,
+.group-card .card-content,
+.autocomplete {
+  border: 1px solid var(--n-trait);
+  border-radius: var(--n-r-grand);
+  background: var(--n-carte);
+  box-shadow: var(--n-ombre);
+}
+
+.select-kit .select-kit-body,
+.fk-d-menu__inner-content,
+.autocomplete {
+  border-radius: var(--n-r);
+}
+
+.select-kit .select-kit-row.is-highlighted,
+.select-kit .select-kit-row:hover {
+  background: var(--n-carte-haute);
+}
+
+#reply-control.open {
+  border: 1px solid var(--n-trait);
+  border-bottom: 0;
+  border-radius: var(--n-r-grand) var(--n-r-grand) 0 0;
+  background: var(--n-carte);
+  box-shadow: var(--n-ombre);
+}
+
+.alert {
+  border-radius: var(--n-r);
+}

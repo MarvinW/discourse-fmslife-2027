@@ -1,0 +1,43 @@
+{
+  "name": "FMSLife 2027",
+  "component": false,
+  "license_url": null,
+  "about_url": null,
+  "authors": "FMSLife",
+  "theme_version": "0.1.0",
+  "minimum_discourse_version": null,
+  "maximum_discourse_version": null,
+  "assets": {},
+  "color_schemes": {
+    "2027 Nuit": {
+      "primary": "e6efec",
+      "secondary": "101a1b",
+      "tertiary": "ff7452",
+      "quaternary": "ff7452",
+      "header_background": "182526",
+      "header_primary": "e6efec",
+      "highlight": "f2c14e",
+      "selected": "26393a",
+      "hover": "1f2f30",
+      "danger": "f2545b",
+      "success": "4cc38a",
+      "love": "ff5d73"
+    },
+    "2027 Jour": {
+      "primary": "142322",
+      "secondary": "ffffff",
+      "tertiary": "bf3a18",
+      "quaternary": "bf3a18",
+      "header_background": "ffffff",
+      "header_primary": "142322",
+      "highlight": "f2c14e",
+      "selected": "dfe8e5",
+      "hover": "eaf0ee",
+      "danger": "c4262e",
+      "success": "1b7f50",
+      "love": "d92b48"
+    }
+  },
+  "modifiers": {},
+  "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966"
+}

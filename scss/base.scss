@@ -1,0 +1,101 @@
+/* Réglages du thème. Tout part de la palette Discourse choisie : changer la palette suffit
+   à recolorer le skin. */
+body {
+  --n-fond: var(--secondary);
+  --n-carte: color-mix(in srgb, var(--primary) 6%, var(--secondary));
+  --n-carte-haute: color-mix(in srgb, var(--primary) 11%, var(--secondary));
+  --n-trait: color-mix(in srgb, var(--primary) 12%, transparent);
+  --n-doux: color-mix(in srgb, var(--primary) 72%, var(--secondary));
+  --n-lumiere: 38%;
+  --n-lumiere-forte: 62%;
+  --n-ombre: 0 18px 50px rgb(0 0 0 / 0.38);
+  --n-r: 16px;
+  --n-r-grand: 24px;
+  --n-vif: cubic-bezier(0.2, 0.9, 0.25, 1);
+
+  --d-border-radius: 12px;
+  --d-border-radius-large: var(--n-r-grand);
+  --d-button-border-radius: 999px;
+  --d-input-border-radius: 14px;
+  --d-nav-pill-border-radius: 999px;
+  --d-tag-border-radius: 999px;
+  --d-sidebar-background: var(--n-carte);
+  --d-sidebar-border-color: transparent;
+  --d-sidebar-section-border-color: var(--n-trait);
+  --d-sidebar-row-height: 2.3em;
+  --d-sidebar-highlight-background: var(--n-carte-haute);
+  --d-sidebar-active-background: var(--primary);
+  --d-sidebar-active-color: var(--secondary);
+  --d-sidebar-active-icon-color: var(--secondary);
+  --d-content-background: transparent;
+
+  isolation: isolate;
+  background-color: var(--n-fond);
+}
+
+/* Palette claire : fond teinté, cartes blanches */
+@container style(--scheme-type: light) {
+  body {
+    --n-fond: color-mix(in srgb, var(--primary) 8%, var(--secondary));
+    --n-carte: var(--secondary);
+    --n-carte-haute: color-mix(in srgb, var(--primary) 7%, var(--secondary));
+    --n-lumiere: 24%;
+    --n-lumiere-forte: 42%;
+    --n-ombre: 0 18px 50px rgb(20 35 34 / 0.16);
+  }
+}
+
+/* Image de fond réglée dans la catégorie : on la garde, voilée, pour que la page reste lisible */
+body[class*="category-"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--n-fond) 86%, transparent);
+}
+
+::selection {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+.btn {
+  transition: background-color 0.18s, color 0.18s, transform 0.25s var(--n-vif);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-default {
+  background: var(--n-carte-haute);
+}
+
+.btn-primary {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+.btn-primary .d-icon {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .topic-list .topic-list-item,
+  .topic-list .badge-category__wrapper::before {
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
