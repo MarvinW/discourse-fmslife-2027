@@ -14,6 +14,8 @@ body {
   --n-carte: color-mix(in srgb, var(--primary) 4%, var(--secondary));
   --n-carte-haute: color-mix(in srgb, var(--primary) 9%, var(--secondary));
   --n-trait: color-mix(in srgb, var(--primary) 12%, transparent);
+  /* Contour des messages : plus marqué que les simples traits */
+  --n-contour: color-mix(in srgb, var(--primary) 26%, transparent);
   --n-doux: color-mix(in srgb, var(--primary) 72%, var(--secondary));
   --n-logo: #f3f277;
   --n-lumiere: 38%;

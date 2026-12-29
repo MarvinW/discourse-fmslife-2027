@@ -155,6 +155,7 @@ body.signup-page .signup-body p {
   box-sizing: border-box;
   width: 100%;
   padding: 20px 24px 12px;
+  border: 1px solid var(--n-contour);
   border-radius: var(--n-r-grand);
   background: var(--n-carte);
 }
@@ -224,7 +225,7 @@ body.signup-page .signup-body p {
 }
 
 /* Les cartes se suffisent : plus de traits de séparation entre les messages */
-.topic-post :is(article, .post__row, .post__body),
+.topic-post :is(article, .post__body),
 .topic-area > .posts-wrapper,
 #topic-footer-buttons {
   border-top: 0;
@@ -245,4 +246,18 @@ body.signup-page .signup-body p {
 
 .cooked img.fms-pleine {
   height: auto;
+}
+
+/* Répondre, notifications : dans la carte (Discourse les pose par-dessus son bord) */
+.desktop-view .timeline-container:not(.timeline-fullscreen) .topic-timeline {
+  border: 1px solid var(--n-contour);
+
+  .timeline-footer-controls {
+    position: static;
+    margin-top: 16px;
+  }
+
+  .timeline-footer-controls:not(:has(> *)) {
+    display: none;
+  }
 }
