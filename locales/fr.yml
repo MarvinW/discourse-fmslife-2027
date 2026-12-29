@@ -41,6 +41,7 @@ fr:
     profil: "Profil"
     connexion: "Connexion"
   recit:
+    episode: "Épisode suivant"
     vues: "Affichage du récit"
     complet: "Récit et commentaires"
     lecture: "Mode lecture"

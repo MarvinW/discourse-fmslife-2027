@@ -6,6 +6,7 @@ import { i18n } from "discourse-i18n";
 import FmsBarre from "../components/fms-barre";
 import FmsBandeau from "../components/fms-bandeau";
 import FmsChapitres from "../components/fms-chapitres";
+import FmsDebutEpisode from "../components/fms-debut-episode";
 import FmsInscription from "../components/fms-inscription";
 import FmsLiensEntete from "../components/fms-liens-entete";
 import FmsMeta from "../components/fms-meta";
@@ -18,6 +19,7 @@ import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
+import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
 
 const AuteurEntete = <template>
@@ -64,6 +66,9 @@ export default apiInitializer((api) => {
     estEpisode(context.post) ? [...value, "fms-episode"] : value
   );
 
+  api.decorateCookedElement(etendreImages, { onlyStream: true });
+
+  api.renderBeforeWrapperOutlet("post-article", FmsDebutEpisode);
   api.renderInOutlet("before-header-panel", FmsLiensEntete);
   api.renderInOutlet("below-footer", FmsBarre);
   api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);

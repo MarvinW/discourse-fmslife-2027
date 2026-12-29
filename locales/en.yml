@@ -41,6 +41,7 @@ en:
     profil: "Profile"
     connexion: "Log in"
   recit:
+    episode: "Next episode"
     vues: "Story display"
     complet: "Story and comments"
     lecture: "Reading mode"

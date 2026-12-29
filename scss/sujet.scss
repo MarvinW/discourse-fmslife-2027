@@ -235,3 +235,14 @@ body.signup-page .signup-body p {
   width: 100%;
   max-width: none;
 }
+
+/* Grandes images repérées par lib/images.js : elles suivent la largeur du message */
+.cooked .fms-pleine {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cooked img.fms-pleine {
+  height: auto;
+}

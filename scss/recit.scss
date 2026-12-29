@@ -255,8 +255,38 @@ body.fms-lecture {
     float: none;
   }
 
-  .topic-post + .topic-post {
-    margin-top: 48px;
+  .fms-debut-episode {
+    display: flex;
+  }
+
+  .topic-post.topic-owner.fms-episode {
+    margin-block: 0;
+  }
+}
+
+/* Entre deux épisodes, en mode lecture : un grand blanc, un trait, la date */
+.fms-debut-episode {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin: 120px 0 56px;
+  color: var(--n-doux);
+  font-size: 15px;
+
+  b {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--n-carte-haute);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
   }
 }
 
@@ -282,10 +312,43 @@ body.fms-recit .signup-cta {
     margin-inline: auto;
   }
 
-  #topic-title .title-wrapper,
-  .fms-recit-auteur,
   .fms-appel {
     max-width: none;
+  }
+
+  /* Le sommaire se range dans la marge, à gauche du texte ; sans place, il s'efface */
+  .container.posts {
+    position: relative;
+  }
+
+  .topic-navigation {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    box-sizing: border-box;
+    width: min(19vw, 300px);
+    height: 100%;
+    margin: 0;
+    padding-right: 36px;
+  }
+
+  /* Sans boîte propre, le sommaire peut suivre la lecture sur toute la hauteur */
+  .topic-navigation-outlet {
+    display: contents;
+  }
+
+  .fms-chapitres {
+    position: sticky;
+    top: calc(var(--header-offset, 60px) + 28px);
+    max-height: calc(100vh - var(--header-offset, 60px) - 56px);
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1249px) {
+  .desktop-view body.fms-lecture .topic-navigation {
+    display: none;
   }
 }
 
@@ -294,15 +357,5 @@ body.fms-recit .signup-cta {
   .topic-post.topic-owner.fms-episode .cooked {
     font-size: clamp(18px, 1.02vw, 21px);
     line-height: 1.75;
-  }
-
-  /* 690 et 910 px : largeur maximale donnée par le forum aux grandes images. Elles suivent la colonne */
-  .cooked :is(.lightbox-wrapper, .lightbox):not(.d-image-grid *):has(img:is([width="690"], [width="910"])) {
-    display: block;
-  }
-
-  .cooked img:is([width="690"], [width="910"]):not(.d-image-grid *) {
-    width: 100%;
-    height: auto;
   }
 }
