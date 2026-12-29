@@ -139,3 +139,208 @@
 .topic-post .topic-avatar {
   margin: 8px 8px 0 10px;
 }
+
+/* Barre de navigation, à portée de pouce */
+.fms-barre {
+  position: fixed;
+  z-index: 300;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--n-trait);
+  background: var(--n-carte);
+}
+
+.fms-barre__lien {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0;
+  color: var(--n-doux);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fms-barre__lien .d-icon {
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.fms-barre__lien[aria-current] {
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+.fms-avec-barre #main-outlet-wrapper {
+  padding-bottom: 84px;
+}
+
+.fms-avec-barre #topic-progress-wrapper {
+  bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Catégories en images : une ligne compacte par sujet */
+.topic-list.topic-thumbnails-grid .topic-list-body {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 18px;
+}
+
+.topic-list.topic-thumbnails-grid .topic-list-item {
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+}
+
+.topic-list.topic-thumbnails-grid .topic-list-thumbnail {
+  flex: none;
+  width: 120px;
+  border-radius: 10px;
+}
+
+.topic-list.topic-thumbnails-grid .main-link {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Accueil, catégories et inscription */
+.fms-accueil {
+  gap: 32px;
+  padding-bottom: 16px;
+}
+
+.fms-accueil__tete,
+.fms-deux,
+.fms-categories,
+body.signup-page .signup-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fms-accueil__tete {
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.fms-accueil .fms-accueil__intro {
+  margin: 12px 0 18px;
+  font-size: 16px;
+}
+
+.fms-accueil__actions .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.fms-portes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fms-porte {
+  gap: 10px;
+  font-size: 15px;
+}
+
+.fms-porte img {
+  width: 46px;
+  height: 46px;
+}
+
+.fms-porte small {
+  font-size: 13px;
+}
+
+.fms-section {
+  margin-bottom: 12px;
+}
+
+.fms-section h2 {
+  font-size: 20px;
+}
+
+.fms-vignettes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.fms-vignette {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: center;
+}
+
+.fms-vignette img {
+  grid-row: 1 / span 2;
+  border-radius: 10px;
+}
+
+.fms-vignette h3 {
+  align-self: end;
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.fms-vignette .fms-doux {
+  align-self: start;
+}
+
+.fms-sujet {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+}
+
+body.signup-page .signup-body {
+  gap: 0;
+  padding: 16px 0;
+}
+
+body.signup-page .create-account-before-modal-body-outlet {
+  grid-row: auto;
+  margin-bottom: 24px;
+}
+
+body.signup-page .fms-inscription {
+  margin-bottom: 28px;
+}
+
+body.signup-page :is(.login-left-side, .login-right-side) {
+  grid-column: 1;
+  padding: 20px 16px;
+}
+
+/* Récit */
+.fms-onglets {
+  margin-bottom: 16px;
+}
+
+body.fms-recit .topic-post.topic-owner .cooked {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.fms-chapitres {
+  display: none;
+}
+
+/* Méta des listes : une seule taille, pour tenir sur une ligne */
+.topic-list .topic-item-metadata.right,
+.topic-list.topic-thumbnails-grid .link-bottom-line,
+.fms-sujet__bas {
+  gap: 2px 10px;
+  font-size: 13px;
+}
+
+.topic-list :is(.topic-item-metadata, .link-bottom-line) :is(.fms-meta, .fms-reponses) {
+  font-size: 13px;
+}
+
+.topic-list.topic-thumbnails-grid .main-link .title {
+  font-size: 16px;
+}

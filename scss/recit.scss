@@ -1,0 +1,248 @@
+/* Page d'un récit : le titre sans cadre, une colonne de lecture, les commentaires en retrait */
+.fms-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 28px;
+
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--n-doux);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--n-carte);
+    color: var(--primary);
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--secondary);
+    font-weight: 600;
+  }
+}
+
+.fms-recit-haut {
+  padding-top: 12px;
+}
+
+body.fms-recit {
+  #topic-title {
+    margin: 12px 0 24px;
+    padding: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  #topic-title .title-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  #topic-title h1 {
+    margin-bottom: 18px;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+
+  /* Le récit : du texte posé sur le fond, à la bonne largeur */
+  .topic-post.topic-owner .post__body {
+    padding: 18px 0 12px;
+    background: none;
+  }
+
+  .topic-post.topic-owner .cooked {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  /* Les commentaires : une surface plus discrète */
+  .topic-post:not(.topic-owner) .post__body {
+    padding: 16px 20px 10px;
+    border-radius: 14px;
+    background: var(--n-carte);
+  }
+
+  .topic-post:not(.topic-owner) .cooked {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.fms-recit-auteur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 680px;
+  font-size: 15px;
+
+  .avatar {
+    display: block;
+    width: 36px;
+    height: 36px;
+  }
+
+  b {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .discourse-tags {
+    display: inline-flex;
+    font-size: inherit;
+  }
+}
+
+.fms-recit-auteur__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--n-doux);
+  font-size: 14px;
+
+  .discourse-tag {
+    color: inherit;
+  }
+}
+
+.fms-suivre.btn {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 20px;
+  border-radius: 12px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fms-chapitres {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  font-size: 15px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  a {
+    display: block;
+    padding: 8px 0 8px 16px;
+    border-left: 2px solid var(--n-trait);
+    color: var(--n-doux);
+    line-height: 1.35;
+  }
+
+  a:hover {
+    border-color: var(--tertiary);
+    color: var(--primary);
+  }
+}
+
+.fms-appel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 760px;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--n-carte-haute);
+
+  b {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  span span {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  .btn {
+    min-height: 44px;
+    font-weight: 600;
+  }
+}
+
+/* Mode lecture : il ne reste que le texte de l'auteur */
+body.fms-lecture {
+  .sidebar-wrapper,
+  .topic-post:not(.topic-owner),
+  .topic-post:not(.fms-episode),
+  .gap,
+  .topic-owner .topic-avatar,
+  .topic-owner .topic-meta-data,
+  .topic-map,
+  #topic-progress-wrapper,
+  .small-action,
+  .topic-timeline,
+  .more-topics__container,
+  .post__menu-area,
+  .post-menu-area,
+  .post-links-container,
+  .posts-filtered-notice,
+  .time-gap {
+    display: none;
+  }
+
+  .topic-owner .post__body {
+    width: 100%;
+    max-width: none;
+  }
+
+  .container.posts {
+    display: block;
+  }
+
+  .topic-owner .post__body,
+  .topic-owner .topic-body {
+    float: none;
+  }
+
+  .topic-post + .topic-post {
+    margin-top: 48px;
+  }
+}
+
+/* Déjà écrits en toutes lettres à côté du titre (même règle que dans la liste) */
+:is(body.fms-recit #topic-title h1, body.fms-recit .d-header .topic-link) .emoji:is([title^="story" i], [title="intro" i], [title^="s1" i], [title^="s2" i], [title^="s3" i], [title^="s4" i], [title^="s5" i], [title^="s6" i], [title^="s7" i], [title^="s8" i], [title^="s9" i]) {
+  display: none;
+}
+
+/* L'invitation de Discourse ferait doublon avec « Suis cette aventure » */
+body.fms-recit .signup-cta {
+  display: none;
+}
+
+/* La colonne se recentre une fois le menu caché (sur téléphone, elle occupe déjà tout l'écran) */
+.desktop-view body.fms-lecture {
+  #main-outlet-wrapper {
+    display: block;
+  }
+
+  #main-outlet {
+    width: 100%;
+    max-width: 724px;
+    margin-inline: auto;
+  }
+}

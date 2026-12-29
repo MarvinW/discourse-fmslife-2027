@@ -1,12 +1,236 @@
+accueil:
+  type: enum
+  default: visiteurs
+  choices:
+    - visiteurs
+    - tout_le_monde
+    - personne
+  description:
+    fr: "Page d'accueil illustrée, à l'adresse principale du forum : pour les visiteurs non connectés, pour tout le monde (pratique pour la relire en étant connecté) ou pour personne."
+    en: "Illustrated home page on the forum root: for logged-out visitors, for everyone, or for nobody."
+menu:
+  type: objects
+  default:
+    - titre: "Jouer à FM27"
+      liens:
+        - nom: "Actualité FM27"
+          url: "/c/fm27/172"
+        - nom: "Challenges"
+          url: "/c/fm27/challenges/174"
+        - nom: "Téléchargements"
+          url: "/c/fm27/mods-box/177"
+        - nom: "Aide"
+          url: "/c/fm27/zone-dassistance/173"
+    - titre: "Lire des récits"
+      liens:
+        - nom: "En cours"
+          url: "/c/story/stories-ouvertes/66"
+        - nom: "Légendaires"
+          url: "/c/story/stories-legendaires/100"
+        - nom: "Terminés"
+          url: "/c/story/stories-terminees/65"
+    - titre: "Progresser"
+      liens:
+        - nom: "Guides"
+          url: "/c/guides-fm/90"
+        - nom: "Tactiques"
+          url: "/c/tactiques/24"
+        - nom: "Jeunes talents"
+          url: "/c/articles/130"
+    - titre: "Discuter"
+      liens:
+        - nom: "Communauté"
+          url: "/c/communaute/16"
+        - nom: "Football"
+          url: "/c/football/7"
+        - nom: "Graphisme"
+          url: "/c/academie-contest/39"
+  schema:
+    name: "rubrique"
+    identifier: titre
+    properties:
+      titre:
+        type: string
+        required: true
+      liens:
+        type: objects
+        schema:
+          name: "lien"
+          identifier: nom
+          properties:
+            nom:
+              type: string
+              required: true
+            url:
+              type: string
+              required: true
+  description:
+    fr: "Menu de gauche, par envie. L'adresse d'une catégorie se termine par son numéro, qui donne sa couleur. Liste vide : le menu habituel de Discourse revient."
+    en: "Left menu. A category address ends with its number, used for its color. Empty list: Discourse's usual menu comes back."
+pastilles:
+  type: objects
+  default:
+    - nom: "Récits"
+      url: "/c/story/25"
+    - nom: "FM27"
+      url: "/c/fm27/172"
+    - nom: "Guides"
+      url: "/c/guides-fm/90"
+    - nom: "Tactiques"
+      url: "/c/tactiques/24"
+    - nom: "Communauté"
+      url: "/c/communaute/16"
+  schema:
+    name: "pastille"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      url:
+        type: string
+        required: true
+  description:
+    fr: "Pastilles de catégories au-dessus de la liste des sujets."
+    en: "Category chips above the topic list."
+portes:
+  type: objects
+  default:
+    - nom: "FM27"
+      texte: "Actus et défis"
+      url: "/c/fm27/172"
+    - nom: "Récits"
+      texte: "Carrières en cours"
+      url: "/c/story/25"
+    - nom: "Guides"
+      texte: "Pour progresser"
+      url: "/c/guides-fm/90"
+    - nom: "Tactiques"
+      texte: "Schémas et aide"
+      url: "/c/tactiques/24"
+    - nom: "Mods"
+      texte: "Logos, updates"
+      url: "/c/fm27/mods-box/177"
+  schema:
+    name: "porte"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      texte:
+        type: string
+      url:
+        type: string
+        required: true
+  description:
+    fr: "Accès rapides de la page d'accueil. L'image est le logo de la catégorie."
+    en: "Home page shortcuts. The picture is the category logo."
+rubriques:
+  type: objects
+  default:
+    - nom: "FM27"
+      texte: "Tout pour ta partie en cours."
+      categories: "172"
+    - nom: "Récits"
+      texte: "Les carrières des membres, saison après saison."
+      categories: "25"
+    - nom: "Guides et jeunes talents"
+      texte: "Comprendre le jeu et dénicher les pépites."
+      categories: "90,130"
+    - nom: "Tactiques"
+      texte: "Partage tes schémas ou demande un avis."
+      categories: "24,36"
+    - nom: "Communauté"
+      texte: "La vie du forum, hors du terrain."
+      categories: "16"
+    - nom: "Football"
+      texte: "Le vrai, celui du week-end."
+      categories: "7"
+    - nom: "Graphisme"
+      texte: "Logos, maillots et bannières."
+      categories: "39"
+    - nom: "FMSLife"
+      texte: "Les nouvelles du site et les interviews."
+      categories: "14"
+  schema:
+    name: "rubrique"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      texte:
+        type: string
+      categories:
+        type: string
+        required: true
+  description:
+    fr: "Page « Toutes les catégories ». Le champ « categories » contient un ou plusieurs numéros séparés par des virgules. Une catégorie oubliée ici s'affiche quand même, à la suite."
+    en: "“All categories” page. “categories” holds one or more ids separated by commas. Categories missing here are still shown, after the others."
+categories_archives:
+  type: list
+  list_type: simple
+  default: "166|160|151|140|134|123|102|50|34|9|42|13"
+  description:
+    fr: "Numéros des catégories rangées sous « Anciens FM », en bas de la page des catégories."
+    en: "Ids of the categories folded under “Older FM” at the bottom of the categories page."
+categorie_recits:
+  type: integer
+  default: 25
+  description:
+    fr: "Numéro de la catégorie des récits : ses sujets ont la page de lecture (auteur, suivre, chapitres, mode lecture)."
+    en: "Id of the stories category: its topics get the reading page."
+accueil_recits:
+  type: string
+  default: "/c/story/stories-ouvertes/66"
+  description:
+    fr: "Accueil : catégorie des récits en cours."
+    en: "Home: category of ongoing stories."
+accueil_une:
+  type: string
+  default: "/c/story/stories-legendaires/100"
+  description:
+    fr: "Accueil : catégorie du récit mis en avant (le plus récemment actif)."
+    en: "Home: category of the featured story (most recently active)."
+accueil_vitrine:
+  type: string
+  default: "/c/fm27/172"
+  description:
+    fr: "Accueil : catégorie des trois grandes vignettes."
+    en: "Home: category of the three large cards."
+accueil_progresser:
+  type: list
+  list_type: simple
+  default: "/c/guides-fm/90|/c/tactiques/24|/c/articles/130"
+  description:
+    fr: "Accueil : catégories de « Pour progresser », un sujet par catégorie."
+    en: "Home: “Get better” categories, one topic each."
+barre_mobile:
+  type: bool
+  default: true
+  description:
+    fr: "Barre de navigation en bas de l'écran, sur téléphone."
+    en: "Bottom navigation bar on phones."
 lien_discord:
   type: string
   default: "https://fmslife.fr/DiscordCommunity"
   description:
-    fr: "Lien « Discord » de l'en-tête. Vide : le lien disparaît."
-    en: "Header “Discord” link. Leave empty to hide it."
+    fr: "Lien « Discord » : dans l'en-tête pour les visiteurs, dans le menu pour les membres. Vide : le lien disparaît."
+    en: "“Discord” link: header for visitors, menu for members. Leave empty to hide it."
 lien_soutien:
   type: string
   default: "https://paypal.me/GrootFMSLife"
   description:
-    fr: "Lien « Soutenir » de l'en-tête. Vide : le lien disparaît."
-    en: "Header “Support us” link. Leave empty to hide it."
+    fr: "Lien « Soutenir » : dans l'en-tête pour les visiteurs, dans le menu pour les membres. Vide : le lien disparaît."
+    en: "“Support us” link: header for visitors, menu for members. Leave empty to hide it."
+lien_achat:
+  type: string
+  default: ""
+  description:
+    fr: "Lien affilié « acheter FM27 » en bas de l'accueil, avec la mention de la commission. Vide : rien n'est affiché."
+    en: "Affiliate link at the bottom of the home page. Leave empty to hide it."
+svg_icons:
+  type: list
+  list_type: compact
+  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments"

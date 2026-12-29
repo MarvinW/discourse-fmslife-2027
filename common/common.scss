@@ -1,7 +1,13 @@
 /* FMSLife 2027 : styles communs (ordinateur + mobile) */
+// Le forum ne fournit Montserrat qu'en 400 et 700 : sans ces graisses, 500 s'affiche en normal
+// et 600 en très gras. (Un @import url() doit rester en tête de feuille de style.)
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap");
+
 @import "base";
 @import "navigation";
 @import "bandeau";
 @import "listes";
 @import "sujet";
 @import "panneaux";
+@import "accueil";
+@import "recit";

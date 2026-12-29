@@ -4,25 +4,38 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 
 ## Ce qu'il fait
 
-- **En-tête** uni avec recherche visible, liens Discord et Soutenir (adresses dans les réglages du thème)
-- **Liste des sujets** : une surface par sujet, auteur à gauche, catégorie, dernier message, réponses et vues
+- **En-tête** uni avec recherche visible : Discord et Soutenir pour les visiteurs, « Nouveau sujet » pour les membres
+- **Menu de gauche** rangé par envie (réglage `menu`). Il remplace les catégories et étiquettes suivies ; menu vide = celui de Discourse
+- **Liste des sujets** : une surface par sujet, auteur à gauche, catégorie, dernier message, réponses et vues, « 2 nouveaux » en toutes lettres
+- **Accueil** à l'adresse principale, pour les visiteurs (réglage `accueil`) : récit à la une, accès rapides, sujets du moment. Tout vient des catégories choisies dans les réglages
+- **Récits** (catégorie `categorie_recits`) : colonne de lecture, auteur, bouton Suivre (surveille le sujet), chapitres, mode lecture
+- **Toutes les catégories** : une carte par thème (réglages `rubriques` et `categories_archives`). Une catégorie oubliée s'ajoute à la suite
+- **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
+- **Barre du bas** sur téléphone (réglage `barre_mobile`)
 - **Saison des récits** : lue dans les émojis du titre (`:s1:`, `:s2:`, `:intro:`…) et affichée en badge. Les titres ne sont pas modifiés
 - **Bannière de catégorie** : reprend l'image de fond et la description réglées dans la catégorie, avec les sous-catégories en pastilles
 
 ## Fichiers
 
-- `settings.yml`, `locales/` : liens de l'en-tête, textes français et anglais
+- `settings.yml`, `locales/` : réglages, textes français et anglais
+- `javascripts/discourse/lib/` : menu, données de l'accueil, saison, épisodes
 - `javascripts/discourse/api-initializers/fms-2027.gjs` : place chaque élément dans la page
-- `javascripts/discourse/components/` : liens d'en-tête, bannière, ligne auteur et date, badge de saison
+- `javascripts/discourse/components/` : un fichier par élément (accueil, catégories, récit, barre du bas…)
 - `scss/base.scss` : réglages (arrondis, largeurs, couleurs dérivées de la palette)
 - `scss/navigation.scss` : en-tête, barre latérale, onglets
 - `scss/bandeau.scss` : bannière de catégorie
 - `scss/listes.scss` : listes de sujets, grille d'images, catégories
 - `scss/sujet.scss` : titre du sujet et messages
+- `scss/recit.scss` : page d'un récit et mode lecture
+- `scss/accueil.scss` : accueil, toutes les catégories, inscription
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre, éditeur
 - `scss/adaptations-mobiles.scss` : adaptations mobiles
 
 Palettes fournies : **2027 Nuit** et **2027 Jour**.
+
+## Mode lecture
+
+Il utilise le filtre par auteur de Discourse, puis masque les courtes réponses de l'auteur (règle dans `lib/episode.js` : premier message, message long, illustré ou titré). Les messages masqués restent visibles dans « Récit et commentaires ».
 
 ## Composants
 

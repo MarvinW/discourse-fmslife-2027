@@ -1,11 +1,24 @@
 import { apiInitializer } from "discourse/lib/api";
 import DUserLink from "discourse/ui-kit/d-user-link";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
+import dNumber from "discourse/ui-kit/helpers/d-number";
 import { i18n } from "discourse-i18n";
+import FmsBarre from "../components/fms-barre";
 import FmsBandeau from "../components/fms-bandeau";
+import FmsChapitres from "../components/fms-chapitres";
+import FmsInscription from "../components/fms-inscription";
 import FmsLiensEntete from "../components/fms-liens-entete";
 import FmsMeta from "../components/fms-meta";
+import FmsNeuf from "../components/fms-neuf";
+import FmsPuces from "../components/fms-puces";
+import FmsRecitAppel from "../components/fms-recit-appel";
+import FmsRecitAuteur from "../components/fms-recit-auteur";
+import FmsRecitHaut from "../components/fms-recit-haut";
 import FmsSaison from "../components/fms-saison";
+import FmsTitrePage from "../components/fms-titre-page";
+import FmsZoneListe from "../components/fms-zone-liste";
+import { estEpisode } from "../lib/episode";
+import installerMenu from "../lib/menu";
 
 const AuteurEntete = <template>
   <th class="topic-list-data fms-auteur" scope="col"><span
@@ -24,6 +37,16 @@ const AuteurCellule = <template>
   </td>
 </template>;
 
+const VideEntete = <template><th class="topic-list-data num"></th></template>;
+
+const ReponsesCellule = <template>
+  <td class="topic-list-data num fms-num"><a href={{@topic.lastPostUrl}}><b>{{dNumber @topic.replyCount}}</b>{{i18n (themePrefix "liste.mot_reponses") count=@topic.replyCount}}</a></td>
+</template>;
+
+const VuesCellule = <template>
+  <td class="topic-list-data num fms-num"><b>{{dNumber @topic.views}}</b>{{i18n (themePrefix "liste.mot_vues") count=@topic.views}}</td>
+</template>;
+
 const AvatarMobile = <template>
   {{#if @outletArgs.topic.creator}}
     <DUserLink @username={{@outletArgs.topic.creator.username}}>{{dAvatar
@@ -34,14 +57,41 @@ const AvatarMobile = <template>
 </template>;
 
 export default apiInitializer((api) => {
+  installerMenu(api);
+
+  // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
+  api.registerValueTransformer("post-class", ({ value, context }) =>
+    estEpisode(context.post) ? [...value, "fms-episode"] : value
+  );
+
   api.renderInOutlet("before-header-panel", FmsLiensEntete);
+  api.renderInOutlet("below-footer", FmsBarre);
+  api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);
+  api.renderInOutlet("discovery-above", FmsPuces);
+  api.renderInOutlet("discovery-list-area", FmsZoneListe);
+  api.renderInOutlet("topic-above-post-stream", FmsRecitHaut);
+  api.renderInOutlet("topic-category-wrapper", FmsRecitAuteur);
+  api.renderInOutlet("topic-navigation", FmsChapitres);
+  api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
+  api.renderInOutlet("create-account-before-modal-body", FmsInscription);
   api.renderInOutlet("above-category-heading", FmsBandeau);
   api.renderInOutlet("topic-list-after-title", FmsSaison);
+  api.renderInOutlet("topic-list-after-badges", FmsNeuf);
   api.renderInOutlet("topic-list-after-category", FmsMeta);
   // Mobile : Discourse retire l'emplacement ci-dessus dans une sous-catégorie, celui-ci est
   // toujours là. Le doublon est masqué dans adaptations-mobiles.scss.
   api.renderInOutlet("topic-list-after-main-link", FmsMeta);
   api.renderInOutlet("topic-list-item-mobile-avatar", AvatarMobile);
+
+  const membre = api.getCurrentUser();
+  if (membre) {
+    api.addNavigationBarItem({
+      name: "fms-mes-sujets",
+      displayName: i18n(themePrefix("liste.mes_recits")),
+      href: `/u/${membre.username_lower ?? membre.username}/activity/topics`,
+      customFilter: (category, args) => !category && !args?.tagId,
+    });
+  }
 
   // Une ligne = l'auteur, le titre, les réponses, les vues. La date passe sous le titre.
   // Les messages privés gardent les colonnes d'origine (les participants y sont utiles).
@@ -53,6 +103,10 @@ export default apiInitializer((api) => {
       }
       colonnes.delete("posters");
       colonnes.delete("activity");
+      colonnes.delete("replies");
+      colonnes.delete("views");
+      colonnes.add("fms-reponses", { header: VideEntete, item: ReponsesCellule });
+      colonnes.add("fms-vues", { header: VideEntete, item: VuesCellule });
       colonnes.add(
         "fms-auteur",
         { header: AuteurEntete, item: AuteurCellule },

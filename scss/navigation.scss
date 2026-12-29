@@ -155,7 +155,7 @@
 
 .sidebar-section-header-text {
   color: var(--n-doux);
-  font-size: var(--font-down-1);
+  font-size: 13px;
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -220,4 +220,93 @@
 /* Vignettes du composant FMSLife_Header_Vignette */
 .HeaderFMSLife__tile {
   border-radius: var(--n-r);
+}
+
+/* Bouton « Nouveau sujet » de l'en-tête : celui de la liste devient inutile */
+.fms-creer.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.d-header .fms-creer .d-icon {
+  color: inherit;
+}
+
+.d-header:has(.fms-creer) ~ * .list-controls #create-topic,
+.desktop-view body:has(.fms-creer) .list-controls .topic-drafts-dropdown,
+.desktop-view body:has(.fms-creer) .list-controls #create-topic {
+  display: none;
+}
+
+/* Menu rangé par envie : il passe avant les liens de Discourse, et remplace les catégories suivies */
+.fms-menu .sidebar-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.fms-menu .sidebar-section-wrapper[data-section-name^="fms-menu"] {
+  order: -1;
+}
+
+.fms-menu .sidebar-section-wrapper:is([data-section-name="categories"], [data-section-name="tags"]) {
+  display: none;
+}
+
+.sidebar-section-link-content-badge {
+  color: var(--tertiary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Titre de la page à gauche, onglets à droite */
+.list-controls:has(.fms-titre-page) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.list-controls:has(.fms-titre-page) > .container {
+  width: auto;
+  margin: 0;
+}
+
+.list-controls:has(.fms-titre-page) .navigation-container {
+  margin: 0;
+}
+
+.fms-titre-page {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Les pastilles remplacent les menus « catégories » et « étiquettes » (gardés sur les pages d'étiquettes) */
+body:is(.navigation-topics, .navigation-category) .list-controls .category-breadcrumb,
+.desktop-view .list-controls .nav-pills > li.nav-item_categories {
+  display: none;
+}
+
+/* Les sections natives restent aux membres (messages, brouillons) ; un visiteur n'en a pas l'usage */
+.fms-menu-visiteur .sidebar-section-wrapper[data-section-name="community"],
+.fms-menu .sidebar-section-wrapper[data-section-name^="fms-menu"] .sidebar-section-header-caret {
+  display: none;
+}
+
+.fms-menu .sidebar-section-wrapper[data-section-name^="fms-menu"] .sidebar-section-header,
+.fms-menu .sidebar-section-wrapper[data-section-name^="fms-menu"] .sidebar-section-link {
+  padding-left: 12px;
+}
+
+/* « Sujets » (la page du logo pour un membre) : placé en bas, il ferait défiler tout le menu à chaque visite */
+.fms-menu:not(.fms-menu-visiteur) .sidebar-section-link-wrapper[data-list-item-name="everything"] {
+  display: none;
 }

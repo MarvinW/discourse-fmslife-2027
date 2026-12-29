@@ -104,7 +104,7 @@
 }
 
 .topic-list .badge-category__name {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .topic-list .badge-category {
@@ -154,10 +154,15 @@
   padding: 2px 9px;
   border-radius: 7px;
   font-size: var(--font-down-1);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   white-space: nowrap;
   vertical-align: 1px;
+}
+
+/* Même ligne de base pour le badge de saison et le nombre de messages non lus */
+.topic-list .topic-post-badges .badge-notification {
+  position: static;
 }
 
 /* Les récits sont en jaune partout sur le forum */
@@ -173,13 +178,17 @@
   color: var(--secondary);
 }
 
-/* Sujet jamais ouvert, sur mobile : Discourse n'écrit rien dans ce badge, il devient un point */
-.topic-list .badge-notification.new-topic:empty {
+/* Sujet jamais ouvert : Discourse laisse ce badge vide (sauf pour les tout nouveaux membres),
+   il devient un point. Le texte « nouveau » reste lu par les lecteurs d'écran (aria-label). */
+.topic-list .topic-post-badges .badge-notification.new-topic {
   width: 9px;
   min-width: 0;
   height: 9px;
+  margin-left: 2px;
   padding: 0;
   border-radius: 50%;
+  font-size: 0;
+  vertical-align: 3px;
 
   &::before {
     content: none;
@@ -194,7 +203,7 @@
 .topic-list .num.views .number {
   color: var(--primary);
   font-size: var(--font-0);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .topic-list .fms-auteur .avatar {
@@ -385,4 +394,64 @@
 
 .category-list tbody tr {
   border-color: var(--n-trait);
+}
+
+/* Nouveautés en toutes lettres : le nombre et le point de Discourse feraient double emploi */
+.fms-neuf {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: var(--tertiary);
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.fms-neuf:hover {
+  color: var(--secondary);
+}
+
+.topic-list .topic-list-item:has(.fms-neuf) .topic-post-badges {
+  display: none;
+}
+
+/* Réponses et vues : le nombre, puis le mot */
+.topic-list .fms-num {
+  color: var(--n-doux);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.topic-list .fms-num a {
+  color: inherit;
+}
+
+.topic-list .fms-num b {
+  display: block;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Plus d'intitulés de colonnes ; la ligne ne reste que pour la sélection multiple (équipe) */
+.desktop-view .topic-list:has(.fms-num) .topic-list-header:not(:has(.bulk-select, .bulk-select-topics)) {
+  display: none;
+}
+
+.desktop-view .topic-list:has(.fms-num) .topic-list-header .topic-list-data > span:not(:has(button)) {
+  visibility: hidden;
+}
+
+/* « En ligne » passe sous la liste */
+#list-area:has(> .online_users_widget) {
+  display: flex;
+  flex-direction: column;
+}
+
+#list-area > .online_users_widget {
+  order: 1;
+  margin-top: 16px;
 }
