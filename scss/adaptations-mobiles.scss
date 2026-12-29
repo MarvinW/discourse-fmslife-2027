@@ -1,12 +1,46 @@
-/* Mobile : mêmes cartes, marges resserrées */
+/* Mobile : mêmes surfaces, marges resserrées */
 .d-header {
-  height: 68px;
+  height: 60px;
 }
 
-.d-header > .wrap > .contents {
-  height: 52px;
-  margin-top: 8px;
-  padding-inline: 12px 6px;
+.d-header .home-logo-wrapper-outlet .title > a {
+  width: 92px;
+  height: 38px;
+}
+
+.d-header .auth-buttons .login-button {
+  background: var(--tertiary);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.d-header .auth-buttons .sign-up-button {
+  display: none;
+}
+
+.fms-bandeau {
+  min-height: 104px;
+  border-radius: 16px;
+}
+
+.fms-bandeau__image {
+  height: 150px;
+}
+
+.fms-bandeau__texte {
+  max-width: 68%;
+  padding: 16px 18px;
+}
+
+/* Les pastilles défilent sur une seule ligne, et non sur trois */
+.fms-pastilles {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fms-pastille {
+  flex: none;
 }
 
 .topic-list,
@@ -17,11 +51,12 @@
 
 .topic-list .topic-list-item {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .topic-list .topic-list-item > .topic-list-data {
-  display: block;
+  display: flex;
+  gap: 12px;
   box-sizing: border-box;
   width: 100%;
   max-width: none;
@@ -29,12 +64,76 @@
   border: 0;
 }
 
-.topic-post .post__body {
-  padding: 14px;
+.topic-list .topic-list-item .pull-left {
+  float: none;
+  flex: none;
 }
 
-.welcome-banner {
-  background-image: none;
+.topic-list .topic-list-item .pull-left .avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.topic-list .topic-item-metadata.right {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-width: 0;
+  margin: 0;
+  color: var(--n-doux);
+  font-size: var(--font-down-1);
+}
+
+.topic-list .topic-item-metadata .main-link {
+  flex: 1 0 100%;
+  width: 100%;
+  float: none;
+  padding: 0;
+  font-size: var(--font-0);
+}
+
+.topic-list .topic-item-metadata .topic-item-stats {
+  display: contents;
+}
+
+.topic-list .topic-item-metadata .topic-item-stats__category-tags {
+  order: -1;
+  margin: 0;
+}
+
+.topic-list .topic-item-metadata .main-link {
+  order: -2;
+}
+
+.topic-list .topic-item-metadata .pull-right {
+  float: none;
+  margin-left: auto;
+}
+
+/* Le nombre de réponses est écrit en toutes lettres sous le titre ; on ne garde ici que les nouveautés */
+.topic-list .topic-item-metadata .pull-right:not(:has(.badge-notification)) {
+  display: none;
+}
+
+.topic-list .topic-excerpt {
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Déjà écrits juste à côté : date, second exemplaire auteur/réponses ; étiquettes retirées faute de place */
+.topic-list .topic-item-metadata:has(.fms-meta) .activity,
+.topic-list .topic-item-stats__category-tags:not(:has(.badge-category)),
+.topic-list .topic-item-stats .fms-meta,
+.topic-list .topic-item-stats .fms-reponses,
+.topic-list .topic-item-stats .discourse-tags {
+  display: none;
+}
+
+.topic-post .post__body {
+  padding: 14px;
 }
 
 .topic-post .topic-avatar {

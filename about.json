@@ -4,21 +4,23 @@
   "license_url": null,
   "about_url": null,
   "authors": "FMSLife",
-  "theme_version": "0.1.0",
+  "theme_version": "0.2.0",
   "minimum_discourse_version": null,
   "maximum_discourse_version": null,
-  "assets": {},
+  "assets": {
+    "logo-fmslife": "assets/logo-fmslife.png"
+  },
   "color_schemes": {
     "2027 Nuit": {
-      "primary": "e6efec",
-      "secondary": "101a1b",
-      "tertiary": "ff7452",
-      "quaternary": "ff7452",
-      "header_background": "182526",
-      "header_primary": "e6efec",
+      "primary": "e8f0ee",
+      "secondary": "0f1718",
+      "tertiary": "ff7d5c",
+      "quaternary": "ff7d5c",
+      "header_background": "0f1718",
+      "header_primary": "e8f0ee",
       "highlight": "f2c14e",
-      "selected": "26393a",
-      "hover": "1f2f30",
+      "selected": "213133",
+      "hover": "1a2627",
       "danger": "f2545b",
       "success": "4cc38a",
       "love": "ff5d73"
@@ -26,8 +28,8 @@
     "2027 Jour": {
       "primary": "142322",
       "secondary": "ffffff",
-      "tertiary": "bf3a18",
-      "quaternary": "bf3a18",
+      "tertiary": "b23412",
+      "quaternary": "b23412",
       "header_background": "ffffff",
       "header_primary": "142322",
       "highlight": "f2c14e",
@@ -39,5 +41,9 @@
     }
   },
   "modifiers": {},
-  "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966"
+  "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966",
+  "theme_site_settings": {
+    "enable_welcome_banner": false,
+    "search_experience": "search_field"
+  }
 }

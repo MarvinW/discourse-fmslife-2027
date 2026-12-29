@@ -1,32 +1,43 @@
 /* Réglages du thème. Tout part de la palette Discourse choisie : changer la palette suffit
    à recolorer le skin. */
+html {
+  --d-max-width: 1376px;
+}
+
 body {
   --n-fond: var(--secondary);
-  --n-carte: color-mix(in srgb, var(--primary) 6%, var(--secondary));
-  --n-carte-haute: color-mix(in srgb, var(--primary) 11%, var(--secondary));
+  --n-carte: color-mix(in srgb, var(--primary) 4%, var(--secondary));
+  --n-carte-haute: color-mix(in srgb, var(--primary) 9%, var(--secondary));
   --n-trait: color-mix(in srgb, var(--primary) 12%, transparent);
   --n-doux: color-mix(in srgb, var(--primary) 72%, var(--secondary));
+  --n-logo: #f3f277;
   --n-lumiere: 38%;
   --n-lumiere-forte: 62%;
   --n-ombre: 0 18px 50px rgb(0 0 0 / 0.38);
   --n-r: 16px;
   --n-r-grand: 24px;
+  /* Texte coloré par catégorie : la teinte est gardée, la clarté est fixée pour rester lisible */
+  --n-ct-l: 0.84;
+  --n-ct-c: 0.12;
   --n-vif: cubic-bezier(0.2, 0.9, 0.25, 1);
 
   --d-border-radius: 12px;
   --d-border-radius-large: var(--n-r-grand);
-  --d-button-border-radius: 999px;
-  --d-input-border-radius: 14px;
-  --d-nav-pill-border-radius: 999px;
-  --d-tag-border-radius: 999px;
-  --d-sidebar-background: var(--n-carte);
+  --d-button-border-radius: 12px;
+  --d-input-border-radius: 12px;
+  --d-nav-pill-border-radius: 10px;
+  --d-tag-border-radius: 7px;
+  --d-sidebar-background: transparent;
   --d-sidebar-border-color: transparent;
+  --d-sidebar-link-color: color-mix(in srgb, var(--primary) 88%, var(--secondary));
+  --d-sidebar-footer-fade: var(--n-fond);
+  --d-sidebar-link-icon-color: var(--n-doux);
   --d-sidebar-section-border-color: var(--n-trait);
   --d-sidebar-row-height: 2.3em;
   --d-sidebar-highlight-background: var(--n-carte-haute);
-  --d-sidebar-active-background: var(--primary);
-  --d-sidebar-active-color: var(--secondary);
-  --d-sidebar-active-icon-color: var(--secondary);
+  --d-sidebar-active-background: var(--n-carte-haute);
+  --d-sidebar-active-color: var(--primary);
+  --d-sidebar-active-icon-color: var(--primary);
   --d-content-background: transparent;
 
   isolation: isolate;
@@ -39,6 +50,9 @@ body {
     --n-fond: color-mix(in srgb, var(--primary) 8%, var(--secondary));
     --n-carte: var(--secondary);
     --n-carte-haute: color-mix(in srgb, var(--primary) 7%, var(--secondary));
+    --n-ct-l: 0.42;
+    --n-ct-c: 0.1;
+    --n-logo: var(--primary);
     --n-lumiere: 24%;
     --n-lumiere-forte: 42%;
     --n-ombre: 0 18px 50px rgb(20 35 34 / 0.16);
@@ -55,6 +69,11 @@ body[class*="category-"]::before {
   height: 100%;
   pointer-events: none;
   background: color-mix(in srgb, var(--n-fond) 86%, transparent);
+}
+
+/* Pages de liste : fond uni, l'image de la catégorie est déjà dans la bannière */
+body.navigation-category::before {
+  background: var(--n-fond);
 }
 
 ::selection {
@@ -90,8 +109,7 @@ body[class*="category-"]::before {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .topic-list .topic-list-item,
-  .topic-list .badge-category__wrapper::before {
+  .topic-list .topic-list-item {
     transition: none;
   }
 

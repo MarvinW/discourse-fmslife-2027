@@ -1,0 +1,17 @@
+fr:
+  entete:
+    discord: "Discord"
+    soutenir: "Soutenir"
+  liste:
+    saison: "Saison %{numero}"
+    intro: "Intro"
+    auteur: "Auteur"
+    reponses:
+      one: "%{count} réponse"
+      other: "%{count} réponses"
+  bandeau:
+    tout: "Tout"
+    sous_categories: "Sous-catégories"
+    sujets:
+      one: "%{count} sujet"
+      other: "%{count} sujets"

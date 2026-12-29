@@ -1,198 +1,377 @@
-/* Listes de sujets.
-   La lumière de catégorie est dessinée par ::before de l'étiquette de catégorie, étirée sur
-   toute la carte : c'est l'étiquette qui porte la couleur (--category-badge-color), donc une
-   nouvelle catégorie est prise en compte sans toucher au thème. */
+/* Listes de sujets : une seule surface par sujet, le titre d'abord, tout le reste en retrait */
 .topic-list .topic-list-item {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
   border: 0;
-  border-radius: var(--n-r);
+  border-radius: 14px;
   background: var(--n-carte);
+  transition: background-color 0.15s;
 }
 
-/* Discourse positionne l'étiquette : sans ceci la lumière y resterait enfermée */
-.topic-list .badge-category__wrapper,
-.topic-list .topic-item-stats {
-  position: static;
+.topic-list .topic-list-item:hover,
+.topic-list .topic-list-item.selected {
+  background: var(--n-carte-haute);
 }
 
-.topic-list .badge-category__wrapper::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(46% 230% at 0% 50%, var(--category-badge-color), transparent);
-  opacity: var(--n-lumiere);
-  transition: opacity 0.25s;
-}
-
-.topic-list .topic-list-item:hover .badge-category__wrapper::before,
-.topic-list .topic-list-item:focus-within .badge-category__wrapper::before {
-  opacity: var(--n-lumiere-forte);
-}
-
-.topic-list .topic-list-item .title {
+.topic-list .topic-list-item .main-link a.title {
+  margin-right: 8px;
+  padding: 0;
   color: var(--primary);
-  font-weight: 500;
+  font-size: var(--font-up-1);
+  font-weight: 600;
+  line-height: 1.35;
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
-.topic-list .topic-list-item.visited .title:not(.badge) {
+.topic-list .topic-list-item.visited .main-link a.title {
+  color: var(--n-doux);
+  font-weight: 500;
+}
+
+.topic-list .topic-statuses .d-icon {
+  color: var(--n-doux);
+  vertical-align: -1px;
+}
+
+/* « En ligne » (Who's online) : de l'air avant la liste */
+#header-list-area {
+  margin-bottom: 10px;
+}
+
+#whos-online > span,
+.category-list :is(th, .value) {
   color: var(--n-doux);
 }
 
+/* Drapeaux et écussons : gardés, à hauteur de texte */
+.topic-list .title .emoji {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+}
+
+/* Émojis « étiquette » : la saison est écrite dans le badge, le reste dans la catégorie.
+   [title^="s1"]… couvre s1 à s120 : aucun autre émoji du forum ne commence par « s » + chiffre. */
+.topic-list .title .emoji {
+  &[title^="story" i],
+  &[title="intro" i],
+  &[title^="s1" i],
+  &[title^="s2" i],
+  &[title^="s3" i],
+  &[title^="s4" i],
+  &[title^="s5" i],
+  &[title^="s6" i],
+  &[title^="s7" i],
+  &[title^="s8" i],
+  &[title^="s9" i],
+  &[title="guide" i],
+  &[title^="article" i],
+  &[title="tactic" i],
+  &[title="guide_fms" i],
+  &[title="news" i],
+  &[title="commu" i],
+  &[title="new_commu" i],
+  &[title="amazon" i],
+  &[title="fmslifebadge" i],
+  &[title^="fm2" i] {
+    display: none;
+  }
+}
+
+/* Ligne sous le titre : catégorie, auteur, date, étiquettes */
 .topic-list .link-bottom-line,
+.topic-list .topic-item-stats__category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  margin-top: 5px;
+  color: var(--n-doux);
+  font-size: var(--font-down-1);
+}
+
 .topic-list .discourse-tag,
 .topic-list .topic-excerpt,
-.topic-list .num a,
-.topic-list .num.activity a,
+.topic-list .topic-excerpt-more,
+.topic-list .fms-meta a,
 .topic-list .num .number {
   color: var(--n-doux);
 }
 
-.topic-list .num.posts .number {
-  color: var(--primary);
+.topic-list .badge-category__name,
+.fms-saison {
+  color: var(--n-doux);
+  color: oklch(from var(--category-badge-color, var(--tertiary)) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+}
+
+.topic-list .badge-category__name {
   font-weight: 600;
+}
+
+.topic-list .badge-category {
+  gap: 9px;
+}
+
+.fms-meta {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.fms-meta__auteur {
+  cursor: pointer;
+}
+
+.fms-meta__auteur::after {
+  content: ",";
+}
+
+.fms-meta a:hover {
+  color: var(--primary);
+}
+
+/* Même repère pour toutes les catégories, y compris celles réglées avec une icône */
+.topic-list .badge-category.--style-icon {
+  > .d-icon {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--category-badge-color);
+    transform: skewX(-18deg);
+  }
+}
+
+/* Badges : la saison en clair, les nouveautés en couleur d'accent. Rien d'autre. */
+.fms-saison,
+.topic-list .badge-notification {
+  display: inline-block;
+  height: auto;
+  margin: 0 8px 0 0;
+  padding: 2px 9px;
+  border-radius: 7px;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* Les récits sont en jaune partout sur le forum */
+.fms-saison {
+  --category-badge-color: #ffd800;
+  background: color-mix(in oklab, var(--category-badge-color) 20%, transparent);
+}
+
+.topic-list .badge-notification.new-topic,
+.topic-list .badge-notification.new-posts,
+.topic-list .badge-notification.unread-posts {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+/* Sujet jamais ouvert, sur mobile : Discourse n'écrit rien dans ce badge, il devient un point */
+.topic-list .badge-notification.new-topic:empty {
+  width: 9px;
+  min-width: 0;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+
+  &::before {
+    content: none;
+  }
 }
 
 .topic-list .num {
   font-variant-numeric: tabular-nums;
 }
 
-.badge-category.--style-square::before {
-  border-radius: 50%;
+.topic-list .num.posts .number,
+.topic-list .num.views .number {
+  color: var(--primary);
+  font-size: var(--font-0);
+  font-weight: 600;
 }
 
-.badge-notification.new-posts,
-.badge-notification.unread-posts {
-  background: var(--tertiary);
-  color: var(--secondary);
+.topic-list .fms-auteur .avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 
-/* Ordinateur : grille à deux colonnes, les épinglés en tuiles */
-@media (min-width: 768px) {
-  .desktop-view .topic-list {
+/* Ordinateur : avatar, titre, réponses, vues */
+.desktop-view .topic-list {
+  display: block;
+  border: 0;
+}
+
+.desktop-view .topic-list:not(.topic-thumbnails-grid) {
+  .topic-list-header,
+  .topic-list-body {
     display: block;
     border: 0;
   }
 
-  .desktop-view .topic-list-header,
-  .desktop-view .topic-list-body {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    border: 0;
-  }
-
-  .desktop-view .topic-list-header > tr,
-  .desktop-view .topic-list-body > tr {
-    grid-column: 1 / -1;
-  }
-
-  .desktop-view .topic-list-header > tr,
-  .desktop-view .topic-list-body > .topic-list-item {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: auto;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    box-sizing: border-box;
-    padding-inline: 20px 12px;
-  }
-
-  .desktop-view .topic-list-header > tr:has(> .bulk-select),
-  .desktop-view .topic-list-body > .topic-list-item:has(> .bulk-select) {
-    grid-template-columns: 36px minmax(0, 1fr);
-  }
-
-  .desktop-view .topic-list tr > .topic-list-data {
-    box-sizing: border-box;
-    width: auto;
-    max-width: none;
-    padding: 14px 0;
-    border: 0;
-  }
-
-  .desktop-view .topic-list-header tr > .topic-list-data {
-    padding-block: 6px;
-    color: var(--n-doux);
-  }
-
-  .desktop-view .topic-list tr > .posters {
-    width: 152px;
-  }
-
-  .desktop-view .topic-list tr > .num {
-    width: 84px;
-    text-align: center;
-  }
-
-  .desktop-view .topic-list-item > .posters {
+  .topic-list-header > tr,
+  .topic-list-body > .topic-list-item {
     display: flex;
     align-items: center;
-    align-self: center;
-    height: auto;
-    justify-content: flex-end;
+    gap: 16px;
+    box-sizing: border-box;
+    padding-inline: 18px;
   }
 
-  .desktop-view .topic-list-item > .posters > a {
-    margin: 0 0 0 -7px;
+  .topic-list-body > .topic-list-item {
+    margin-bottom: 6px;
+    padding-block: 14px;
   }
 
-  .desktop-view .topic-list-item > .posters .avatar {
-    box-shadow: 0 0 0 2px var(--n-carte);
+  .topic-list-header > tr {
+    padding-block: 2px 6px;
+  }
+
+  tr > .topic-list-data {
+    box-sizing: border-box;
+    flex: none;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .topic-list-header .topic-list-data {
+    color: var(--n-doux);
+    font-size: var(--font-down-1);
+    font-weight: 500;
+  }
+
+  tr > .fms-auteur {
+    width: 36px;
+  }
+
+  tr > .main-link,
+  tr > .default {
+    flex: 1;
+    min-width: 0;
+  }
+
+  tr > .num {
+    width: 84px;
+    text-align: right;
+  }
+
+  .topic-excerpt {
+    margin-top: 6px;
+    font-size: var(--font-down-1);
   }
 }
 
-@media (min-width: 1000px) {
-  .desktop-view .topic-list-body > .topic-list-item.pinned {
-    grid-column: auto;
-    grid-auto-flow: row;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-rows: 1fr auto;
-    min-height: 160px;
-    padding: 10px 12px 6px 22px;
-    border-radius: var(--n-r-grand);
+/* Colonne « dernier message » du composant MD Topic List : fait double emploi avec la ligne du dessous */
+.topic-list .topic-list-item > .last-post,
+.topic-list .topic-list-header .last-post {
+  display: none;
+}
+
+/* Grille d'images (composant « Topic Thumbnails ») : le titre est écrit sous l'image */
+.topic-list.topic-thumbnails-grid {
+  .topic-list-header {
+    display: none;
   }
 
-  .desktop-view .topic-list-body > .topic-list-item.pinned > .main-link {
-    grid-column: 1 / -1;
-    align-self: start;
-    padding-right: 10px;
+  .topic-list-body {
+    display: grid;
+    /* !important : le pack impose ses propres colonnes de la même façon */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+    gap: 28px 20px;
+    border: 0;
   }
 
-  .desktop-view .topic-list-body > .topic-list-item.pinned > .posters {
-    justify-content: flex-start;
+  .topic-list-body > .topic-list-item {
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .topic-list-item > .topic-list-data:not(.main-link),
+  .topic-list-item > .last-post,
+  .topic-excerpt,
+  .discourse-tags {
+    display: none;
+  }
+
+  .topic-list-thumbnail,
+  .topic-list-thumbnail > a {
+    position: static;
+    display: block;
+    float: none;
+    overflow: hidden;
+    border-radius: 14px;
+    background: none;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topic-list-thumbnail .background-thumbnail,
+  .topic-list-thumbnail::after {
+    display: none;
+  }
+
+  .topic-list-thumbnail .main-thumbnail {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 17 / 10;
+    border-radius: 14px;
+    object-fit: cover;
+    transform: none;
+  }
+
+  .topic-list-item:hover .main-thumbnail {
+    filter: brightness(1.12);
+  }
+
+  .topic-list-thumbnail.no-thumbnail > a {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 17 / 10;
+    border-radius: 14px;
+    background: var(--n-carte);
+  }
+
+  .topic-list-item > .main-link {
+    display: block;
     width: auto;
-    padding-left: 7px;
+    padding: 12px 0 0;
+    border: 0;
+    background: none;
   }
 
-  /* le pack retire la colonne des auteurs : le nombre de réponses s'aligne alors sur le titre */
-  .desktop-view .topic-list-body > .topic-list-item.pinned > .main-link + .posts {
-    text-align: left;
+  .link-top-line {
+    display: block;
   }
 
-  .desktop-view .topic-list-body > .topic-list-item.pinned .title {
-    font-size: 1.35em;
-    line-height: 1.2;
+  .main-link .link-top-line .title {
+    display: inline;
   }
 
-  .desktop-view .topic-list-body > .topic-list-item.pinned .topic-excerpt {
-    margin-top: 8px;
+  .main-link .link-bottom-line {
+    display: flex;
   }
 
-  .desktop-view .topic-list-body > .topic-list-item.pinned .badge-category__wrapper::before {
-    background: radial-gradient(110% 130% at 0% 0%, var(--category-badge-color), transparent);
-    opacity: var(--n-lumiere-forte);
-  }
-
-  /* dernier épinglé d'un nombre impair : toute la largeur, sans trou à côté */
-  .desktop-view .topic-list-body > .topic-list-item.pinned:nth-child(odd):not(:has(+ .pinned)) {
-    grid-column: 1 / -1;
-    min-height: 0;
+  .main-link .fms-meta .relative-date {
+    display: inline;
   }
 }
 
@@ -200,8 +379,8 @@
 .category-boxes .category-box,
 .category-boxes-with-topics .category-box {
   border: 0;
-  border-radius: var(--n-r-grand);
-  background: linear-gradient(150deg, color-mix(in srgb, var(--category-badge-color, var(--tertiary)) var(--n-lumiere-forte), var(--n-carte)), var(--n-carte) 85%);
+  border-radius: var(--n-r);
+  background: var(--n-carte);
 }
 
 .category-list tbody tr {

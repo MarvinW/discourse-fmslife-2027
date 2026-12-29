@@ -1,0 +1,101 @@
+/* Bannière de catégorie : le nom en vrai texte, les diagonales de la bannière d'origine à droite */
+.fms-bandeau {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 128px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--category-badge-color) 5%, #0b1517);
+  color: #fff;
+}
+
+/* Les bannières font 3300 × 582 : on n'en montre que l'extrémité, sans le texte incrusté */
+.fms-bandeau__image {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 190px;
+  transform: translateY(-50%);
+  clip-path: polygon(87.5% 0, 100% 0, 100% 100%, 84% 100%);
+}
+
+.fms-bandeau__texte {
+  max-width: min(72%, 60ch);
+  padding: 18px 28px;
+}
+
+.fms-bandeau__titre {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.fms-bandeau__description {
+  margin-top: 4px;
+  color: #c8d6d3;
+  font-size: var(--font-0);
+}
+
+.fms-bandeau__description :is(p, div) {
+  margin: 0;
+}
+
+.fms-bandeau__description a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.fms-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fms-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--n-carte);
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fms-pastille:hover {
+  background: var(--n-carte-haute);
+  color: var(--primary);
+}
+
+.fms-pastille[aria-current] {
+  background: var(--n-carte-haute);
+  font-weight: 600;
+}
+
+.fms-pastille__compte {
+  color: var(--n-doux);
+  font-size: var(--font-down-1);
+  font-weight: 400;
+}
+
+/* La bannière remplace le logo seul, les grandes boîtes et le menu des sous-catégories */
+.list-controls:has(.fms-bandeau) .category-heading,
+.list-controls:has(.fms-bandeau) .category-breadcrumb > li:has(.category-breadcrumb__subcategory-selector),
+.list-controls:has(.fms-bandeau) ~ .list-container #header-list-area .category-boxes {
+  display: none;
+}

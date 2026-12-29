@@ -1,0 +1,12 @@
+lien_discord:
+  type: string
+  default: "https://fmslife.fr/DiscordCommunity"
+  description:
+    fr: "Lien « Discord » de l'en-tête. Vide : le lien disparaît."
+    en: "Header “Discord” link. Leave empty to hide it."
+lien_soutien:
+  type: string
+  default: "https://paypal.me/GrootFMSLife"
+  description:
+    fr: "Lien « Soutenir » de l'en-tête. Vide : le lien disparaît."
+    en: "Header “Support us” link. Leave empty to hide it."
