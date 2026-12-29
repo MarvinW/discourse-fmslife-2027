@@ -132,12 +132,12 @@
   display: none;
 }
 
-.topic-post .post__body {
+.topic-post .post__row {
   padding: 14px;
 }
 
 .topic-post .topic-avatar {
-  margin: 8px 8px 0 10px;
+  margin: 0 10px 0 0;
 }
 
 /* Barre de navigation, à portée de pouce */
@@ -316,11 +316,44 @@ body.signup-page :is(.login-left-side, .login-right-side) {
 }
 
 /* Récit */
-.fms-onglets {
-  margin-bottom: 16px;
+.fms-recit-haut {
+  margin-bottom: 14px;
 }
 
-body.fms-recit .topic-post.topic-owner .cooked {
+body.fms-recit #topic-title {
+  min-height: 0;
+  margin-bottom: 20px;
+  padding: 216px 18px 20px;
+  border-radius: 22px;
+}
+
+body.fms-recit #topic-title:not(:has(.fms-recit-fond)) {
+  padding-top: 24px;
+}
+
+body.fms-recit #topic-title .title-wrapper {
+  max-width: none;
+}
+
+.fms-recit-fond {
+  inset: 0 0 auto;
+  width: 100%;
+  height: 230px;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.fms-recit-auteur .fms-suivre.btn {
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+.fms-chiffres {
+  gap: 4px 20px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+body.fms-recit .topic-post.topic-owner.fms-episode .cooked {
   font-size: 17px;
   line-height: 1.65;
 }

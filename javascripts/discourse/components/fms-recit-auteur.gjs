@@ -9,6 +9,7 @@ import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import { estRecit } from "../lib/liens";
 import lireSaison from "../lib/saison";
+import FmsChiffres from "./fms-chiffres";
 
 const SURVEILLER = 3;
 const NORMAL = 1;
@@ -61,6 +62,9 @@ export default class FmsRecitAuteur extends Component {
 
   <template>
     {{#if this.recit}}
+      {{#if this.topic.image_url}}
+        <img class="fms-recit-fond" src={{this.topic.image_url}} alt="" />
+      {{/if}}
       <div class="fms-recit-auteur">
         <DUserLink @username={{this.auteur.username}}>{{dAvatar this.auteur imageSize="medium"}}</DUserLink>
         <span class="fms-recit-auteur__texte">
@@ -73,8 +77,10 @@ export default class FmsRecitAuteur extends Component {
           <a class="btn btn-default fms-suivre" href="/signup">{{i18n (themePrefix "recit.suivre")}}</a>
         {{/if}}
       </div>
+      <FmsChiffres @topic={{this.topic}} />
     {{else}}
       {{yield}}
+      {{#unless this.topic.isPrivateMessage}}<FmsChiffres @topic={{this.topic}} />{{/unless}}
     {{/if}}
   </template>
 }

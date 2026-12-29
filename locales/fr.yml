@@ -50,6 +50,16 @@ fr:
     appel: "Suis cette aventure"
     appel_texte: "Un message quand le prochain épisode sort."
     creer_compte: "Créer un compte"
+  sujet:
+    messages:
+      one: "message"
+      other: "messages"
+    vues:
+      one: "vue"
+      other: "vues"
+    jaime:
+      one: "j'aime"
+      other: "j'aime"
   accueil:
     titre: "Ta carrière mérite d'être racontée."
     intro: "Récits de partie, guides, tactiques et mods : le forum français dédié à Football Manager, écrit par ses joueurs."

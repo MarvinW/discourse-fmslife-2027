@@ -50,6 +50,16 @@ en:
     appel: "Follow this story"
     appel_texte: "Get notified when the next episode is out."
     creer_compte: "Create an account"
+  sujet:
+    messages:
+      one: "post"
+      other: "posts"
+    vues:
+      one: "view"
+      other: "views"
+    jaime:
+      one: "like"
+      other: "likes"
   accueil:
     titre: "Your career deserves to be told."
     intro: "Game stories, guides, tactics and mods: the French-speaking Football Manager forum, written by its players."

@@ -3,7 +3,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-bottom: 28px;
 
   button {
     min-height: 44px;
@@ -30,63 +29,101 @@
 }
 
 .fms-recit-haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
   padding-top: 12px;
 }
 
 body.fms-recit {
+  /* L'en-tête : la première image du récit, fondue derrière le titre */
   #topic-title {
-    margin: 12px 0 24px;
-    padding: 0;
-    overflow: visible;
-    border-radius: 0;
-    background: none;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(260px, 18vw, 360px);
+    margin: 0 0 32px;
+    padding: clamp(24px, 2.6vw, 48px);
+    border-radius: 28px;
+    background: var(--n-carte);
+  }
+
+  /* Récit sans image : un en-tête plus court, éclairé en jaune comme sa catégorie */
+  #topic-title:not(:has(.fms-recit-fond)) {
+    min-height: 0;
+    background:
+      radial-gradient(70% 180% at 100% 0%, color-mix(in srgb, #f4cf3a 30%, transparent), transparent),
+      var(--n-carte);
   }
 
   #topic-title .title-wrapper {
     display: block;
     width: 100%;
-    max-width: 760px;
+    max-width: min(760px, 52%);
   }
 
   #topic-title h1 {
-    margin-bottom: 18px;
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    margin-bottom: 22px;
+    font-size: clamp(2rem, 3.2vw, 3.6rem);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
 
+  /* Un épisode : du texte posé sur le fond, sur toute la colonne, sans avatar */
+  .topic-post.topic-owner.fms-episode {
+    --topic-body-width-padding: 0px;
 
-  /* Le récit : du texte posé sur le fond, à la bonne largeur */
-  .topic-post.topic-owner .post__body {
-    padding: 18px 0 12px;
-    background: none;
+    margin-block: 44px;
+
+    .post__row {
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .topic-avatar {
+      display: none;
+    }
   }
 
-  .topic-post.topic-owner .cooked {
+  #post_1 .names {
+    visibility: hidden;
+  }
+
+  .topic-post:first-child.topic-owner.fms-episode {
+    margin-top: 0;
+  }
+
+  .topic-post.topic-owner.fms-episode .cooked {
     font-size: 18px;
     line-height: 1.7;
   }
 
-  /* Les commentaires : une surface plus discrète */
-  .topic-post:not(.topic-owner) .post__body {
-    padding: 16px 20px 10px;
-    border-radius: 14px;
-    background: var(--n-carte);
-  }
-
-  .topic-post:not(.topic-owner) .cooked {
+  .topic-post:not(.fms-episode) .cooked {
     font-size: 16px;
     line-height: 1.6;
   }
+}
+
+.fms-recit-fond {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
 }
 
 .fms-recit-auteur {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  max-width: 680px;
+  gap: 12px 14px;
   font-size: 15px;
 
   .avatar {
@@ -120,8 +157,8 @@ body.fms-recit {
 
 .fms-suivre.btn {
   min-height: 44px;
-  margin-left: auto;
-  padding: 0 20px;
+  margin-left: 14px;
+  padding: 0 22px;
   border-radius: 12px;
   color: var(--primary);
   font-size: 15px;
@@ -160,7 +197,6 @@ body.fms-recit {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  max-width: 760px;
   box-sizing: border-box;
   margin: 24px 0;
   padding: 22px 24px;
@@ -255,7 +291,7 @@ body.fms-recit .signup-cta {
 
 .desktop-view body.fms-recit {
   /* Le texte grandit avec la colonne : la longueur des lignes reste confortable */
-  .topic-post.topic-owner .cooked {
+  .topic-post.topic-owner.fms-episode .cooked {
     font-size: clamp(18px, 1.02vw, 21px);
     line-height: 1.75;
   }
