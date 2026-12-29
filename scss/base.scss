@@ -1,7 +1,12 @@
 /* Réglages du thème. Tout part de la palette Discourse choisie : changer la palette suffit
    à recolorer le skin. */
-html {
-  --d-max-width: 1376px;
+/* « html:root » : Discourse fixe ces valeurs sur « :root », « html » seul ne suffirait pas.
+   La barre latérale (environ 266 px) s'ajoute à cette largeur quand elle est ouverte. */
+html:root {
+  --d-max-width: clamp(1110px, 82vw - 266px, 1414px);
+  /* Largeur des messages (variable de Discourse, 690 px par défaut) */
+  --topic-body-width: clamp(690px, 44vw, 900px);
+  --n-lecture: clamp(724px, 56vw, 1100px);
 }
 
 body {

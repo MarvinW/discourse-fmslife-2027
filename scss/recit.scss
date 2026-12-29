@@ -242,7 +242,31 @@ body.fms-recit .signup-cta {
 
   #main-outlet {
     width: 100%;
-    max-width: 724px;
+    max-width: var(--n-lecture);
     margin-inline: auto;
+  }
+
+  #topic-title .title-wrapper,
+  .fms-recit-auteur,
+  .fms-appel {
+    max-width: none;
+  }
+}
+
+.desktop-view body.fms-recit {
+  /* Le texte grandit avec la colonne : la longueur des lignes reste confortable */
+  .topic-post.topic-owner .cooked {
+    font-size: clamp(18px, 1.02vw, 21px);
+    line-height: 1.75;
+  }
+
+  /* 690 et 910 px : largeur maximale donnée par le forum aux grandes images. Elles suivent la colonne */
+  .cooked :is(.lightbox-wrapper, .lightbox):not(.d-image-grid *):has(img:is([width="690"], [width="910"])) {
+    display: block;
+  }
+
+  .cooked img:is([width="690"], [width="910"]):not(.d-image-grid *) {
+    width: 100%;
+    height: auto;
   }
 }
