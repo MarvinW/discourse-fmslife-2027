@@ -1,0 +1,52 @@
+/* Modules du FMSLife Pack v2 : ils prévoient 760 px de large au plus, la largeur des messages de
+   l'ancien thème. Ici ils occupent toute la colonne. Le pack n'est pas modifié. La composition
+   tactique garde sa limite : le terrain deviendrait démesuré. */
+.cooked
+  :is(
+    .fms-af,
+    .fms-affiche,
+    .fms-blessure,
+    .fms-calendrier,
+    .fms-campagne,
+    .fms-carriere,
+    .fms-chapitre,
+    .fms-classement,
+    .fms-coupe,
+    .fms-duel,
+    .fms-effectif,
+    .fms-finances,
+    .fms-frise,
+    .fms-historique,
+    .fms-inbox,
+    .fms-infirmerie,
+    .fms-interview,
+    .fms-joueur,
+    .fms-js,
+    .fms-match,
+    .fms-mc,
+    .fms-mercato,
+    .fms-ml,
+    .fms-ng,
+    .fms-objectifs,
+    .fms-palmares,
+    .fms-pizza,
+    .fms-prepa,
+    .fms-presse,
+    .fms-radar,
+    .fms-recompenses,
+    .fms-rumeurs,
+    .fms-rv,
+    .fms-score,
+    .fms-scout,
+    .fms-social,
+    .fms-stats,
+    .fms-titre,
+    .fms-vt
+  ) {
+  max-width: none;
+}
+
+/* Bandeaux en image : leur hauteur était plafonnée pour 760 px, elle suit la nouvelle largeur */
+.cooked .fms-chapitre__banniere {
+  min-height: clamp(180px, 40cqw, 440px);
+}
