@@ -1,0 +1,200 @@
+/* Rangs FMSLife : la couleur et le motif de chaque groupe, en haut à droite de ses messages.
+   Couleurs et images reprises du composant FMSLife_Electric_0Rangs (non modifié). */
+
+.group-Grootinho {
+  --n-rang: #ffb600;
+  --n-rang-motif: url(#{$rang_grootinho});
+}
+
+.group-FMMods {
+  --n-rang: #aa47e9;
+  --n-rang-motif: url(#{$rang_fmmods});
+}
+
+.group-Pro {
+  --n-rang: #b2b8ba;
+  --n-rang-motif: url(#{$rang_pro});
+}
+
+.group-AccAkasha {
+  --n-rang: #c33939;
+  --n-rang-motif: url(#{$rang_accakasha});
+}
+
+.group-Amateur {
+  --n-rang: #b2b8ba;
+  --n-rang-motif: url(#{$rang_amateur});
+}
+
+.group-International {
+  --n-rang: #b2b8ba;
+  --n-rang-motif: url(#{$rang_international});
+}
+
+.group-SemiPro {
+  --n-rang: #b2b8ba;
+  --n-rang-motif: url(#{$rang_semipro});
+}
+
+.group-FMSLegende {
+  --n-rang: #f7e4b2;
+  --n-rang-motif: url(#{$rang_fmslegende});
+}
+
+.group-FMClub {
+  --n-rang: #003b77;
+  --n-rang-motif: url(#{$rang_fmclub});
+}
+
+.group-StoryLegend {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_storylegend});
+}
+
+.group-Legendary {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_legendary});
+}
+
+.group-Tactical_Legends {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_tactical_legends});
+}
+
+.group-HammersIrons {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_hammersirons});
+}
+
+.group-Graphiste {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_graphiste});
+}
+
+.group-KitMaster_Legends {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_kitmaster_legends});
+}
+
+.group-LogoLegend {
+  --n-rang: #a0eafc;
+  --n-rang-motif: url(#{$rang_logolegend});
+}
+
+.group-Stories {
+  --n-rang: #f2db41;
+  --n-rang-motif: url(#{$rang_stories});
+}
+
+.group-GuruGroup {
+  --n-rang: #34cf31;
+  --n-rang-motif: url(#{$rang_gurugroup});
+}
+
+.group-Mommy {
+  --n-rang: #ff0054;
+  --n-rang-motif: url(#{$rang_mommy});
+}
+
+.group-Monaco {
+  --n-rang: #c30000;
+  --n-rang-motif: url(#{$rang_monaco});
+}
+
+.group-Streaming {
+  --n-rang: #f4802c;
+  --n-rang-motif: url(#{$rang_streaming});
+}
+
+.group-RhinoFeros {
+  --n-rang: #3aad7a;
+  --n-rang-motif: url(#{$rang_rhinoferos});
+}
+
+.topic-post:is(
+    .group-Grootinho,
+    .group-FMMods,
+    .group-Pro,
+    .group-AccAkasha,
+    .group-Amateur,
+    .group-International,
+    .group-SemiPro,
+    .group-FMSLegende,
+    .group-FMClub,
+    .group-StoryLegend,
+    .group-Legendary,
+    .group-Tactical_Legends,
+    .group-HammersIrons,
+    .group-Graphiste,
+    .group-KitMaster_Legends,
+    .group-LogoLegend,
+    .group-Stories,
+    .group-GuruGroup,
+    .group-Mommy,
+    .group-Monaco,
+    .group-Streaming,
+    .group-RhinoFeros
+  ) {
+  --n-rang-fond: var(--n-carte);
+  --n-rang-texte: oklch(from var(--n-rang) var(--n-ct-l) c h);
+
+  /* Un voile de la couleur de la carte par-dessus le motif : il s'éteint vers le nom et vers le texte */
+  .post__row {
+    background-image:
+      linear-gradient(90deg, var(--n-rang-fond) 25%, transparent),
+      linear-gradient(180deg, color-mix(in srgb, var(--n-rang-fond) 5%, transparent) 30%, var(--n-rang-fond)),
+      var(--n-rang-motif);
+    background-position: right top;
+    background-repeat: no-repeat;
+    background-size: min(100%, 800px) 61px, min(100%, 800px) 61px, 800px 60px;
+  }
+
+  .names .username a {
+    color: var(--n-rang-texte);
+  }
+
+  .names .user-title {
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--n-rang) 16%, var(--n-rang-fond));
+    font-size: 13px;
+  }
+
+  .names .user-title,
+  .names .user-title a {
+    color: var(--n-rang-texte);
+  }
+
+  /* La date reste lisible par-dessus le motif */
+  .post-infos {
+    margin-right: -10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--n-rang-fond);
+  }
+
+  /* Le motif dit déjà le rang : plus de petite image posée sur l'avatar */
+  .topic-avatar .avatar-flair {
+    display: none;
+  }
+}
+
+/* Mode Jour : les images ont un fond sombre, une lueur de la couleur du rang les remplace */
+@container style(--scheme-type: light) {
+  .topic-post.topic-post .post__row {
+    --n-rang-motif: linear-gradient(color-mix(in srgb, var(--n-rang, transparent) 45%, transparent) 0 100%);
+  }
+}
+
+/* Un épisode est posé sur le fond de la page, sans carte */
+body.fms-recit .topic-post.topic-owner.fms-episode {
+  --n-rang-fond: var(--n-fond);
+}
+
+body.fms-lecture .topic-post.topic-owner .post__row {
+  background-image: none;
+}

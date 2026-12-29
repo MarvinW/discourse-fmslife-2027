@@ -42,6 +42,13 @@ body.archetype-regular {
     border-color: inherit;
   }
 
+  /* Déjà réagi : le pack ajoute un second cadre, décalé, autour de la réaction */
+  #main #topic .topic-post .discourse-reactions-actions {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
   /* Boutons du message : leur contour coloré, sans la grande barre ni les aplats */
   #main #topic .topic-post .post-controls {
     padding: 0 !important;
@@ -59,7 +66,48 @@ body.archetype-regular {
   }
 }
 
-/* Blocs « electric » : leur style vit dans les anciens thèmes Jelly, en voici la version 2027. */
+/* Récits de Groot : ses messages gardent leur contour coloré. Le gris des habillages s'efface :
+   les autres cartes prennent le contour fin du thème, les boutons et citations n'ont plus de cadre. */
+body.fms-recit:is(.tag-grootstory, .tag-groot) #main #topic {
+  .topic-post {
+    --grootGrey: var(--n-contour);
+  }
+
+  .topic-post .post__row {
+    --grootGrey: transparent;
+  }
+
+  .topic-post:not(.topic-owner) {
+    .post-controls .btn-flat:hover {
+      background: var(--n-carte-haute) !important;
+
+      .d-icon,
+      .d-button-label {
+        color: var(--primary) !important;
+      }
+    }
+
+    /* Sans cadre, une citation se repère à son fond */
+    .cooked > :is(aside.quote, aside.onebox, blockquote) {
+      border: 0;
+      border-radius: var(--n-r);
+      background: var(--n-carte-haute);
+    }
+
+    .cooked aside.quote :is(.title, blockquote) {
+      border: 0;
+      background: none;
+    }
+  }
+
+  .topic-post .cooked aside.quote .title,
+  .topic-post .cooked aside .title a {
+    color: var(--n-doux);
+  }
+}
+
+/* Blocs « electric » et compétitions : leur style vit dans les anciens thèmes Jelly, en voici
+   la version 2027. */
 
 .electricblue,
 .electricdarkblue {
@@ -94,6 +142,50 @@ body.archetype-regular {
   --n-bloc: #008c64;
 }
 
+.championsleague {
+  --n-bloc: #2652f3;
+}
+
+.europaleague {
+  --n-bloc: #e85c24;
+}
+
+.conferenceleague {
+  --n-bloc: #02bf13;
+}
+
+.montevideo {
+  --n-bloc: #ff4e6b;
+}
+
+.coltabf {
+  --n-bloc: #ffac00;
+}
+
+.coltabd {
+  --n-bloc: #ff8a84;
+}
+
+.coltabe {
+  --n-bloc: #2bdbaf;
+}
+
+.grootrecopa {
+  --n-bloc: #e32d2d;
+}
+
+.grootliberta {
+  --n-bloc: #4348a7;
+}
+
+.grootsudamericana {
+  --n-bloc: #11d4fc;
+}
+
+.uruguay {
+  --n-bloc: #8cd1f3;
+}
+
 .cooked
   :is(
     .electricblue,
@@ -104,7 +196,18 @@ body.archetype-regular {
     .electricpink,
     .electricgrey,
     .electricfluog,
-    .electricpanther
+    .electricpanther,
+    .championsleague,
+    .europaleague,
+    .conferenceleague,
+    .montevideo,
+    .coltabf,
+    .coltabd,
+    .coltabe,
+    .grootrecopa,
+    .grootliberta,
+    .grootsudamericana,
+    .uruguay
   ) {
   --n-bloc-texte: oklch(from var(--n-bloc) var(--n-ct-l) c h);
 

@@ -15,6 +15,7 @@ import FmsNeuf from "../components/fms-neuf";
 import FmsPuces from "../components/fms-puces";
 import FmsRecitAppel from "../components/fms-recit-appel";
 import FmsRecitAuteur from "../components/fms-recit-auteur";
+import FmsRecitClasse from "../components/fms-recit-classe";
 import FmsRecitHaut from "../components/fms-recit-haut";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
@@ -78,6 +79,7 @@ export default apiInitializer((api) => {
   api.renderInOutlet("topic-above-post-stream", FmsRecitHaut);
   api.renderInOutlet("topic-category-wrapper", FmsRecitAuteur);
   api.renderInOutlet("topic-navigation", FmsChapitres);
+  api.renderInOutlet("topic-area-bottom", FmsRecitClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
   api.renderInOutlet("above-category-heading", FmsBandeau);

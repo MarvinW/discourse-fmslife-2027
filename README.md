@@ -27,7 +27,8 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - `scss/listes.scss` : listes de sujets, grille d'images, catégories
 - `scss/sujet.scss` : titre du sujet et messages
 - `scss/recit.scss` : page d'un récit et mode lecture
-- `scss/habillages.scss` : habillages de récits du pack (contours gardés, fonds retirés) et blocs « electric »
+- `scss/habillages.scss` : habillages de récits du pack (contours gardés, fonds retirés) et blocs « electric », compétitions
+- `scss/rangs.scss` : couleur et motif de chaque groupe (images `assets/rang_*.png`) ; en mode Jour, une lueur à la place du motif
 - `scss/accueil.scss` : accueil, toutes les catégories, inscription
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre, éditeur
 - `scss/adaptations-mobiles.scss` : adaptations mobiles

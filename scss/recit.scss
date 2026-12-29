@@ -74,7 +74,7 @@ body.fms-recit {
     letter-spacing: -0.035em;
   }
 
-  /* Un épisode : du texte posé sur le fond, sur toute la colonne, sans avatar */
+  /* Un épisode : du texte posé sur le fond, sur toute la colonne */
   .topic-post.topic-owner.fms-episode {
     --topic-body-width-padding: 0px;
 
@@ -82,16 +82,22 @@ body.fms-recit {
 
     .post__row {
       padding: clamp(20px, 1.8vw, 36px);
-      background: none;
+      background-color: transparent;
     }
 
+    /* L'avatar tient dans l'en-tête, à côté du nom : le texte garde toute la largeur, centré */
     .topic-avatar {
-      display: none;
+      position: absolute;
+      top: auto;
+      width: auto;
+      margin: 0;
     }
-  }
 
-  #post_1 .names {
-    visibility: hidden;
+    .topic-meta-data {
+      align-items: center;
+      min-height: 48px;
+      margin-left: 62px;
+    }
   }
 
   .topic-post:first-child.topic-owner.fms-episode {
