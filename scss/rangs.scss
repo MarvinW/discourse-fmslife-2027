@@ -1,5 +1,6 @@
 /* Rangs FMSLife : la couleur et le motif de chaque groupe, en haut à droite de ses messages.
-   Couleurs et images reprises du composant FMSLife_Electric_0Rangs (non modifié). */
+   Couleurs et images reprises du composant FMSLife_Electric_0Rangs (non modifié), sauf les
+   rangs à étoiles : bronze, argent, or clair, or. */
 
 .group-Grootinho {
   --n-rang: #ffb600;
@@ -12,7 +13,7 @@
 }
 
 .group-Pro {
-  --n-rang: #b2b8ba;
+  --n-rang: #e6cf9a;
   --n-rang-motif: url(#{$rang_pro});
 }
 
@@ -22,12 +23,12 @@
 }
 
 .group-Amateur {
-  --n-rang: #b2b8ba;
+  --n-rang: #cd7f4b;
   --n-rang-motif: url(#{$rang_amateur});
 }
 
 .group-International {
-  --n-rang: #b2b8ba;
+  --n-rang: #f2c14e;
   --n-rang-motif: url(#{$rang_international});
 }
 
@@ -137,12 +138,14 @@
   ) {
   --n-rang-fond: var(--n-carte);
   --n-rang-texte: oklch(from var(--n-rang) var(--n-ct-l) c h);
+  /* Traits : les couleurs les plus sombres (FM Club) sont éclaircies */
+  --n-rang-trait: oklch(from var(--n-rang) max(l, 0.6) c h);
 
   /* Un voile de la couleur de la carte par-dessus le motif : il s'éteint vers le nom et vers le texte */
   .post__row {
     background-image:
-      linear-gradient(90deg, var(--n-rang-fond) 25%, transparent),
-      linear-gradient(180deg, color-mix(in srgb, var(--n-rang-fond) 5%, transparent) 30%, var(--n-rang-fond)),
+      linear-gradient(90deg, var(--n-rang-fond) 35%, transparent 80%),
+      linear-gradient(180deg, transparent 80%, var(--n-rang-fond)),
       var(--n-rang-motif);
     background-position: right top;
     background-repeat: no-repeat;
@@ -177,6 +180,16 @@
     background: var(--n-rang-fond);
   }
 
+  .names .first {
+    border-left-color: var(--n-rang-trait);
+  }
+
+  /* L'avatar cerclé de la couleur du rang */
+  .topic-avatar .avatar {
+    outline: 2px solid var(--n-rang-trait);
+    outline-offset: 2px;
+  }
+
   /* Le motif dit déjà le rang : plus de petite image posée sur l'avatar */
   .topic-avatar .avatar-flair {
     display: none;
@@ -186,7 +199,7 @@
 /* Mode Jour : les images ont un fond sombre, une lueur de la couleur du rang les remplace */
 @container style(--scheme-type: light) {
   .topic-post.topic-post .post__row {
-    --n-rang-motif: linear-gradient(color-mix(in srgb, var(--n-rang, transparent) 45%, transparent) 0 100%);
+    --n-rang-motif: linear-gradient(color-mix(in srgb, var(--n-rang, transparent) 45%, transparent), transparent);
   }
 }
 
