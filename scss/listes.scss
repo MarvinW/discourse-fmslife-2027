@@ -168,7 +168,7 @@
 /* Les récits sont en jaune partout sur le forum */
 .fms-saison {
   --category-badge-color: #ffd800;
-  background: color-mix(in oklab, var(--category-badge-color) 20%, transparent);
+  border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
 }
 
 .topic-list .badge-notification.new-topic,

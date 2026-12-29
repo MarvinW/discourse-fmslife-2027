@@ -1,0 +1,202 @@
+/* Drapeaux, écussons, étiquettes et volets : les mêmes partout */
+
+/* Émojis de début et de fin de titre : présentés à part, voir fms-emblemes.gjs */
+.fms-emoji-cache {
+  display: none !important;
+}
+
+.fms-emblemes {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+
+  img {
+    display: block;
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+  }
+}
+
+/* Listes : une capsule devant le titre */
+.topic-list .fms-emblemes {
+  margin-right: 9px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--n-carte-haute);
+  vertical-align: middle;
+}
+
+/* En-tête d'un récit : l'écusson en grand, le drapeau à côté */
+#topic-title .fms-emblemes {
+  order: -1;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--n-contour);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--n-fond) 70%, transparent);
+
+  img {
+    height: 30px;
+  }
+
+  .--ecusson {
+    height: 44px;
+  }
+}
+
+/* Barre du haut, quand on descend dans un sujet : emblèmes, titre, saison, catégorie */
+.d-header .extra-info-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .fms-emblemes {
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: var(--n-carte-haute);
+  }
+
+  .fms-emblemes img {
+    height: 24px;
+  }
+
+  .extra-info {
+    min-width: 0;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .topic-statuses:not(:has(*)) {
+    display: none;
+  }
+
+  .topic-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-saison {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  /* La catégorie parente et les étiquettes sont dans l'en-tête du sujet */
+  .categories-wrapper .badge-category__wrapper:not(:last-child),
+  .topic-header-extra .discourse-tags {
+    display: none;
+  }
+}
+
+/* Téléphone : la place va au titre */
+.mobile-view .d-header .extra-info-wrapper {
+  gap: 9px;
+
+  .fms-saison,
+  .categories-wrapper,
+  .fms-emblemes .--drapeau:not(:only-child) {
+    display: none;
+  }
+}
+
+/* Étiquettes : un texte de couleur dans un contour de la même couleur */
+.topic-list .discourse-tags,
+#topic-title .discourse-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.discourse-tags__tag-separator {
+  display: none;
+}
+
+.topic-list .discourse-tag,
+#topic-title .discourse-tag {
+  --n-teinte: 190;
+  --n-vivacite: 0.08;
+
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+  border-radius: 7px;
+  background: none;
+  color: oklch(var(--n-ct-l) var(--n-vivacite) var(--n-teinte));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Les versions du jeu (fm26, fm27…) dans le violet de FM27 */
+.topic-list .discourse-tag[data-tag-name^="fm2"],
+#topic-title .discourse-tag[data-tag-name^="fm2"] {
+  --n-teinte: 305;
+  --n-vivacite: 0.13;
+}
+
+/* Volets à déplier (« Réponse aux lecteurs ») */
+.cooked details:not(.d-wrap *) {
+  overflow: clip;
+  margin-block: 16px;
+  padding: 0;
+  border: 1px solid var(--n-contour);
+  border-radius: 14px;
+  background: var(--n-carte);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: none;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  > summary::-webkit-details-marker,
+  > summary::before {
+    display: none;
+  }
+
+  > summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 4px 0 auto;
+    border: solid var(--tertiary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  > summary:hover {
+    background: var(--n-carte-haute);
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid var(--n-trait);
+  }
+
+  &[open] > summary::after {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+
+  > :not(summary) {
+    margin-inline: 18px;
+  }
+}

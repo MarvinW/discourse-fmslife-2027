@@ -54,6 +54,37 @@ async function sujets(url, combien, avecImage = false) {
   }
 }
 
+// Le numéro du sujet, à partir de son lien (« …/t/titre/15997/32 », « …/t/15997 ») ou du numéro seul
+export function numeroSujet(lien) {
+  const texte = (lien ?? "").trim();
+  return texte.match(/^(\d+)$/)?.[1] ?? texte.match(/\/t\/(?:[^/]*[^/\d][^/]*\/)?(\d+)/)?.[1];
+}
+
+// Le récit choisi à la main. Son image, sinon celle du réglage ; sans aucune des deux ou introuvable, le choix automatique reprend la main
+async function recitChoisi() {
+  const numero = numeroSujet(settings.accueil_recit_choisi);
+  if (!numero) {
+    return;
+  }
+  try {
+    const { topic_list: liste, users } = await ajax("/latest.json", {
+      data: { topic_ids: numero },
+    });
+    const topic = liste.topics.find(({ id }) => id === Number(numero));
+    const visuel = topic?.image_url ? image(topic) : settings.accueil_recit_visuel;
+    if (topic && visuel) {
+      const auteurs = new Map((users ?? []).map((user) => [user.id, user]));
+      return { ...carte(topic, auteurs), image: visuel };
+    }
+  } catch {
+    // Choix automatique
+  }
+}
+
+async function recitALaUne() {
+  return (await recitChoisi()) ?? (await sujets(settings.accueil_une, 1, true))[0];
+}
+
 async function chiffres() {
   try {
     const { about } = await ajax("/about.json");
@@ -70,7 +101,7 @@ async function chiffres() {
 export default async function donneesAccueil() {
   const [stats, une, vitrine, recits, ...progresser] = await Promise.all([
     chiffres(),
-    sujets(settings.accueil_une, 1, true),
+    recitALaUne(),
     sujets(settings.accueil_vitrine, 3, true),
     sujets(settings.accueil_recits, 4),
     ...settings.accueil_progresser
@@ -78,5 +109,5 @@ export default async function donneesAccueil() {
       .filter(Boolean)
       .map((url) => sujets(url, 1, true)),
   ]);
-  return { stats, une: une[0], vitrine, recits, progresser: progresser.flat() };
+  return { stats, une, vitrine, recits, progresser: progresser.flat() };
 }

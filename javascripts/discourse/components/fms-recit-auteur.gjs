@@ -10,6 +10,7 @@ import { i18n } from "discourse-i18n";
 import { estRecit } from "../lib/liens";
 import lireSaison from "../lib/saison";
 import FmsChiffres from "./fms-chiffres";
+import FmsEmblemes from "./fms-emblemes";
 
 const SURVEILLER = 3;
 const NORMAL = 1;
@@ -65,11 +66,12 @@ export default class FmsRecitAuteur extends Component {
       {{#if this.topic.image_url}}
         <img class="fms-recit-fond" src={{this.topic.image_url}} alt="" />
       {{/if}}
+      <FmsEmblemes @topic={{this.topic}} />
       <div class="fms-recit-auteur">
         <DUserLink @username={{this.auteur.username}}>{{dAvatar this.auteur imageSize="medium"}}</DUserLink>
         <span class="fms-recit-auteur__texte">
           <b data-user-card={{this.auteur.username}}>{{this.auteur.username}}</b>
-          <span class="fms-recit-auteur__details">{{#if this.saison}}<span>{{this.saison}}</span>{{/if}}{{dDiscourseTags this.topic mode="list"}}</span>
+          <span class="fms-recit-auteur__details">{{#if this.saison}}<span class="fms-saison">{{this.saison}}</span>{{/if}}{{dDiscourseTags this.topic mode="list"}}</span>
         </span>
         {{#if this.currentUser}}
           <button type="button" class="btn btn-default fms-suivre" aria-pressed={{if this.suivi "true" "false"}} {{on "click" this.suivre}}>{{if this.suivi (i18n (themePrefix "recit.suivi")) (i18n (themePrefix "recit.suivre"))}}</button>

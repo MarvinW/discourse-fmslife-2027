@@ -1,7 +1,25 @@
 import Component from "@glimmer/component";
+import { tracked } from "@glimmer/tracking";
+import { fn } from "@ember/helper";
+import { on } from "@ember/modifier";
+import { modifier } from "ember-modifier";
+import DiscourseURL from "discourse/lib/url";
 import { i18n } from "discourse-i18n";
 import { estRecit } from "../lib/liens";
 import titrePropre from "../lib/titre";
+
+const VISIBLES = 12;
+
+// Le numéro du message en cours de lecture : le dernier commencé dans le haut de l'écran
+function messageLu() {
+  const limite = window.innerHeight * 0.4;
+  const passes = [...document.querySelectorAll(".topic-post[data-post-number]")].filter(
+    (post) =>
+      post.getClientRects().length &&
+      post.getBoundingClientRect().top <= limite
+  );
+  return passes.length ? Number(passes.at(-1).dataset.postNumber) : 0;
+}
 
 // Le titre d'un épisode : le module « Chapitre » du pack s'il est utilisé (surtitre et
 // première ligne de texte), sinon le premier intertitre du message
@@ -21,6 +39,50 @@ function lireTitre(html) {
 }
 
 export default class FmsChapitres extends Component {
+  @tracked lu = 0;
+
+  observer = modifier(() => {
+    let attente;
+    let relecture;
+    const lire = () => {
+      const numero = messageLu();
+      if (numero !== this.lu) {
+        this.lu = numero;
+      }
+    };
+    const planifier = () => {
+      attente ??= requestAnimationFrame(() => {
+        attente = null;
+        lire();
+      });
+      // Après un saut, Discourse défile puis cale les messages : on relit une fois la page posée
+      clearTimeout(relecture);
+      relecture = setTimeout(lire, 250);
+    };
+    planifier();
+    window.addEventListener("scroll", planifier, { passive: true });
+    const arrivees = new MutationObserver(planifier);
+    arrivees.observe(document.querySelector("#main-outlet") ?? document.body, {
+      childList: true,
+      subtree: true,
+    });
+    return () => {
+      arrivees.disconnect();
+      clearTimeout(relecture);
+      cancelAnimationFrame(attente);
+      window.removeEventListener("scroll", planifier);
+    };
+  });
+
+  // « keepFilter » : sans lui, Discourse quitte le mode lecture en changeant de message
+  aller = (url, event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) {
+      return;
+    }
+    event.preventDefault();
+    DiscourseURL.routeTo(url, { keepFilter: true });
+  };
+
   get topic() {
     return this.args.outletArgs.topic;
   }
@@ -40,6 +102,7 @@ export default class FmsChapitres extends Component {
       .filter((post) => post.username === auteur && post.post_type === 1)
       .map((post) => ({
         ...lireTitre(post.cooked),
+        numero: post.post_number,
         url: `${topic.url}/${post.post_number}`,
       }))
       .filter(({ titre, surtitre }) => titre || surtitre);
@@ -48,21 +111,30 @@ export default class FmsChapitres extends Component {
     }
     // Le même titre partout (le nom du récit) : le surtitre suffit à les distinguer
     const memeTitre = new Set(liste.map(({ titre }) => titre)).size === 1;
-    return liste.slice(-12).map(({ titre, surtitre, url }) => ({
-      url,
-      titre:
-        surtitre && titre && !memeTitre
-          ? `${surtitre} : ${titre}`
-          : surtitre || titre,
-    }));
+    // Le chapitre en cours, et ceux qui l'entourent si le récit est long
+    const enCours = Math.max(
+      liste.findLastIndex(({ numero }) => numero <= this.lu),
+      0
+    );
+    const debut = Math.max(0, Math.min(enCours - 4, liste.length - VISIBLES));
+    return liste
+      .map(({ titre, surtitre, url }, rang) => ({
+        url,
+        actuel: rang === enCours,
+        titre:
+          surtitre && titre && !memeTitre
+            ? `${surtitre} : ${titre}`
+            : surtitre || titre,
+      }))
+      .slice(debut, debut + VISIBLES);
   }
 
   <template>
     {{#if this.chapitres.length}}
-      <nav class="fms-chapitres" aria-label={{i18n (themePrefix "recit.chapitres")}}>
+      <nav class="fms-chapitres" aria-label={{i18n (themePrefix "recit.chapitres")}} {{this.observer}}>
         <h2>{{i18n (themePrefix "recit.chapitres")}}</h2>
         {{#each this.chapitres as |chapitre|}}
-          <a href={{chapitre.url}}>{{chapitre.titre}}</a>
+          <a href={{chapitre.url}} aria-current={{if chapitre.actuel "true"}} {{on "click" (fn this.aller chapitre.url)}}>{{chapitre.titre}}</a>
         {{/each}}
       </nav>
     {{/if}}

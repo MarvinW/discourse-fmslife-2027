@@ -59,7 +59,9 @@ body.fms-recit {
   }
 
   #topic-title .title-wrapper {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     width: 100%;
     max-width: min(760px, 52%);
   }
@@ -149,9 +151,6 @@ body.fms-recit {
   color: var(--n-doux);
   font-size: 14px;
 
-  .discourse-tag {
-    color: inherit;
-  }
 }
 
 .fms-suivre.btn {
@@ -185,8 +184,17 @@ body.fms-recit {
   }
 
   a:hover {
-    border-color: var(--tertiary);
+    border-color: var(--n-doux);
     color: var(--primary);
+  }
+
+  /* Le chapitre en cours de lecture */
+  a[aria-current] {
+    border-color: var(--tertiary);
+    border-radius: 0 10px 10px 0;
+    background: color-mix(in srgb, var(--tertiary) 14%, transparent);
+    color: var(--primary);
+    font-weight: 600;
   }
 }
 

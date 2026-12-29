@@ -7,6 +7,7 @@ import FmsBarre from "../components/fms-barre";
 import FmsBandeau from "../components/fms-bandeau";
 import FmsChapitres from "../components/fms-chapitres";
 import FmsDebutEpisode from "../components/fms-debut-episode";
+import FmsEmblemes from "../components/fms-emblemes";
 import FmsInscription from "../components/fms-inscription";
 import FmsLiensEntete from "../components/fms-liens-entete";
 import FmsMeta from "../components/fms-meta";
@@ -80,6 +81,9 @@ export default apiInitializer((api) => {
   api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
   api.renderInOutlet("above-category-heading", FmsBandeau);
+  api.renderInOutlet("topic-list-before-status", FmsEmblemes);
+  api.renderInOutlet("header-topic-info__before", FmsEmblemes);
+  api.renderInOutlet("header-topic-title-suffix", FmsSaison);
   api.renderInOutlet("topic-list-after-title", FmsSaison);
   api.renderInOutlet("topic-list-after-badges", FmsNeuf);
   api.renderInOutlet("topic-list-after-category", FmsMeta);

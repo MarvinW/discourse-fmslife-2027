@@ -187,12 +187,24 @@ accueil_recits:
   description:
     fr: "Accueil : catégorie des récits en cours."
     en: "Home: category of ongoing stories."
+accueil_recit_choisi:
+  type: string
+  default: ""
+  description:
+    fr: "Accueil : le récit mis en avant. Colle ici le lien du sujet. S'il n'a pas d'image, ajoute un visuel dans le réglage suivant. Vide : choix automatique dans la catégorie ci-dessous."
+    en: "Home: the featured story. Paste the topic link. If it has no image, add one in the next setting. Leave empty for an automatic pick from the category below."
+accueil_recit_visuel:
+  type: upload
+  default: ""
+  description:
+    fr: "Accueil : visuel du récit choisi, utilisé seulement si le sujet n'a pas d'image. Format paysage, environ 1200 × 600."
+    en: "Home: picture for the chosen story, used only when the topic has none. Landscape, about 1200 × 600."
 accueil_une:
   type: string
   default: "/c/story/stories-legendaires/100"
   description:
-    fr: "Accueil : catégorie du récit mis en avant (le plus récemment actif)."
-    en: "Home: category of the featured story (most recently active)."
+    fr: "Accueil : catégorie du récit mis en avant quand aucun n'est choisi (le plus récemment actif)."
+    en: "Home: category of the featured story when none is chosen (most recently active)."
 accueil_vitrine:
   type: string
   default: "/c/fm27/172"
