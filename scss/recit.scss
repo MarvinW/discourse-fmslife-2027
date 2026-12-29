@@ -359,6 +359,11 @@ body.fms-recit .signup-cta {
   }
 }
 
+/* Fenêtre trop étroite pour la colonne de droite : la liste passerait par-dessus le texte */
+.topic-navigation.with-topic-progress .fms-chapitres {
+  display: none;
+}
+
 @media (max-width: 1249px) {
   .desktop-view body.fms-lecture .topic-navigation {
     display: none;

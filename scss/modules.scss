@@ -50,3 +50,10 @@
 .cooked .fms-chapitre__banniere {
   min-height: clamp(180px, 40cqw, 440px);
 }
+
+/* Module rangé dans un bloc [jelly_…] : le pack rend ce cadre invisible mais garde sa marge
+   intérieure et l'épaisseur de son trait. Sans elles, le module s'aligne sur les cadres de texte. */
+.cooked :is([class^="jelly_"], [class*=" jelly_"], .fms-jelly-perso):has(> .d-wrap > .fms-visuel) {
+  padding-inline: 0 !important;
+  border-inline-width: 0 !important;
+}
