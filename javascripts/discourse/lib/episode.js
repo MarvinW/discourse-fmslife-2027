@@ -1,5 +1,13 @@
 // Un épisode : le premier message, ou un message de l'auteur qui est long, illustré ou titré.
-// Une courte réponse à un lecteur n'en est pas un.
+// Une grande image suffit (fiche, bandeau). Une courte réponse à un lecteur n'en est pas un.
+const GRANDE_IMAGE = 600;
+
+function aGrandeImage(html) {
+  return [...html.matchAll(/<img\b[^>]*?\swidth="(\d+)"/g)].some(
+    ([, largeur]) => Number(largeur) >= GRANDE_IMAGE
+  );
+}
+
 export function estEpisode(post) {
   if (!post) {
     return false;
@@ -12,5 +20,7 @@ export function estEpisode(post) {
   const longueur = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").length;
   const reponse =
     post.reply_to_post_number || /^\s*<p>\s*<a class="mention/.test(html);
-  return reponse ? riche && longueur > 600 : riche || longueur > 600;
+  return reponse
+    ? riche && longueur > 600
+    : riche || longueur > 600 || aGrandeImage(html);
 }
