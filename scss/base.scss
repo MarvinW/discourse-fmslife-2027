@@ -59,21 +59,10 @@ body {
   }
 }
 
-/* Image de fond réglée dans la catégorie : on la garde, voilée, pour que la page reste lisible */
-body[class*="category-"]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--n-fond) 86%, transparent);
-}
-
-/* Pages de liste : fond uni, l'image de la catégorie est déjà dans la bannière */
-body.navigation-category::before {
-  background: var(--n-fond);
+/* L'image de fond réglée dans la catégorie sert à la bannière (fms-bandeau), pas à toute la page :
+   Discourse la pose sur body et elle passait derrière les textes. Aucun réglage du forum n'est touché. */
+html body[class*="category-"] {
+  background-image: none;
 }
 
 ::selection {
