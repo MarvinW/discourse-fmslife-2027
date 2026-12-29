@@ -1,0 +1,143 @@
+/* Habillages de récits du Pack v2 (choisis par les étiquettes du sujet) : on garde leurs
+   contours colorés, sans leurs fonds. Le pack n'est pas modifié : l'ancien thème garde tout. */
+
+/* Couleur du contour quand le sujet n'a pas d'habillage */
+.topic-post.topic-post article {
+  border-color: var(--n-contour);
+}
+
+body.archetype-regular {
+  /* Certains habillages colorent aussi l'en-tête et les survols en aplat */
+  --header_background: var(--secondary) !important;
+  --header_primary: var(--primary) !important;
+  --title-color--header: var(--primary) !important;
+  --d-hover: var(--primary-low) !important;
+  --d-selected: var(--primary-low) !important;
+  --d-sidebar-active-background: var(--n-carte-haute) !important;
+
+  #main,
+  #main #topic {
+    background: none !important;
+  }
+
+  #main::before,
+  #main::after {
+    display: none !important;
+  }
+
+  .d-header.d-header {
+    background: var(--header_background) !important;
+  }
+
+  /* Un seul cadre par message : celui du thème prend la couleur de l'habillage */
+  #main #topic .topic-post article {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-width: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+
+  #main #topic .topic-post .post__row {
+    border-color: inherit;
+  }
+
+  /* Boutons du message : leur contour coloré, sans la grande barre ni les aplats */
+  #main #topic .topic-post .post-controls {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+
+    .btn-flat:not(:hover) {
+      background: none !important;
+
+      .d-icon,
+      .d-button-label {
+        color: var(--n-doux) !important;
+      }
+    }
+  }
+}
+
+/* Blocs « electric » : leur style vit dans les anciens thèmes Jelly, en voici la version 2027. */
+
+.electricblue,
+.electricdarkblue {
+  --n-bloc: #365fe0;
+}
+
+.electricred {
+  --n-bloc: #f44444;
+}
+
+.electricgreen {
+  --n-bloc: #4caf50;
+}
+
+.electricviolet {
+  --n-bloc: #9d4ced;
+}
+
+.electricpink {
+  --n-bloc: #fe9aba;
+}
+
+.electricgrey {
+  --n-bloc: #b2b8ba;
+}
+
+.electricfluog {
+  --n-bloc: #69f807;
+}
+
+.electricpanther {
+  --n-bloc: #008c64;
+}
+
+.cooked
+  :is(
+    .electricblue,
+    .electricdarkblue,
+    .electricred,
+    .electricgreen,
+    .electricviolet,
+    .electricpink,
+    .electricgrey,
+    .electricfluog,
+    .electricpanther
+  ) {
+  --n-bloc-texte: oklch(from var(--n-bloc) var(--n-ct-l) c h);
+
+  margin-block: 0.4em;
+  padding-inline: 0.4em;
+  border: 1.5px solid var(--n-bloc);
+  border-radius: 1em;
+
+  :is(h1, h2, h3, strong, em) {
+    color: var(--n-bloc-texte);
+  }
+
+  :is(h1, h2, h3, strong) {
+    text-transform: uppercase;
+  }
+
+  table {
+    width: 100%;
+    padding: 0.2em;
+    border-spacing: 6px;
+    border-collapse: separate;
+  }
+
+  tr {
+    border: 0;
+  }
+
+  :is(th, td) {
+    border: 1.5px solid var(--n-bloc);
+    border-radius: 1em;
+  }
+
+  td a {
+    color: var(--n-bloc-texte);
+  }
+}
