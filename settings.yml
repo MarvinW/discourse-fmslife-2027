@@ -242,6 +242,205 @@ lien_achat:
   description:
     fr: "Lien affilié « acheter FM27 » en bas de l'accueil, avec la mention de la commission. Vide : rien n'est affiché."
     en: "Affiliate link at the bottom of the home page. Leave empty to hide it."
+rangs:
+  type: objects
+  default:
+    - nom: "Groot"
+      pseudos: "Groot"
+      groupes: "Grootinho"
+      equipe: false
+      couleur: "#ffb600"
+      motif: groot
+    - nom: "CaptainAmericka"
+      pseudos: "CaptainAmericka"
+      groupes: ""
+      equipe: false
+      couleur: "#ffb600"
+      motif: captainamericka
+    - nom: "Rhino"
+      pseudos: "Rhino"
+      groupes: "RhinoFeros"
+      equipe: false
+      couleur: "#3fbf88"
+      motif: rhino
+    - nom: "Akasha"
+      pseudos: "Akasha"
+      groupes: "AccAkasha"
+      equipe: false
+      couleur: "#d94a4a"
+      motif: akasha
+    - nom: "Tray"
+      pseudos: "Tray"
+      groupes: "Monaco"
+      equipe: false
+      couleur: "#ee3b44"
+      motif: tray
+    - nom: "Duchesse_Du_Buisson"
+      pseudos: "Duchesse_Du_Buisson"
+      groupes: "Mommy"
+      equipe: false
+      couleur: "#ff5c8a"
+      motif: maman
+    - nom: "Kristo"
+      pseudos: "Kristo"
+      groupes: "LogoLegend"
+      equipe: false
+      couleur: "#a8b86a"
+      motif: kristo
+    - nom: "Irons"
+      pseudos: "Irons"
+      groupes: "HammersIrons"
+      equipe: false
+      couleur: "#b8485f"
+      motif: irons
+    - nom: "Guru"
+      pseudos: "Guru"
+      groupes: "GuruGroup"
+      equipe: false
+      couleur: "#f0403c"
+      motif: guru
+    - nom: "JoseSoares"
+      pseudos: "JoseSoares"
+      groupes: "Tacticien"
+      equipe: false
+      couleur: "#3ecf6b"
+      motif: josesoares
+    - nom: "Krysler76"
+      pseudos: "Krysler76"
+      groupes: ""
+      equipe: false
+      couleur: "#f0982e"
+      motif: krysler
+    - nom: "MacGamiing"
+      pseudos: "MacGamiing"
+      groupes: ""
+      equipe: false
+      couleur: "#ffa45c"
+      motif: macgamiing
+    - nom: "Modérateurs et admins"
+      pseudos: ""
+      groupes: "FMMods"
+      equipe: true
+      couleur: "#b57bff"
+      motif: moderateur
+    - nom: "FM Club"
+      pseudos: ""
+      groupes: "FMClub"
+      equipe: false
+      couleur: "#9cc3f5"
+      motif: fmclub
+    - nom: "Streamer FM"
+      pseudos: ""
+      groupes: "Streaming"
+      equipe: false
+      couleur: "#f4802c"
+      motif: streaming
+    - nom: "Légende tactique"
+      pseudos: ""
+      groupes: "Tactical_Legends"
+      equipe: false
+      couleur: "#5fd3a8"
+      motif: tactique
+    - nom: "Récit légendaire"
+      pseudos: ""
+      groupes: "StoryLegend"
+      equipe: false
+      couleur: "#f2cf41"
+      motif: recit
+    - nom: "Légende du maillot"
+      pseudos: ""
+      groupes: "KitMaster_Legends"
+      equipe: false
+      couleur: "#4fd0d6"
+      motif: maillot
+    - nom: "FMSLife Légende"
+      pseudos: ""
+      groupes: "FMSLegende"
+      equipe: false
+      couleur: "#f2dca6"
+      motif: legende
+    - nom: "Légendaire"
+      pseudos: ""
+      groupes: "Legendary"
+      equipe: false
+      couleur: "#6fcdf0"
+      motif: legendaire
+    - nom: "International"
+      pseudos: ""
+      groupes: "International"
+      equipe: false
+      couleur: "#f0d98c"
+      motif: international
+    - nom: "Pro"
+      pseudos: ""
+      groupes: "Pro"
+      equipe: false
+      couleur: "#e0cf9c"
+      motif: pro
+    - nom: "Semi-Pro"
+      pseudos: ""
+      groupes: "SemiPro"
+      equipe: false
+      couleur: "#b2b8ba"
+      motif: semipro
+    - nom: "Amateur"
+      pseudos: ""
+      groupes: "Amateur"
+      equipe: false
+      couleur: "#cd7f4b"
+      motif: amateur
+  schema:
+    name: "rang"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      pseudos:
+        type: string
+      groupes:
+        type: string
+      equipe:
+        type: boolean
+      couleur:
+        type: string
+        required: true
+      motif:
+        type: enum
+        default: aucun
+        choices:
+          - aucun
+          - groot
+          - captainamericka
+          - rhino
+          - akasha
+          - tray
+          - maman
+          - kristo
+          - irons
+          - guru
+          - josesoares
+          - krysler
+          - macgamiing
+          - moderateur
+          - fmclub
+          - streaming
+          - tactique
+          - recit
+          - maillot
+          - legende
+          - legendaire
+          - international
+          - pro
+          - semipro
+          - amateur
+      image:
+        type: upload
+      image_jour:
+        type: upload
+  description:
+    fr: "Rangs affichés sur les messages. « pseudos » et « groupes » : un ou plusieurs noms séparés par des virgules (le groupe doit être le groupe principal du membre). « equipe » : tous les modérateurs et administrateurs. Un pseudo passe avant l'équipe, qui passe avant le groupe. « image » remplace le motif fourni : 1600 × 120, fond transparent ; « image_jour » est facultative."
+    en: "Ranks shown on posts. “pseudos” and “groupes”: one or more names separated by commas (the group must be the member's primary group). “equipe”: all moderators and admins. A username wins over staff, which wins over a group. “image” replaces the built-in pattern: 1600 × 120, transparent; “image_jour” is optional."
 svg_icons:
   type: list
   list_type: compact

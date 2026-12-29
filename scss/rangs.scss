@@ -1,142 +1,8 @@
-/* Rangs FMSLife : la couleur et le motif de chaque groupe, en haut à droite de ses messages.
-   Couleurs et images reprises du composant FMSLife_Electric_0Rangs (non modifié), sauf les
-   rangs à étoiles : bronze, argent, puis deux ors
-   pastel (Pro, International), bien distincts de l’orangé de Groot. */
+/* Rangs FMSLife : la couleur et le motif de chaque rang, en haut à droite des messages.
+   Qui a quel rang, sa couleur et son motif : réglage « rangs » du thème (voir lib/rangs.js). */
 
-.group-Grootinho {
-  --n-rang: #ffb600;
-  --n-rang-motif: url(#{$rang_grootinho});
-}
-
-.group-FMMods {
-  --n-rang: #aa47e9;
-  --n-rang-motif: url(#{$rang_fmmods});
-}
-
-.group-Pro {
-  --n-rang: #e9e2cc;
-  --n-rang-motif: url(#{$rang_pro});
-}
-
-.group-AccAkasha {
-  --n-rang: #c33939;
-  --n-rang-motif: url(#{$rang_accakasha});
-}
-
-.group-Amateur {
-  --n-rang: #cd7f4b;
-  --n-rang-motif: url(#{$rang_amateur});
-}
-
-.group-International {
-  --n-rang: #f0e0ac;
-  --n-rang-motif: url(#{$rang_international});
-}
-
-.group-SemiPro {
-  --n-rang: #b2b8ba;
-  --n-rang-motif: url(#{$rang_semipro});
-}
-
-.group-FMSLegende {
-  --n-rang: #f7e4b2;
-  --n-rang-motif: url(#{$rang_fmslegende});
-}
-
-.group-FMClub {
-  --n-rang: #003b77;
-  --n-rang-motif: url(#{$rang_fmclub});
-}
-
-.group-StoryLegend {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_storylegend});
-}
-
-.group-Legendary {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_legendary});
-}
-
-.group-Tactical_Legends {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_tactical_legends});
-}
-
-.group-HammersIrons {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_hammersirons});
-}
-
-.group-Graphiste {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_graphiste});
-}
-
-.group-KitMaster_Legends {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_kitmaster_legends});
-}
-
-.group-LogoLegend {
-  --n-rang: #a0eafc;
-  --n-rang-motif: url(#{$rang_logolegend});
-}
-
-.group-Stories {
-  --n-rang: #f2db41;
-  --n-rang-motif: url(#{$rang_stories});
-}
-
-.group-GuruGroup {
-  --n-rang: #34cf31;
-  --n-rang-motif: url(#{$rang_gurugroup});
-}
-
-.group-Mommy {
-  --n-rang: #ff0054;
-  --n-rang-motif: url(#{$rang_mommy});
-}
-
-.group-Monaco {
-  --n-rang: #c30000;
-  --n-rang-motif: url(#{$rang_monaco});
-}
-
-.group-Streaming {
-  --n-rang: #f4802c;
-  --n-rang-motif: url(#{$rang_streaming});
-}
-
-.group-RhinoFeros {
-  --n-rang: #3aad7a;
-  --n-rang-motif: url(#{$rang_rhinoferos});
-}
-
-.topic-post:is(
-    .group-Grootinho,
-    .group-FMMods,
-    .group-Pro,
-    .group-AccAkasha,
-    .group-Amateur,
-    .group-International,
-    .group-SemiPro,
-    .group-FMSLegende,
-    .group-FMClub,
-    .group-StoryLegend,
-    .group-Legendary,
-    .group-Tactical_Legends,
-    .group-HammersIrons,
-    .group-Graphiste,
-    .group-KitMaster_Legends,
-    .group-LogoLegend,
-    .group-Stories,
-    .group-GuruGroup,
-    .group-Mommy,
-    .group-Monaco,
-    .group-Streaming,
-    .group-RhinoFeros
-  ) {
+.topic-post.fms-rang {
+  --n-rang-motif: var(--n-rang-motif-nuit);
   --n-rang-fond: var(--n-carte);
   --n-rang-texte: oklch(from var(--n-rang) var(--n-ct-l) c h);
   /* Traits : les couleurs les plus sombres (FM Club) sont éclaircies */
@@ -148,6 +14,7 @@
       linear-gradient(90deg, var(--n-rang-fond) 35%, transparent 80%),
       linear-gradient(180deg, transparent 80%, var(--n-rang-fond)),
       var(--n-rang-motif);
+    background-clip: padding-box;
     background-position: right top;
     background-repeat: no-repeat;
     background-size: min(100%, 800px) 61px, min(100%, 800px) 61px, 800px 60px;
@@ -197,10 +64,10 @@
   }
 }
 
-/* Mode Jour : les images ont un fond sombre, une lueur de la couleur du rang les remplace */
+/* Mode Jour : les mêmes motifs, dessinés plus foncés */
 @container style(--scheme-type: light) {
-  .topic-post.topic-post .post__row {
-    --n-rang-motif: linear-gradient(color-mix(in srgb, var(--n-rang, transparent) 45%, transparent), transparent);
+  .topic-post.fms-rang .post__row {
+    --n-rang-motif: var(--n-rang-motif-jour);
   }
 }
 

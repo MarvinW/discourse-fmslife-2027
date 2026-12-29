@@ -58,7 +58,7 @@
   border-radius: 12px;
 }
 
-.cooked blockquote,
+.cooked aside.quote blockquote,
 .cooked aside.quote .title,
 .cooked aside.onebox,
 .cooked pre code {
@@ -73,6 +73,38 @@
 
 .cooked blockquote {
   border-radius: var(--n-r);
+  background: var(--n-carte-haute);
+}
+
+/* Dans un bloc coloré (jelly, tableaux, compétitions), la citation garde le contour et le bord
+   gauche de sa couleur, définis par le pack. Ailleurs, pas de cadre. */
+.cooked
+  blockquote:not(
+    :where(
+        [class*="jelly_"],
+        .fms-jelly-perso,
+        [class*="coltab"],
+        [class*="colortab"],
+        [class*="tableaua"],
+        .tabangers,
+        .tabbordeaux,
+        .tablosc,
+        .tabmarseille,
+        .tabmetz,
+        .tabmonaco,
+        .tabmontpellier,
+        .tabnantes,
+        .tabparis,
+        .tabrennes,
+        .tabsainte,
+        .tabsaopaulo,
+        .tabtoulouse,
+        .colmacouille,
+        .malakai
+      )
+      *
+  ) {
+  border: 0;
 }
 
 .cooked aside.quote .title {
@@ -99,6 +131,42 @@
 
 .small-action {
   border: 0;
+}
+
+/* « Dernière visite » : un repère entre deux messages, sur toute leur largeur */
+.small-action.topic-post-visited {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.small-action.topic-post-visited .topic-post-visited-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 14px 0;
+  border: 0;
+  color: light-dark(var(--danger), oklch(from var(--danger) 0.72 0.15 h));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentcolor;
+    opacity: 0.55;
+  }
+
+  .topic-post-visited-message {
+    padding: 0;
+    background: none;
+  }
 }
 
 /* Textes secondaires d'un sujet : lisibles aussi en mode Jour */
@@ -239,8 +307,14 @@ body.signup-page .signup-body p {
   background: var(--n-carte);
 }
 
+/* Trait vide sous le dernier message, quand aucune fermeture n’est programmée */
+.topic-timer-info {
+  max-width: none;
+  border-top: 0;
+}
+
 /* Résumé du sujet : aligné sur les messages */
-.topic-map.--op {
+.topic-map:is(.--op, .--bottom) {
   box-sizing: border-box;
   width: 100%;
   max-width: none;

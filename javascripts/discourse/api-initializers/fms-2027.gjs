@@ -23,6 +23,7 @@ import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
+import installerRangs from "../lib/rangs";
 
 const AuteurEntete = <template>
   <th class="topic-list-data fms-auteur" scope="col"><span
@@ -62,6 +63,7 @@ const AvatarMobile = <template>
 
 export default apiInitializer((api) => {
   installerMenu(api);
+  installerRangs(api);
 
   // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
   api.registerValueTransformer("post-class", ({ value, context }) =>

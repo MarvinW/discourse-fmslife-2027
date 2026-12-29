@@ -243,4 +243,9 @@ body.fms-recit:is(.tag-grootstory, .tag-groot) #main #topic {
   td a {
     color: var(--n-bloc-texte);
   }
+
+  blockquote {
+    border: 1.5px solid var(--n-bloc);
+    border-left-width: 5px;
+  }
 }
