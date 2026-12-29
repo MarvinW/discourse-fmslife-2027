@@ -1,6 +1,7 @@
 /* Rangs FMSLife : la couleur et le motif de chaque groupe, en haut à droite de ses messages.
    Couleurs et images reprises du composant FMSLife_Electric_0Rangs (non modifié), sauf les
-   rangs à étoiles : bronze, argent, or clair, or. */
+   rangs à étoiles : bronze, argent, puis deux ors
+   pastel (Pro, International), bien distincts de l’orangé de Groot. */
 
 .group-Grootinho {
   --n-rang: #ffb600;
@@ -13,7 +14,7 @@
 }
 
 .group-Pro {
-  --n-rang: #e6cf9a;
+  --n-rang: #e9e2cc;
   --n-rang-motif: url(#{$rang_pro});
 }
 
@@ -28,7 +29,7 @@
 }
 
 .group-International {
-  --n-rang: #f2c14e;
+  --n-rang: #f0e0ac;
   --n-rang-motif: url(#{$rang_international});
 }
 
