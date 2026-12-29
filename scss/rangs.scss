@@ -3,6 +3,7 @@
 
 .topic-post.fms-rang {
   --n-rang-motif: var(--n-rang-motif-nuit);
+  --n-rang-symbole: var(--n-rang-symbole-nuit);
   --n-rang-fond: var(--n-carte);
   --n-rang-texte: oklch(from var(--n-rang) var(--n-ct-l) c h);
   /* Traits : les couleurs les plus sombres (FM Club) sont éclaircies */
@@ -64,10 +65,39 @@
   }
 }
 
+/* Rappel du motif : son symbole dans l'étiquette du titre, ou seul dans la même étiquette s'il n'y a pas de titre */
+.topic-post.fms-rang-symbole {
+  .names .user-title::before,
+  .names:not(:has(.user-title))::after {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin-right: 6px;
+    background: var(--n-rang-symbole) center / contain no-repeat;
+    vertical-align: middle;
+  }
+
+  .names:not(:has(.user-title))::after {
+    order: 9;
+    box-sizing: border-box;
+    width: 43px;
+    height: 24px;
+    margin-right: 0;
+    align-self: center;
+    border-radius: 999px;
+    background:
+      var(--n-rang-symbole) center / 19px 19px no-repeat,
+      color-mix(in srgb, var(--n-rang) 16%, var(--n-rang-fond));
+  }
+}
+
 /* Mode Jour : les mêmes motifs, dessinés plus foncés */
 @container style(--scheme-type: light) {
   .topic-post.fms-rang .post__row {
     --n-rang-motif: var(--n-rang-motif-jour);
+    --n-rang-symbole: var(--n-rang-symbole-jour);
   }
 }
 

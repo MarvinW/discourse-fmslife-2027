@@ -18,8 +18,18 @@ function regle(rang, index) {
   const nuit = rang.image || fournies[`motif_${rang.motif}_nuit`];
   const jour =
     rang.image_jour || rang.image || fournies[`motif_${rang.motif}_jour`];
+  // Le symbole fourni va avec le motif fourni : une image importée demande le sien
+  const symbole = (mode) =>
+    rang.symbole || (rang.image ? null : fournies[`symbole_${rang.motif}_${mode}`]);
   const couleur = CSS.supports("color", rang.couleur) ? rang.couleur : "#b2b8ba";
-  return `.fms-rang-${index}{--n-rang:${couleur};--n-rang-motif-nuit:${image(nuit)};--n-rang-motif-jour:${image(jour)}}`;
+  return `.fms-rang-${index}{--n-rang:${couleur};--n-rang-motif-nuit:${image(nuit)};--n-rang-motif-jour:${image(jour)};--n-rang-symbole-nuit:${image(symbole("nuit"))};--n-rang-symbole-jour:${image(symbole("jour"))}}`;
+}
+
+function aSymbole(rang) {
+  return Boolean(
+    rang.symbole ||
+      (!rang.image && settings.theme_uploads?.[`symbole_${rang.motif}_nuit`])
+  );
 }
 
 export default function installerRangs(api) {
@@ -52,8 +62,10 @@ export default function installerRangs(api) {
       pseudos.get(post.username.toLowerCase()) ??
       (post.staff ? equipe : null) ??
       groupes.get(post.primary_group_name?.toLowerCase());
-    return index === undefined
-      ? value
-      : [...value, "fms-rang", `fms-rang-${index}`];
+    if (index === undefined) {
+      return value;
+    }
+    const classes = [...value, "fms-rang", `fms-rang-${index}`];
+    return aSymbole(rangs[index]) ? [...classes, "fms-rang-symbole"] : classes;
   });
 }
