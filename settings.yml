@@ -257,13 +257,53 @@ accueil_vitrine:
   description:
     fr: "Accueil : catégorie des trois grandes vignettes."
     en: "Home: category of the three large cards."
+accueil_sous_categories:
+  type: list
+  list_type: simple
+  default: "/c/fm27/challenges/174|/c/fm27/world-tour/176|/c/fm27/scouting-universe/175|/c/fm27/mods-box/177"
+  description:
+    fr: "Accueil : sous les trois vignettes, une colonne de trois sujets par sous-catégorie. Une sous-catégorie vide n'apparaît pas."
+    en: "Home: below the three cards, one column of three topics per subcategory. Empty ones are hidden."
+accueil_decouvertes:
+  type: list
+  list_type: simple
+  default: "/c/articles/130"
+  description:
+    fr: "Accueil : catégories des jeunes talents. Les nouveaux articles d'abord, puis une sélection qui change chaque jour."
+    en: "Home: young talents categories. New articles first, then a selection that changes daily."
+accueil_tactiques:
+  type: list
+  list_type: simple
+  default: "/c/tactiques/tactiques-fm22/63|/c/tactiques/tactiques-fm23/121"
+  description:
+    fr: "Accueil : catégories des tactiques (guides et retranscriptions). Même principe."
+    en: "Home: tactics categories (guides and recreations). Same principle."
 accueil_progresser:
   type: list
   list_type: simple
-  default: "/c/guides-fm/90|/c/tactiques/24|/c/articles/130"
+  default: "/c/guides-fm/90"
   description:
-    fr: "Accueil : catégories de « Pour progresser », un sujet par catégorie."
-    en: "Home: “Get better” categories, one topic each."
+    fr: "Accueil : catégories de « Pour progresser ». Les guides les plus aimés, les récents étant favorisés."
+    en: "Home: “Get better” categories. Most liked guides, recent ones first."
+accueil_progresser_choisis:
+  type: list
+  list_type: simple
+  default: ""
+  description:
+    fr: "Accueil : sujets à placer en tête de « Pour progresser ». Colle les liens. Vide : choix automatique."
+    en: "Home: topics to put first in “Get better”. Paste their links. Empty: automatic."
+choix_accent:
+  type: bool
+  default: true
+  description:
+    fr: "Bouton palette : chacun choisit sa couleur d'accentuation (gardée dans son navigateur)."
+    en: "Palette button: everyone picks their own accent colour (kept in their browser)."
+lien_achat_entete:
+  type: string
+  default: "/t/se-procurer-fm27/15925"
+  description:
+    fr: "Icône « Acheter FM27 » de l'en-tête, utilisée quand le lien affilié ci-dessous est vide. Vide : pas d'icône."
+    en: "“Buy FM27” header icon, used when the affiliate link below is empty. Empty: no icon."
 barre_mobile:
   type: bool
   default: true
@@ -495,4 +535,4 @@ rangs:
 svg_icons:
   type: list
   list_type: compact
-  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments|calendar-days|pencil|chart-simple|chevron-down|heart|eye|eye-slash|quote-right|check"
+  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments|calendar-days|pencil|chart-simple|chevron-down|heart|eye|eye-slash|quote-right|check|palette|hand-holding-heart|cart-shopping"

@@ -247,6 +247,41 @@ body.fms-page-accueil #whos-online {
   gap: 40px;
 }
 
+.fms-deux.--egales {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Une colonne par sous-catégorie */
+.fms-colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.fms-colonne {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--n-carte);
+
+  // Discourse pose une marge sur « #list-area h2 »
+  h2:not(#fms-aucun) {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h2 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  li + li {
+    margin-top: 14px;
+  }
+}
+
 .fms-sujets {
   display: flex;
   flex-direction: column;
@@ -324,6 +359,30 @@ body.fms-page-accueil #whos-online {
     font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
+  }
+
+  &:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &.--petite {
+    align-items: flex-start;
+
+    img {
+      width: 84px;
+      border-radius: 8px;
+    }
+
+    h3 {
+      margin-bottom: 2px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .fms-doux {
+      font-size: 13px;
+    }
   }
 }
 

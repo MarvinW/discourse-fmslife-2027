@@ -4,10 +4,11 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 
 ## Ce qu'il fait
 
-- **En-tête** uni avec recherche visible : Discord et Soutenir pour les visiteurs, « Nouveau sujet » pour les membres
+- **En-tête** uni avec recherche visible : icônes soutien, achat (`lien_achat`, sinon `lien_achat_entete`) et palette pour tous, Discord pour les visiteurs, « Nouveau sujet » pour les membres
 - **Menu de gauche** rangé par envie (réglage `menu`). Il remplace les catégories et étiquettes suivies ; menu vide = celui de Discourse
 - **Liste des sujets** : une surface par sujet, drapeau et écusson à gauche, titre, catégorie, dernier message, puis avatar de l'auteur, réponses et vues ; les étiquettes ouvrent la ligne : statut (plume) et saison d'un récit, et les émojis « balise » des titres ([GUIDE], [FM27], [CHALLENGE]…) écrits en vrai texte. Pour en ajouter une : `lib/balises.js`. Les émojis « [logo] CLUB » et ceux des sélections sont remplacés par l'étiquette « Club » ou « Nation » et l'écusson en couleur ; correspondances dans `lib/clubs.js`, « 2 nouveaux » en toutes lettres
-- **Accueil** à l'adresse principale, pour les visiteurs (réglage `accueil`) : récit à la une (choisi avec `accueil_recit_choisi`, visuel de secours `accueil_recit_visuel`, sinon automatique), accès rapides, sujets du moment. Tout vient des catégories choisies dans les réglages
+- **Accueil** à l'adresse principale, pour les visiteurs (réglage `accueil`) : récit à la une (choisi avec `accueil_recit_choisi`, visuel de secours `accueil_recit_visuel`, sinon automatique), accès rapides, sujets du moment, une colonne par sous-catégorie de FM27, jeunes talents, tactiques, récits en cours et guides. Tout vient des catégories choisies dans les réglages
+- **Page d'un sujet** : la première image se fond dans l'en-tête si elle est assez grande (600 px) et plus large que haute ; sinon la couleur de la catégorie reste seule
 - **Récits** (catégorie `categorie_recits`) : colonne de lecture, auteur, bouton Suivre (surveille le sujet), chapitres, mode lecture
 - **Toutes les catégories** : une carte par thème (réglages `rubriques` et `categories_archives`). Une catégorie oubliée s'ajoute à la suite
 - **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
@@ -41,6 +42,8 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - `scss/rangs.scss`, `javascripts/discourse/lib/rangs.js` : rangs des messages. Qui, couleur et motif se règlent dans `rangs` ; motifs fournis dans `assets/motif_*.png` (nuit et jour, 1600 × 120), symboles devant les titres dans `assets/symbole_*.png` (96 × 96), bandes des grands symboles dans `assets/symboles_*.png` (160 px par symbole) pour l'étiquette à plusieurs symboles (`tous_les_symboles`) et la bulle au survol (`lib/bulle-rang.js`)
 - `scss/notifications.scss`, `scss/profil.scss`, `scss/profil-pages.scss` (activité, notifications, préférences), `scss/editeur.scss` : ces écrans
 - `scss/plumes.scss` : étiquettes de statut des récits
+- `components/fms-accent.gjs`, `lib/accent.js` : bouton palette, chacun choisit sa couleur d'accentuation (réglage `choix_accent`, gardée dans le navigateur ; clarté adaptée au Jour et à la Nuit dans `scss/base.scss`)
+- `lib/donnees-accueil.js` : choix des sujets de l'accueil. Vignettes : derniers actifs. Colonnes : `accueil_sous_categories`. Jeunes talents et tactiques : les nouveaux, puis une sélection qui change chaque jour. « Pour progresser » : liens de `accueil_progresser_choisis`, puis guides les plus aimés, les récents favorisés
 - `scss/accueil.scss` : accueil, toutes les catégories, inscription
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre
 - `scss/adaptations-mobiles.scss` : adaptations mobiles

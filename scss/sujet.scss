@@ -32,6 +32,18 @@
   text-wrap: balance;
 }
 
+/* Hors récit, la première image du sujet se fond aussi derrière le titre */
+body:not(.fms-recit) #topic-title:has(.fms-recit-fond) {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(220px, 15vw, 300px);
+
+  .title-wrapper {
+    width: 100%;
+    max-width: min(760px, 56%);
+  }
+}
+
 .topic-post {
   margin-bottom: 10px;
 }

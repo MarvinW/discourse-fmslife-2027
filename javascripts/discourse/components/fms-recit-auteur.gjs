@@ -41,6 +41,13 @@ export default class FmsRecitAuteur extends Component {
     return niveau >= SURVEILLER;
   }
 
+  // Hors récit : seulement une vraie image large, pas une petite capture ni un portrait
+  get fond() {
+    const { image_url: image, isPrivateMessage: prive, thumbnails } = this.topic;
+    const { width, height } = thumbnails?.[0] ?? {};
+    return !prive && width >= 600 && width >= height * 1.2 ? image : null;
+  }
+
   suivre = async () => {
     try {
       const { id, details } = this.topic;
@@ -72,6 +79,9 @@ export default class FmsRecitAuteur extends Component {
       </div>
       <FmsChiffres @topic={{this.topic}} />
     {{else}}
+      {{#if this.fond}}
+        <img class="fms-recit-fond" src={{this.fond}} alt="" {{on "load" mesurerImage}} />
+      {{/if}}
       <FmsEmblemes @topic={{this.topic}} />
       <FmsSaison @topic={{this.topic}} />
       {{yield}}

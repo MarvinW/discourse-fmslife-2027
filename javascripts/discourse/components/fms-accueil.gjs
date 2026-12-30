@@ -7,7 +7,7 @@ import bodyClass from "discourse/helpers/body-class";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
-import donneesAccueil from "../lib/donnees-accueil";
+import donneesAccueil, { suiteAccueil } from "../lib/donnees-accueil";
 import { mesurerImage } from "../lib/images-pales";
 import { categorieDe } from "../lib/liens";
 
@@ -19,6 +19,7 @@ export default class FmsAccueil extends Component {
   @service site;
 
   @tracked donnees = null;
+  @tracked suite = null;
 
   constructor() {
     super(...arguments);
@@ -29,6 +30,11 @@ export default class FmsAccueil extends Component {
     const donnees = await donneesAccueil();
     if (!this.isDestroying && !this.isDestroyed) {
       this.donnees = donnees;
+    }
+    // Plus bas dans la page : chargé ensuite, sans retarder le haut
+    const suite = await suiteAccueil();
+    if (!this.isDestroying && !this.isDestroyed) {
+      this.suite = suite;
     }
   }
 
@@ -67,6 +73,14 @@ export default class FmsAccueil extends Component {
     };
   }
 
+  get lienDecouvertes() {
+    return settings.accueil_decouvertes.split("|")[0];
+  }
+
+  get lienTactiques() {
+    return categorieDe(settings.accueil_tactiques.split("|")[0])?.parentCategory?.url ?? "/categories";
+  }
+
   get lienRecit() {
     return this.donnees?.une?.url ?? settings.accueil_recits;
   }
@@ -91,6 +105,7 @@ export default class FmsAccueil extends Component {
             {{#unless this.currentUser}}
               <a class="btn btn-default" href="/signup">{{i18n (themePrefix "accueil.rejoindre")}}</a>
             {{/unless}}
+            <a class="btn btn-default" href="/latest">{{i18n (themePrefix "accueil.recents")}}</a>
           </div>
           {{#if this.donnees.stats}}
             <p class="fms-accueil__preuve"><b>{{this.actifs}}</b> {{i18n (themePrefix "accueil.preuve_lien")}} <b>{{this.messages}}</b> {{i18n (themePrefix "accueil.preuve_fin")}}</p>
@@ -133,6 +148,55 @@ export default class FmsAccueil extends Component {
               </a>
             {{/each}}
           </div>
+        </section>
+      {{/if}}
+
+      {{#if this.donnees.listes.length}}
+        <section class="fms-colonnes">
+          {{#each this.donnees.listes as |liste|}}
+            <div class="fms-colonne" style={{couleur liste.categorie}}>
+              <h2><a href={{liste.categorie.url}}><i class="fms-marque" aria-hidden="true"></i>{{liste.categorie.name}}</a></h2>
+              <ul>
+                {{#each liste.sujets as |sujet|}}
+                  <li><a class="fms-mini --petite" href={{sujet.url}}>
+                      {{#if sujet.image}}<img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />{{/if}}
+                      <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{dFormatDate sujet.date format="medium" leaveAgo="true" noTitle=true}}, {{sujet.messages}}</span></span>
+                    </a></li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/each}}
+        </section>
+      {{/if}}
+
+      {{#if this.suite}}
+        <section class="fms-deux --egales">
+          {{#if this.suite.decouvertes.length}}
+            <div>
+              <div class="fms-section"><h2>{{i18n (themePrefix "accueil.decouvertes")}}</h2><a href={{this.lienDecouvertes}}>{{i18n (themePrefix "accueil.tout_voir")}}</a></div>
+              <div class="fms-minis">
+              {{#each this.suite.decouvertes as |sujet|}}
+                <a class="fms-mini" href={{sujet.url}}>
+                  <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
+                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
+                </a>
+              {{/each}}
+              </div>
+            </div>
+          {{/if}}
+          {{#if this.suite.tactiques.length}}
+            <div>
+              <div class="fms-section"><h2>{{i18n (themePrefix "accueil.tactiques")}}</h2><a href={{this.lienTactiques}}>{{i18n (themePrefix "accueil.tout_voir")}}</a></div>
+              <div class="fms-minis">
+              {{#each this.suite.tactiques as |sujet|}}
+                <a class="fms-mini" href={{sujet.url}}>
+                  <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
+                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
+                </a>
+              {{/each}}
+              </div>
+            </div>
+          {{/if}}
         </section>
       {{/if}}
 

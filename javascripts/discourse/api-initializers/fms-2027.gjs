@@ -30,6 +30,7 @@ import FmsRecitHaut from "../components/fms-recit-haut";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
+import installerAccent from "../lib/accent";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { estEpisode } from "../lib/episode";
@@ -89,6 +90,7 @@ const AvatarMobile = <template>
 </template>;
 
 export default apiInitializer((api) => {
+  installerAccent();
   installerMenu(api);
   installerRangs(api);
   installerNotifications(api);

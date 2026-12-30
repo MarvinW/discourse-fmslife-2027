@@ -258,6 +258,7 @@ a.fms-barre__lien:is(:link, :visited, :hover, :focus) {
 
 .fms-accueil__tete,
 .fms-deux,
+.fms-deux.--egales,
 .fms-categories,
 body.signup-page .signup-body {
   grid-template-columns: minmax(0, 1fr);
@@ -291,6 +292,16 @@ body.signup-page .signup-body {
 .fms-porte img {
   width: 46px;
   height: 46px;
+}
+
+.d-header > .wrap > .contents {
+  gap: 4px;
+}
+
+.fms-outils .btn.btn-flat {
+  min-width: 40px;
+  padding: 0;
+  font-size: 20px;
 }
 
 .fms-porte small {
@@ -382,6 +393,15 @@ body.fms-recit #topic-title .title-wrapper {
   width: 100%;
   height: 230px;
   mask-image: linear-gradient(#000 55%, transparent);
+}
+
+body:not(.fms-recit) #topic-title:has(.fms-recit-fond) {
+  min-height: 0;
+  padding: 206px 18px 20px;
+
+  .title-wrapper {
+    max-width: none;
+  }
 }
 
 .fms-recit-auteur .fms-suivre.btn {

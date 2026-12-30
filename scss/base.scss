@@ -72,6 +72,29 @@ html body[class*="category-"] {
   background-image: none;
 }
 
+/* Couleur choisie par le visiteur (lib/accent.js) : assez claire la nuit, assez foncée le jour.
+   Les teintes dérivées de Discourse suivent. Un habillage de récit, posé sur body, passe devant. */
+html:root.fms-accent {
+  --tertiary: light-dark(
+    oklch(from var(--fms-accent) min(l, 0.5) c h),
+    oklch(from var(--fms-accent) max(l, 0.74) c h)
+  );
+  --tertiary-rgb: var(--fms-accent-rgb);
+  --quaternary: var(--tertiary);
+  --quaternary-low: color-mix(in srgb, var(--tertiary) 30%, var(--secondary));
+  --tertiary-hover: color-mix(in srgb, var(--tertiary) 80%, var(--primary));
+
+  @each $nom, $part in ("very-low": 10%, "low": 15%, "medium": 50%, "high": 80%, "25": 7%, "50": 10%, "100": 12%, "200": 13%, "300": 15%, "400": 26%, "500": 37%, "600": 50%, "700": 60%, "800": 70%, "900": 80%) {
+    --tertiary-#{$nom}: color-mix(in srgb, var(--tertiary) #{$part}, var(--secondary));
+  }
+
+  --tertiary-or-tertiary-low: light-dark(var(--tertiary), var(--tertiary-low));
+  --tertiary-low-or-tertiary-high: light-dark(var(--tertiary-low), var(--tertiary-high));
+  --tertiary-med-or-tertiary: light-dark(var(--tertiary-medium), var(--tertiary));
+  --tertiary-or-white: light-dark(var(--tertiary), #fff);
+  --topic-timeline-border-color: var(--tertiary-low-or-tertiary-high);
+}
+
 ::selection {
   background: var(--tertiary);
   color: var(--secondary);
