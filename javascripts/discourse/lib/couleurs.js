@@ -1,9 +1,11 @@
 // Beaucoup de récits ont été écrits pour un fond sombre : blanc, jaune, vert fluo… En mode Jour,
 // on repère les textes trop pâles pour leur fond ; sujet.scss les fonce en gardant leur teinte.
-// Le message n'est pas modifié, et rien ne change en mode Nuit.
+// En mode Nuit, seuls les liens sont vus : d'anciens habillages les colorent trop sombre.
+// Le message n'est pas modifié.
 
 const CONTRASTE_MINIMUM = 3;
-const CLASSES = ["fms-pale", "--sans-teinte"];
+const CONTRASTE_LIENS = 3.5;
+const CLASSES = ["fms-pale", "fms-sombre", "--sans-teinte"];
 
 const connues = new Map();
 let pinceau;
@@ -57,19 +59,17 @@ function lireFond(element, fonds) {
   return fonds.get(element);
 }
 
-function foncer(message) {
-  message.querySelectorAll(".fms-pale").forEach((e) => {
+function corriger(message) {
+  message.querySelectorAll(".fms-pale, .fms-sombre").forEach((e) => {
     e.classList.remove(...CLASSES);
     e.style.removeProperty("--fms-encre");
   });
   const mode = getComputedStyle(document.documentElement).getPropertyValue("--scheme-type");
-  if (mode.trim() !== "light") {
-    return;
-  }
-
+  const jour = mode.trim() === "light";
+  const minimum = jour ? CONTRASTE_MINIMUM : CONTRASTE_LIENS;
   const fonds = new Map();
-  const pales = [];
-  message.querySelectorAll("*").forEach((element) => {
+  const illisibles = [];
+  message.querySelectorAll(jour ? "*" : "a:not(.mention, .lightbox)").forEach((element) => {
     // Les modules du pack ont leurs propres couleurs, pensées pour leur propre fond
     if (!element.textContent.trim() || element.closest("[data-wrap], svg")) {
       return;
@@ -80,18 +80,18 @@ function foncer(message) {
     }
     const encre = lire(color);
     const fond = lireFond(element, fonds);
-    if (fond && encre[3] > 0 && contraste(poser(encre, fond), fond) < CONTRASTE_MINIMUM) {
+    if (fond && encre[3] > 0 && contraste(poser(encre, fond), fond) < minimum) {
       const [r, v, b] = encre;
       const sansTeinte = Math.max(r, v, b) - Math.min(r, v, b) < 24;
-      // Sur un fond sombre choisi par l'auteur, foncer aggraverait les choses
-      if (clarte(fond) > 0.4) {
-        pales.push([element, color, sansTeinte]);
+      // Foncer n'aide que sur un fond clair, éclaircir que sur un fond sombre
+      if (jour ? clarte(fond) > 0.4 : clarte(fond) < 0.1) {
+        illisibles.push([element, color, sansTeinte]);
       }
     }
   });
-  pales.forEach(([element, color, sansTeinte]) => {
+  illisibles.forEach(([element, color, sansTeinte]) => {
     element.style.setProperty("--fms-encre", color);
-    element.classList.add("fms-pale");
+    element.classList.add(jour ? "fms-pale" : "fms-sombre");
     element.classList.toggle("--sans-teinte", sansTeinte);
   });
 }
@@ -103,7 +103,7 @@ export default function installerCouleurs(api) {
       entrees.forEach(({ isIntersecting, target }) => {
         if (isIntersecting) {
           guetteur.unobserve(target);
-          foncer(target);
+          corriger(target);
         }
       }),
     { rootMargin: "600px" }

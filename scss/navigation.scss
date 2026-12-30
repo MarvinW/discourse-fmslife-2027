@@ -232,6 +232,15 @@
   white-space: nowrap;
 }
 
+/* La nuit, texte blanc ou presque noir selon le fond : certains habillages le rendent très sombre */
+.fms-creer.btn,
+#create-topic.btn-primary {
+  color: light-dark(
+    var(--secondary),
+    oklch(from var(--tertiary) clamp(0.2, (0.57 - l) * 999, 0.98) 0.01 h)
+  );
+}
+
 .d-header .fms-creer .d-icon {
   color: inherit;
 }

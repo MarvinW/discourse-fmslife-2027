@@ -46,8 +46,13 @@
   font-weight: 600;
 }
 
+/* Les anciens habillages changent --tertiary, parfois pour une couleur trop sombre la nuit :
+   même teinte, avec une clarté minimale. Le jour, la couleur reste telle quelle. */
 .topic-post.topic-owner .names .username a {
-  color: var(--tertiary);
+  color: light-dark(
+    var(--tertiary),
+    oklch(from var(--tertiary) max(l, 0.72) c h)
+  );
 }
 
 .cooked {
@@ -444,5 +449,12 @@ body.signup-page .signup-body p {
 
   .cooked .fms-pale.--sans-teinte:not(#fms-aucun) {
     color: var(--primary) !important;
+  }
+}
+
+/* L'inverse, la nuit : les liens trop sombres sont éclaircis */
+@container style(--scheme-type: dark) {
+  .cooked .fms-sombre:not(#fms-aucun) {
+    color: oklch(from var(--fms-encre) max(l, 0.72) c h) !important;
   }
 }
