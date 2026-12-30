@@ -1,4 +1,4 @@
-// Menu des notifications : des phrases complètes et les badges regroupés sur une ligne
+// Notifications (menu et page) : des phrases complètes et les badges regroupés sur une ligne
 import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import Edited from "discourse/lib/notification-types/edited";
@@ -6,6 +6,7 @@ import GrantedBadge from "discourse/lib/notification-types/granted-badge";
 import Liked from "discourse/lib/notification-types/liked";
 import Mentioned from "discourse/lib/notification-types/mentioned";
 import Replied from "discourse/lib/notification-types/replied";
+import { getRenderDirector } from "discourse/lib/notification-types-manager";
 import { escapeExpression } from "discourse/lib/utilities";
 import { i18n } from "discourse-i18n";
 
@@ -58,9 +59,11 @@ export default function installerNotifications(api) {
   ["titre", "nouvelles", "vues", "tout_lu", "tout_lu_court", "toutes"].forEach((cle) =>
     style.setProperty(`--fms-notif-${cle}`, JSON.stringify(texte(cle)))
   );
-  style.setProperty(
-    "--fms-editeur-modules",
-    JSON.stringify(i18n(themePrefix("editeur.modules")))
+  ["modules", "jelly"].forEach((cle) =>
+    style.setProperty(
+      `--fms-editeur-${cle}`,
+      JSON.stringify(i18n(themePrefix(`editeur.${cle}`)))
+    )
   );
 
   Object.entries(PHRASES).forEach(([type, [Classe, cle]]) => {
@@ -82,6 +85,39 @@ export default function installerNotifications(api) {
       };
     });
   });
+
+  // Les réactions ont leur propre classe, déjà posée par l'extension : on la complète
+  const Reaction = getRenderDirector("reaction", { data: {} }).constructor;
+  api.registerNotificationTypeRenderer(
+    "reaction",
+    () =>
+      class extends Reaction {
+        get label() {
+          const nom = super.label;
+          const { count, username2 } = this.notification.data;
+          if (!nom) {
+            return nom;
+          }
+          // Plusieurs messages, une seule personne : la phrase est déjà dans la description
+          if (count > 1 && !username2) {
+            return phrase(nom);
+          }
+          return phrase(nom, count > 1 ? "reaction_pluriel" : "reaction");
+        }
+      }
+  );
+
+  // La page des notifications ne passe pas par le même chargement que le menu
+  api.modifyClass(
+    "controller:user-notifications",
+    (Page) =>
+      class extends Page {
+        get items() {
+          regrouperBadges(this.model.content, this.site.notification_types.granted_badge);
+          return super.items;
+        }
+      }
+  );
 
   api.registerModelTransformer("notification", (liste) => {
     const types = api.container.lookup("service:site").notification_types;

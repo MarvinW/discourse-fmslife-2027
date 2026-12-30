@@ -181,6 +181,52 @@ categorie_recits:
   description:
     fr: "Numéro de la catégorie des récits : ses sujets ont la page de lecture (auteur, suivre, chapitres, mode lecture)."
     en: "Id of the stories category: its topics get the reading page."
+plumes:
+  type: objects
+  default:
+    - categorie: 66
+      statut: ouverte
+    - categorie: 65
+      statut: fermee
+    - categorie: 100
+      statut: legendaire
+    - categorie: 68
+      statut: communautaire
+  schema:
+    name: "plume"
+    properties:
+      categorie:
+        type: integer
+        required: true
+      statut:
+        type: enum
+        required: true
+        choices:
+          - ouverte
+          - fermee
+          - legendaire
+          - communautaire
+  description:
+    fr: "Plume des récits : pour chaque sous-catégorie (son numéro), l'étiquette à afficher à côté du titre."
+    en: "Story feather: for each subcategory (its id), the label shown next to the title."
+tag_plume_or:
+  type: string
+  default: "plumedor"
+  description:
+    fr: "Tag à poser sur un récit pour afficher « Story du mois » à la place de la plume de sa catégorie."
+    en: "Tag showing “Story of the month” instead of the category feather."
+tag_plume_argent:
+  type: string
+  default: "plumedargent"
+  description:
+    fr: "Tag à poser sur un récit pour afficher « 2e story du mois » à la place de la plume de sa catégorie."
+    en: "Tag showing “2nd story of the month” instead of the category feather."
+tag_plume_bronze:
+  type: string
+  default: "plumedebronze"
+  description:
+    fr: "Tag à poser sur un récit pour afficher « 3e story du mois » à la place de la plume de sa catégorie."
+    en: "Tag showing “3rd story of the month” instead of the category feather."
 accueil_recits:
   type: string
   default: "/c/story/stories-ouvertes/66"

@@ -98,6 +98,14 @@ en:
     suis_texte: "A notification for every new episode."
     demande: "Ask for advice"
     demande_texte: "Tactics, recruitment, bugs: players answer you."
+  plumes:
+    ouverte: "Open"
+    fermee: "Closed"
+    communautaire: "Community"
+    legendaire: "Legendary"
+    or: "Story of the month"
+    argent: "2nd story of the month"
+    bronze: "3rd story of the month"
   notifications:
     titre: "Notifications"
     toutes: "See all notifications"
@@ -114,6 +122,8 @@ en:
     private_message: "wrote to you"
     liked: "liked your post"
     liked_pluriel: "liked your post"
+    reaction: "reacted to your post"
+    reaction_pluriel: "reacted to your post"
     badges:
       one: "Badge earned"
       other: "%{count} badges earned"
@@ -140,3 +150,4 @@ en:
     brouillon: "Draft saved"
     apercu: "Preview"
     modules: "FMSLife modules"
+    jelly: "Jelly frame"

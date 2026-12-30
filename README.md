@@ -13,15 +13,16 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
 - **Barre du bas** sur téléphone (réglage `barre_mobile`)
 - **Saison des récits** : lue dans les émojis du titre (`:s1:`, `:s2:`, `:intro:`…) et affichée en badge. Les titres ne sont pas modifiés
+- **Statut des récits** : une étiquette avec une plume selon la sous-catégorie (réglage `plumes`) : ouverte, fermée, légendaire, communautaire. Les tags `plumedor`, `plumedargent` et `plumedebronze` (réglages `tag_plume_…`) passent devant pour les stories du mois
 - **Bannière de catégorie** : reprend l'image de fond et la description réglées dans la catégorie, avec les sous-catégories en pastilles
 - **Notifications** : phrases claires, badges regroupés, nouvelles et déjà vues séparées. Les avatars demandent le réglage du forum `show user menu avatars`
 - **Page utilisateur** : carte aux couleurs du rang, quatre chiffres, sujets phares en images, autres statistiques repliées
-- **Éditeur** : titre en premier, barre d'outils au-dessus du texte, bouton « Modules FMSLife » (menu Story du pack) ; en réponse, rappel du message d'origine et bouton « Citer ». Prévu pour le nouvel éditeur de Discourse (`enable composer redesign`)
+- **Éditeur** : titre en premier, barre d'outils au-dessus du texte, boutons « Modules FMSLife » (menu Story du pack) et « Cadre Jelly » nommés, grande fenêtre d'émojis ; en réponse, rappel du message d'origine et bouton « Citer ». Prévu pour le nouvel éditeur de Discourse (`enable composer redesign`)
 
 ## Fichiers
 
 - `settings.yml`, `locales/` : réglages, textes français et anglais
-- `javascripts/discourse/lib/` : menu, données de l'accueil, saison, épisodes
+- `javascripts/discourse/lib/` : menu, données de l'accueil, saison, statut (plume), épisodes
 - `javascripts/discourse/api-initializers/fms-2027.gjs` : place chaque élément dans la page
 - `javascripts/discourse/components/` : un fichier par élément (accueil, catégories, récit, barre du bas…)
 - `scss/base.scss` : réglages (arrondis, largeurs, couleurs dérivées de la palette)
@@ -32,7 +33,8 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - `scss/recit.scss` : page d'un récit et mode lecture
 - `scss/habillages.scss` : habillages de récits du pack (contours gardés, fonds retirés) et blocs « electric », compétitions
 - `scss/rangs.scss`, `javascripts/discourse/lib/rangs.js` : rangs des messages. Qui, couleur et motif se règlent dans `rangs` ; motifs fournis dans `assets/motif_*.png` (nuit et jour, 1600 × 120), symboles devant les titres dans `assets/symbole_*.png` (96 × 96), bandes des grands symboles dans `assets/symboles_*.png` (160 px par symbole) pour l'étiquette à plusieurs symboles (`tous_les_symboles`) et la bulle au survol (`lib/bulle-rang.js`)
-- `scss/notifications.scss`, `scss/profil.scss`, `scss/editeur.scss` : ces trois écrans
+- `scss/notifications.scss`, `scss/profil.scss`, `scss/profil-pages.scss` (activité, notifications, préférences), `scss/editeur.scss` : ces écrans
+- `scss/plumes.scss` : étiquettes de statut des récits
 - `scss/accueil.scss` : accueil, toutes les catégories, inscription
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre
 - `scss/adaptations-mobiles.scss` : adaptations mobiles

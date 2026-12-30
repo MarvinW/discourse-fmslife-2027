@@ -176,10 +176,26 @@
   /* Barre d'outils */
   .d-editor-button-bar .btn {
     margin: 0;
-    min-width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    color: var(--n-doux);
+    min-width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    color: color-mix(in srgb, var(--primary) 82%, var(--secondary));
+  }
+
+  .d-editor-button-bar .btn .d-icon {
+    color: inherit;
+    font-size: 19px;
+  }
+
+  /* « G » est une lettre, « GIF » un dessin très fin : ramenés à la taille des autres */
+  .d-editor-button-bar .btn.bold .d-button-label {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .d-editor-button-bar .btn .d-icon-discourse-gifs-gif {
+    font-size: 27px;
   }
 
   .d-editor-button-bar .btn:hover {
@@ -191,7 +207,8 @@
     border: 0;
   }
 
-  .d-editor-button-bar .fms_story {
+  /* Les deux boutons du forum portent leur nom : leur icône seule ne dit pas ce qu'ils font */
+  .d-editor-button-bar :is(.fms_story, .fms_jelly) {
     flex: none;
     gap: 8px;
     width: max-content;
@@ -204,6 +221,11 @@
 
   .fms_story::after {
     content: var(--fms-editeur-modules);
+    white-space: nowrap;
+  }
+
+  .fms_jelly::after {
+    content: var(--fms-editeur-jelly);
     white-space: nowrap;
   }
 
@@ -229,7 +251,7 @@
 
     /* Nouveau sujet : la barre d'outils passe entre le titre et le texte */
     .reply-area:has(.title-input) .composer-fields {
-      margin-bottom: 53px;
+      margin-bottom: 60px;
     }
 
     .reply-area:has(.title-input) .composer-footer {
@@ -243,7 +265,7 @@
       right: 0;
       left: 0;
       width: auto;
-      height: 53px;
+      height: 60px;
       padding: 8px 20px;
       border-block: 1px solid var(--n-trait);
       box-sizing: border-box;
@@ -347,5 +369,112 @@
 
   html.composer-open:not(.has-full-page-chat) #main-outlet {
     padding-bottom: max(var(--composer-height), 370px);
+  }
+}
+
+/* Fenêtre des émojis : plus grande, et chaque image garde ses proportions */
+.emoji-picker {
+  .emoji {
+    box-sizing: content-box;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    object-fit: contain;
+  }
+
+  /* Les étiquettes du forum (STORY, SAISON…) sont larges : elles restent lisibles */
+  .emoji.emoji-custom,
+  .emoji[src*="/uploads/"] {
+    width: auto;
+    min-width: 32px;
+    max-width: 84px;
+  }
+
+  .emoji:is(:hover, :focus) {
+    background: var(--n-carte-haute);
+    transform: scale(1.15);
+  }
+
+  .emoji-picker__section-title {
+    padding: 12px 12px 6px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  .emoji-picker__section-title-container {
+    background: var(--n-carte);
+  }
+
+  .emoji-picker__filter-container,
+  .emoji-picker__sections-nav-wrap {
+    --fade-color: var(--n-carte);
+    background: none;
+  }
+
+  .emoji-picker__filter-container {
+    border-bottom: 1px solid var(--n-trait);
+  }
+
+  .emoji-picker__section-btn {
+    flex: none;
+    padding: 5px;
+    border-radius: 11px;
+  }
+
+  .emoji-picker__section-btn.active {
+    background: var(--n-carte-haute);
+    scale: 1;
+  }
+
+  .emoji-picker__section-btn .emoji,
+  .emoji-picker__diversity-trigger .emoji {
+    width: 25px;
+    height: 25px;
+    padding: 6px;
+  }
+}
+
+/* Discourse écrase les images larges dans un carré : proportions rendues dans les messages et l'aperçu.
+   Les modules du forum gardent leurs propres tailles. */
+:is(.cooked, .d-editor-preview) :is(p, li, td, th, h1, h2, h3, h4):not([data-wrap] *) > img.emoji-custom {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+}
+
+@media (min-width: 761px) {
+  /* !important : Discourse écrit 400px directement sur la fenêtre */
+  .fk-d-menu[data-identifier="emoji-picker"] {
+    max-width: min(620px, 95vw) !important;
+  }
+
+  .emoji-picker {
+    width: min(620px, 95vw);
+    height: min(460px, 70vh);
+
+    .emoji-picker__filter-container {
+      flex: none;
+      align-items: center;
+      height: 60px;
+    }
+
+    .emoji-picker__content {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+    }
+
+    .emoji-picker__sections-nav-wrap {
+      border-right: 1px solid var(--n-trait);
+    }
+
+    .emoji-picker__sections-nav {
+      height: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+    }
   }
 }

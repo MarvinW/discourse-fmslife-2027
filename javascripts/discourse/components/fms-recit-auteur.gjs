@@ -8,6 +8,7 @@ import dDiscourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import { estRecit } from "../lib/liens";
+import lirePlume from "../lib/plume";
 import lireSaison from "../lib/saison";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
@@ -44,6 +45,10 @@ export default class FmsRecitAuteur extends Component {
       : i18n(themePrefix("liste.saison"), { numero: saison.numero });
   }
 
+  get plume() {
+    return lirePlume(this.topic);
+  }
+
   get suivi() {
     const { id, details } = this.topic;
     const niveau = this.choix?.id === id ? this.choix.niveau : details.notification_level;
@@ -71,7 +76,7 @@ export default class FmsRecitAuteur extends Component {
         <DUserLink @username={{this.auteur.username}}>{{dAvatar this.auteur imageSize="medium"}}</DUserLink>
         <span class="fms-recit-auteur__texte">
           <b data-user-card={{this.auteur.username}}>{{this.auteur.username}}</b>
-          <span class="fms-recit-auteur__details">{{#if this.saison}}<span class="fms-saison">{{this.saison}}</span>{{/if}}{{dDiscourseTags this.topic mode="list"}}</span>
+          <span class="fms-recit-auteur__details">{{#if this.plume}}<span class={{this.plume.classe}} title={{this.plume.texte}}><span>{{this.plume.texte}}</span></span>{{/if}}{{#if this.saison}}<span class="fms-saison">{{this.saison}}</span>{{/if}}{{dDiscourseTags this.topic mode="list"}}</span>
         </span>
         {{#if this.currentUser}}
           <button type="button" class="btn btn-default fms-suivre" aria-pressed={{if this.suivi "true" "false"}} {{on "click" this.suivre}}>{{if this.suivi (i18n (themePrefix "recit.suivi")) (i18n (themePrefix "recit.suivre"))}}</button>

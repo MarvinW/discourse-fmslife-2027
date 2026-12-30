@@ -1,0 +1,110 @@
+/* Statut d'un récit : une plume et son nom, selon sa sous-catégorie ou son tag (lib/plume.js).
+   Dessin de la plume : Font Awesome Free (CC BY 4.0). */
+:root {
+  --fms-plume-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M278.5 215.6L23 471c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l74.8-74.8c7.4 4.6 15.3 8.2 23.8 10.5C200.3 452.8 270 454.5 338 409.4c12.2-8.1 5.8-25.4-8.8-25.4l-16.1 0c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l97.7-29.3c3.4-1 6.4-3.1 8.4-6.1c4.4-6.4 8.6-12.9 12.6-19.6c6.2-10.3-1.5-23-13.5-23l-38.6 0c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l80.9-24.3c4.6-1.4 8.4-4.8 10.2-9.3C494.5 163 507.8 86.1 511.9 36.8c.8-9.9-3-19.6-10-26.6s-16.7-10.8-26.6-10C391.5 7 228.5 40.5 137.4 131.6C57.3 211.7 56.7 302.3 71.3 356.4c2.1 7.9 12 9.6 17.8 3.8L253.6 195.8c6.2-6.2 16.4-6.2 22.6 0c5.4 5.4 6.1 13.6 2.2 19.8z'/%3E%3C/svg%3E");
+}
+
+/* La plume et la saison passent à la ligne ensemble */
+.fms-etiquettes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  max-width: 100%;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+.fms-etiquettes > * {
+  margin: 0;
+}
+
+.fms-plume {
+  --fms-plume: #4cc38a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 2px 8px;
+  border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--fms-plume) 13%, transparent);
+  color: oklch(from var(--fms-plume) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+  font-size: var(--font-down-1);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.fms-plume::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentcolor;
+  mask: var(--fms-plume-dessin) center / contain no-repeat;
+}
+
+.fms-plume.--fermee {
+  --fms-plume: #e5565b;
+}
+
+.fms-plume.--communautaire {
+  --fms-plume: #f07fb0;
+}
+
+.fms-plume.--legendaire {
+  --fms-plume: #4a9bff;
+}
+
+.fms-plume.--or {
+  --fms-plume: #e0b040;
+}
+
+.fms-plume.--argent {
+  --fms-plume: #b4bec6;
+}
+
+.fms-plume.--bronze {
+  --fms-plume: #c98450;
+}
+
+.fms-sujet__texte > .fms-plume {
+  margin-right: 8px;
+}
+
+/* Barre du haut, quand on descend dans un sujet : la plume seule, son nom au survol */
+.d-header .fms-plume {
+  padding: 4px 6px;
+}
+
+.d-header .fms-plume span {
+  display: none;
+}
+
+.mobile-view .d-header .fms-plume {
+  display: none;
+}
+
+/* Activité et notifications : les émojis « étiquette » : la catégorie est écrite dessous, et une
+   simple plume jaune (la couleur des récits) remplace l'image STORY */
+.stream-topic-title .emoji,
+:is(.user-notifications-list, .user-menu.revamped) .item-description .emoji {
+  width: auto;
+  height: 20px;
+  vertical-align: -4px;
+
+  &:is([title="commu" i], [title="new_commu" i], [title="guide" i], [title="guide_fms" i], [title="news" i], [title="tactic" i], [title^="article" i], [title="intro" i], [title^="s1" i], [title^="s2" i], [title^="s3" i], [title^="s4" i], [title^="s5" i], [title^="s6" i], [title^="s7" i], [title^="s8" i], [title^="s9" i]) {
+    display: none;
+  }
+
+  &[title^="story" i] {
+    width: 15px;
+    height: 15px;
+    margin-right: 3px;
+    object-fit: none;
+    object-position: -999px 0;
+    background: #e6b93c;
+    mask: var(--fms-plume-dessin) center / contain no-repeat;
+    vertical-align: -1px;
+  }
+}

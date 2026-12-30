@@ -143,7 +143,7 @@ export default class FmsAccueil extends Component {
                 <li><a class="fms-sujet" href={{sujet.url}} style={{couleur sujet.categorie}}>
                     {{#if sujet.auteur}}{{dAvatar sujet.auteur imageSize="medium"}}{{/if}}
                     <span class="fms-sujet__texte">
-                      <h3>{{sujet.titre}}</h3>{{#if sujet.saison}}<span class="fms-saison">{{sujet.saison}}</span>{{/if}}
+                      <h3>{{sujet.titre}}</h3>{{#if sujet.plume}}<span class={{sujet.plume.classe}} title={{sujet.plume.texte}}><span>{{sujet.plume.texte}}</span></span>{{/if}}{{#if sujet.saison}}<span class="fms-saison">{{sujet.saison}}</span>{{/if}}
                       <span class="fms-sujet__bas">
                         <span class="fms-genre"><i class="fms-marque" aria-hidden="true"></i>{{sujet.categorie.name}}</span>
                         <span>{{sujet.auteur.username}}, {{dFormatDate sujet.date format="medium" leaveAgo="true" noTitle=true}}</span>

@@ -98,6 +98,14 @@ fr:
     suis_texte: "Une notification à chaque nouvel épisode."
     demande: "Demande un avis"
     demande_texte: "Tactique, recrutement, bug : des joueurs te répondent."
+  plumes:
+    ouverte: "Ouverte"
+    fermee: "Fermée"
+    communautaire: "Communautaire"
+    legendaire: "Légendaire"
+    or: "Story du mois"
+    argent: "2e story du mois"
+    bronze: "3e story du mois"
   notifications:
     titre: "Notifications"
     toutes: "Voir toutes les notifications"
@@ -114,6 +122,8 @@ fr:
     private_message: "t'a écrit"
     liked: "a aimé ton message"
     liked_pluriel: "ont aimé ton message"
+    reaction: "a réagi à ton message"
+    reaction_pluriel: "ont réagi à ton message"
     badges:
       one: "Badge obtenu"
       other: "%{count} badges obtenus"
@@ -140,3 +150,4 @@ fr:
     brouillon: "Brouillon enregistré"
     apercu: "Aperçu"
     modules: "Modules FMSLife"
+    jelly: "Cadre Jelly"

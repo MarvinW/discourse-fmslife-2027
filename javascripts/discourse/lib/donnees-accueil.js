@@ -3,6 +3,7 @@ import { number } from "discourse/lib/formatter";
 import Category from "discourse/models/category";
 import { i18n } from "discourse-i18n";
 import { categorieDe, estRecit } from "./liens";
+import lirePlume from "./plume";
 import lireSaison from "./saison";
 import titrePropre from "./titre";
 
@@ -26,6 +27,7 @@ function carte(topic, auteurs) {
     auteur: auteurs.get(topic.posters?.[0]?.user_id),
     categorie,
     date: topic.bumped_at,
+    plume: lirePlume(topic),
     saison:
       saison &&
       (saison.intro

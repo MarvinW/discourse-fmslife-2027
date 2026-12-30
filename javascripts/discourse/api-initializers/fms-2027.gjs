@@ -32,6 +32,7 @@ import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
+import { masquerTagsPlumes } from "../lib/plume";
 import installerRangs from "../lib/rangs";
 
 const AuteurEntete = <template>
@@ -74,6 +75,7 @@ export default apiInitializer((api) => {
   installerMenu(api);
   installerRangs(api);
   installerNotifications(api);
+  masquerTagsPlumes();
 
   // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
   api.registerValueTransformer("post-class", ({ value, context }) =>
