@@ -735,9 +735,33 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
+/* Vraie photo : presque la moitié de la carte, au-dessus du texte quand la place manque */
+.fms-guide .fms-vedette.--photo {
+  display: flex;
+  flex-wrap: wrap;
+
+  .fms-vedette__photo {
+    flex: 1 1 270px;
+    min-height: 360px;
+  }
+
+  .fms-vedette__photo img {
+    scale: none;
+  }
+
+  .fms-vedette__texte {
+    flex: 1.15 1 290px;
+  }
+}
+
 /* Face DF11 : entière, sans teinte ni découpe */
 .fms-guide .fms-vedette.--face {
-  grid-template-columns: auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
+
+  .fms-vedette__texte {
+    flex: 1 1 250px;
+  }
 
   .fms-vedette__photo {
     order: 0;
@@ -816,7 +840,9 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 /* Terrain */
 .fms-terrain {
   position: relative;
+  width: 100%;
   aspect-ratio: 1.62;
+  min-height: 400px;
   border-radius: 18px;
   background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 9.09%, transparent 9.09% 18.18%), var(--n-pelouse);
 
@@ -1164,7 +1190,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
-/* À lire ensuite : le même club ailleurs sur le forum */
+/* À lire ensuite : la même sous-catégorie */
 .fms-guide .fms-guide-suite:not(:empty) {
   clear: both;
   margin: 56px 0 16px;
@@ -1182,6 +1208,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   a {
     display: block;
+    overflow: hidden;
     padding: 20px;
     border-radius: 18px;
     background: var(--n-carte);
@@ -1191,6 +1218,17 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   a:hover {
     background: var(--n-carte-haute);
+  }
+
+  img {
+    display: block;
+    width: calc(100% + 40px);
+    max-width: none;
+    aspect-ratio: 1.7;
+    height: auto;
+    margin: -20px -20px 16px;
+    border-radius: 0;
+    object-fit: cover;
   }
 
   small {
@@ -1507,9 +1545,12 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     padding: 10px 20px 24px;
   }
 
-  .fms-guide .fms-vedette.--face {
-    grid-template-columns: 1fr;
+  .fms-guide .fms-vedette.--photo .fms-vedette__photo {
+    flex-basis: 100%;
+    min-height: 280px;
+  }
 
+  .fms-guide .fms-vedette.--face {
     .fms-vedette__photo {
       padding: 20px 20px 0;
     }

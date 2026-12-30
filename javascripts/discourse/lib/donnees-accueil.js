@@ -9,7 +9,7 @@ import lireSaison from "./saison";
 import lireSerie from "./series";
 
 // Une image assez grande pour une vignette, sans charger l'original
-function image(topic) {
+export function vignette(topic) {
   const tailles = (topic.thumbnails ?? [])
     .filter((taille) => taille.url && taille.width >= 600)
     .sort((a, b) => a.width - b.width);
@@ -27,7 +27,7 @@ function carte(topic, auteurs) {
     titre,
     serie: serie && { ...serie, style: trustHTML(`--fms-balise:${serie.couleur}`) },
     url: `/t/${topic.slug}/${topic.id}`,
-    image: image(topic),
+    image: vignette(topic),
     auteur: auteurs.get(topic.posters?.[0]?.user_id),
     categorie,
     date: topic.bumped_at,
@@ -205,7 +205,7 @@ async function recitChoisi() {
       data: { topic_ids: numero },
     });
     const topic = liste.topics.find(({ id }) => id === Number(numero));
-    const visuel = topic?.image_url ? image(topic) : settings.accueil_recit_visuel;
+    const visuel = topic?.image_url ? vignette(topic) : settings.accueil_recit_visuel;
     if (topic && visuel) {
       const auteurs = new Map((users ?? []).map((user) => [user.id, user]));
       return { ...carte(topic, auteurs), image: visuel };

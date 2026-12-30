@@ -87,12 +87,12 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 ```
 
 - `couleur` : sans elle, la couleur vient de l'image du haut. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
-- Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Un portrait d'un autre format est recadré en grand.
+- Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Une vraie photo, large ou haute, placée dans `[floatl]` remplit presque la moitié de la carte ; « gauche » ou « droite » dans son nom (`![photo droite|…]`) indique où se trouve le joueur.
 - « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.
 - « Blessé : » et « Recrue : », facultatifs : poste et nom, puis le texte et le retour séparés par « | ». Un blessé du onze porte une croix ; un autre est cité dans la fiche de celui qui joue à son poste. La recrue prend la place du blessé, sinon du poste à renforcer. Toucher un joueur ouvre sa fiche, remplie avec les tableaux et les portraits du guide.
 - Photo d'en-tête : une image nommée « entete », `![entete|1600x1000](…)`, sous la bannière. La bannière reste l'image du sujet dans les listes.
 - Recommandations : une liste numérotée (`1. Le conseil : le détail`) devient des cartes.
-- En bas de page : les autres guides et récits du même club, trouvés par la recherche du forum dans les titres.
+- En bas de page : trois autres sujets de la même sous-catégorie, les derniers actifs, avec leur vignette.
 - Code : `lib/guide.js` (lecture), `lib/guide-page.js` (mise en page), `lib/guide-blocs.js` (blocs), `lib/guide-terrain.js` (tactique), `lib/guide-suite.js` (fin de page), `scss/guide.scss`.
 
 ## Composants

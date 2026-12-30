@@ -71,6 +71,13 @@ const portraitsDe = (noeuds) =>
     .flatMap((noeud) => [...noeud.querySelectorAll("img:not(.emoji)")])
     .filter(({ width, height }) => width && width <= 300 && height >= width);
 
+// Une vraie photo, large ou haute, posée à côté du texte ([floatl] ou [floatr])
+const photosDe = (noeuds) =>
+  noeuds
+    .filter(({ nodeType }) => nodeType === 1)
+    .flatMap((noeud) => [...noeud.querySelectorAll("img:not(.emoji)")])
+    .filter((image) => image.width >= 200 && image.closest(".floatl, .floatr"));
+
 // Sort une image de son cadre flottant, et retire le cadre s'il ne contient plus rien
 function extraire(image) {
   const cadre = image.closest(".floatl, .floatr") ?? image.closest("p");
@@ -299,7 +306,8 @@ function trouverNom({ titre, noeuds, cle: nom }, joueurs, essentiel) {
 }
 
 function presenterVedette(partie, joueurs, essentiel) {
-  const portraits = portraitsDe(partie.noeuds);
+  const petits = portraitsDe(partie.noeuds);
+  const portraits = petits.length ? petits : photosDe(partie.noeuds);
   if (portraits.length !== 1) {
     return false;
   }
@@ -308,7 +316,12 @@ function presenterVedette(partie, joueurs, essentiel) {
   // Une face DF11 (260 × 310) reste entière, à la taille choisie par l'auteur
   const { width, height } = portraits[0];
   const face = Math.abs(width / height - 260 / 310) < 0.02;
+  const [cote] = portraits[0].alt.toLowerCase().match(/gauche|droite/) ?? [];
   const image = extraire(portraits[0]);
+  if (cote) {
+    // « ![photo droite|…] » : le joueur n'est pas au milieu de la photo
+    image.style.objectPosition = `${cote === "gauche" ? 15 : 85}% 20%`;
+  }
   if (face) {
     image.style.width = `${width}px`;
     image.style.aspectRatio = width / height;
@@ -333,7 +346,7 @@ function presenterVedette(partie, joueurs, essentiel) {
   );
   partie.nom = nom;
   partie.portrait = image.src;
-  partie.vedette = creer("div", `fms-vedette${face ? " --face" : ""}`, photo, texte);
+  partie.vedette = creer("div", `fms-vedette${face ? " --face" : petits.length ? "" : " --photo"}`, photo, texte);
   return true;
 }
 

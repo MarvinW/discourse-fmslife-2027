@@ -1,12 +1,12 @@
 import { ajax } from "discourse/lib/ajax";
 import Category from "discourse/models/category";
 import { i18n } from "discourse-i18n";
+import { vignette } from "./donnees-accueil";
 import { estGuide } from "./guide";
 import { creer } from "./guide-blocs";
-import { estRecit } from "./liens";
 import lireSerie from "./series";
 
-// En bas d'un Team Guide : les autres guides et les récits du même club
+// En bas d'un Team Guide : d'autres sujets de la même sous-catégorie
 
 const COMBIEN = 3;
 const t = (nom, options) => i18n(themePrefix(`guide.${nom}`), options);
@@ -17,26 +17,26 @@ function version({ title, tags }) {
   return noms.find((nom) => /^fm\d\d$/.test(nom ?? ""))?.toUpperCase();
 }
 
+// Les derniers actifs de la sous-catégorie du guide, sans les modes d'emploi épinglés
 async function chercher(sujet) {
-  const club = lireSerie(sujet.title).titre.replace(/[^\p{L}\d\s'’-]/gu, " ").replace(/\s+/g, " ").trim();
-  if (club.length < 3) {
+  const categorie = Category.findById(sujet.category_id);
+  if (!categorie) {
     return [];
   }
-  const { topics } = await ajax("/search.json", { data: { q: `${club} in:title order:latest_topic` } });
-  const autres = (topics ?? []).filter(({ id }) => id !== sujet.id);
-  const recit = (topic) => estRecit(Category.findById(topic.category_id));
-  const guides = autres.filter(estGuide);
-  // Un récit garde sa place, même quand le club a beaucoup de guides
-  const recits = autres.filter((topic) => !estGuide(topic) && recit(topic));
-  const places = Math.max(COMBIEN - recits.length, COMBIEN - 1);
-  return [...guides.slice(0, places), ...recits, ...guides.slice(places)].slice(0, COMBIEN);
+  const { topic_list: liste } = await ajax(`${categorie.url}/l/latest.json`, { data: { no_subcategories: true } });
+  return liste.topics
+    .filter((topic) => topic.id !== sujet.id && topic.category_id === sujet.category_id && !topic.pinned && !topic.unpinned)
+    .slice(0, COMBIEN);
 }
 
 function carte(topic) {
+  const famille = [estGuide(topic) && t("guide"), version(topic)].filter(Boolean).join(", ");
+  const image = vignette(topic);
   const lien = creer(
     "a",
     "",
-    creer("small", "", [estGuide(topic) ? t("guide") : t("recit"), version(topic)].filter(Boolean).join(", ")),
+    image ? Object.assign(creer("img"), { src: image, alt: "", loading: "lazy" }) : null,
+    famille ? creer("small", "", famille) : null,
     creer("b", "", lireSerie(topic.title).titre),
     creer("span", "", new Date(topic.created_at).toLocaleDateString(document.documentElement.lang || "fr", { month: "long", year: "numeric" }))
   );
@@ -61,7 +61,7 @@ export default function proposerSuite(message, sujet) {
           place.append(creer("h3", "", t("suite")), creer("div", "", ...topics.map(carte)));
         }
       } catch {
-        // Recherche indisponible : le guide se termine comme avant
+        // Liste indisponible : le guide se termine comme avant
       }
     },
     { rootMargin: "900px" }
