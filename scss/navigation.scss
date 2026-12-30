@@ -15,14 +15,28 @@
   gap: 12px;
 }
 
-/* Logo : la forme vient du fichier du thème, la couleur de la palette (jaune la nuit, sombre le jour) */
+/* Logo : les formes viennent des fichiers du thème, les deux tons de l'accent (base.scss) */
 .d-header .home-logo-wrapper-outlet .title > a {
+  position: relative;
   display: block;
   width: 104px;
   height: 44px;
-  background: var(--n-logo);
-  -webkit-mask: url($logo-fmslife) left center / contain no-repeat;
-  mask: url($logo-fmslife) left center / contain no-repeat;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fms-logo-fms);
+    -webkit-mask: url($logo-fms) left center / contain no-repeat;
+    mask: url($logo-fms) left center / contain no-repeat;
+  }
+
+  &::after {
+    background: var(--fms-logo-life);
+    -webkit-mask-image: url($logo-life);
+    mask-image: url($logo-life);
+  }
 }
 
 .d-header #site-logo {

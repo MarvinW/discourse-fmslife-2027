@@ -42,7 +42,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - `scss/rangs.scss`, `javascripts/discourse/lib/rangs.js` : rangs des messages. Qui, couleur et motif se règlent dans `rangs` ; motifs fournis dans `assets/motif_*.png` (nuit et jour, 1600 × 120), symboles devant les titres dans `assets/symbole_*.png` (96 × 96), bandes des grands symboles dans `assets/symboles_*.png` (160 px par symbole) pour l'étiquette à plusieurs symboles (`tous_les_symboles`) et la bulle au survol (`lib/bulle-rang.js`)
 - `scss/notifications.scss`, `scss/profil.scss`, `scss/profil-pages.scss` (activité, notifications, préférences), `scss/editeur.scss` : ces écrans
 - `scss/plumes.scss` : étiquettes de statut des récits
-- `components/fms-accent.gjs`, `lib/accent.js` : bouton palette, chacun choisit sa couleur d'accentuation (réglage `choix_accent`, gardée dans le navigateur ; clarté adaptée au Jour et à la Nuit dans `scss/base.scss`)
+- `components/fms-accent.gjs`, `lib/accent.js` : bouton palette, chacun choisit sa couleur d'accentuation ; le logo la suit en deux tons, FMS plus soutenu que Life (réglage `choix_accent`, gardée dans le navigateur ; clarté adaptée au Jour et à la Nuit dans `scss/base.scss`)
 - `lib/donnees-accueil.js` : choix des sujets de l'accueil. Vignettes : derniers actifs. Colonnes : `accueil_sous_categories`. Jeunes talents et tactiques : les nouveaux, puis une sélection qui change chaque jour. « Pour progresser » : liens de `accueil_progresser_choisis`, puis guides les plus aimés, les récents favorisés
 - `scss/accueil.scss` : accueil, toutes les catégories, inscription
 - `scss/panneaux.scss` : menus, fenêtres, carte de membre
