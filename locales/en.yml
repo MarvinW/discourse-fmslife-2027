@@ -108,6 +108,11 @@ en:
     titre: "All categories"
     archives: "Older FM and archives"
   guide:
+    systeme: "Recommended system"
+    joueur_a_suivre: "Player to watch"
+    jeune_a_suivre: "Youngster to watch"
+    challenge_court: "Challenge"
+    budget: "Transfer budget"
     club: "The club"
     infras: "Facilities"
     effectif: "The squad"

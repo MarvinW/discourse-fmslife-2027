@@ -87,7 +87,9 @@ function lireSysteme(postes) {
     const cote = lu.cotes[0] ?? "C";
     return { ...lu, cote, code: code.toUpperCase(), nom: reste.replace(/\s*!\s*$/, ""), faible: /!\s*$/.test(reste) };
   });
-  joueurs.forEach((joueur) => {
+  joueurs.forEach((joueur, i) => {
+    // Deux joueurs du même nom restent deux joueurs
+    joueur.pion = `${joueur.nom} ${joueurs.slice(0, i).filter(({ nom }) => nom === joueur.nom).length}`;
     const rangee = joueurs.filter(({ role, cote }) => role === joueur.role && cote === "C");
     joueur.x = PROFONDEUR[joueur.role] + (joueur.role === "D" && joueur.cote !== "C" ? 5 : 0);
     joueur.y =
@@ -128,9 +130,9 @@ export function presenterTactique(bloc) {
   const pions = new Map();
   systemes
     .flatMap(({ joueurs }) => joueurs)
-    .forEach(({ nom }) => {
-      if (!pions.has(nom)) {
-        pions.set(nom, creer("div", "fms-pion", creer("i"), creer("span", "", nom)));
+    .forEach(({ nom, pion }) => {
+      if (!pions.has(pion)) {
+        pions.set(pion, creer("div", "fms-pion", creer("i"), creer("span", "", nom)));
       }
     });
   const terrain = creer("div", "fms-terrain");
@@ -150,8 +152,8 @@ export function presenterTactique(bloc) {
     choix.forEach((bouton, rang) =>
       bouton.setAttribute("aria-pressed", String(systemes[rang] === systeme))
     );
-    pions.forEach((pion, nom) => {
-      const joueur = systeme.joueurs.find((j) => j.nom === nom);
+    pions.forEach((pion, repere) => {
+      const joueur = systeme.joueurs.find((j) => j.pion === repere);
       pion.classList.toggle("--absent", !joueur);
       pion.toggleAttribute("aria-hidden", !joueur);
       if (joueur) {

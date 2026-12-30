@@ -17,6 +17,9 @@ const cle = (nom) =>
     .replace(/s(?=[^a-z]|$)/g, "")
     .replace(/[^a-z0-9]/g, "");
 
+// Un nom abandonné, encore dans d'anciens titres : le sujet prend l'étiquette de sa série
+const ANCIENS = { worldtour: "teamguide" };
+
 let connues;
 
 function trouver(nom) {
@@ -29,7 +32,7 @@ function trouver(nom) {
         { texte: serie.trim(), couleur: TEINTES[rang % TEINTES.length] },
       ])
   );
-  return connues.get(cle(nom));
+  return connues.get(ANCIENS[cle(nom)] ?? cle(nom));
 }
 
 function couper(texte) {

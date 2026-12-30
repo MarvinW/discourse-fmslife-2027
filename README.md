@@ -60,6 +60,8 @@ Il utilise le filtre par auteur de Discourse, puis masque les courtes réponses 
 
 Un sujet dont le titre commence par « Team Guide - » et dont le premier message suit la trame du forum est remis en page tout seul, anciens guides compris : en-tête aux couleurs du club, fiche, sommaire, infrastructures, joueurs en onglets triables, portraits, challenge. Une partie qui n'a pas la forme attendue reste telle quelle.
 
+L'ancien nom « World Tour - » est reconnu aussi, et porte l'étiquette « Team Guide ». Sans bloc `essentiel`, un court résumé (système, joueurs à suivre, challenge, budget) est tiré du guide quand au moins trois de ces informations y sont lisibles.
+
 Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 
 ```

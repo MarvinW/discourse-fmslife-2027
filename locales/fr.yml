@@ -108,6 +108,11 @@ fr:
     titre: "Toutes les catégories"
     archives: "Anciens FM et archives"
   guide:
+    systeme: "Système conseillé"
+    joueur_a_suivre: "Le joueur à suivre"
+    jeune_a_suivre: "Le jeune à suivre"
+    challenge_court: "Challenge"
+    budget: "Budget transferts"
     club: "Le club"
     infras: "Infrastructures"
     effectif: "L'effectif"

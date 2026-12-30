@@ -12,7 +12,8 @@ export function cle(texte) {
 }
 
 export function estGuide(topic) {
-  return /^team ?guides?\s*[-–—:|]/i.test(titrePropre(topic?.title));
+  // « World Tour » : le nom essayé pendant FM26, abandonné depuis
+  return /^(team ?guides?|world ?tour)\s*[-–—:|]/i.test(titrePropre(topic?.title));
 }
 
 // « JOUEURS CLES » → « Joueurs cles » ; un titre déjà écrit normalement ne change pas
@@ -111,8 +112,9 @@ export function lireJoueurs(element) {
       };
       return {
         drapeaux: drapeauxDe([cases[colonnes.indexOf("nat1")], cases[colonnes.indexOf("nat2")]]),
-        prenom: lire("prenom"),
-        nom: nomPropre(lire("nom")),
+        // Un joueur connu sous un seul nom (« Alexsandro ») peut l'avoir dans l'une ou l'autre case
+        prenom: lire("nom") && !estVide(lire("prenom")) ? lire("prenom") : "",
+        nom: nomPropre(lire("nom") || lire("prenom")),
         age: parseInt(lire("age"), 10) || 0,
         poste: lire("poste"),
         valeur: joliMontant(lire("valeur")),
@@ -149,10 +151,15 @@ export function lirePostes(texte) {
 
 // Le niveau d'une infrastructure : le nom de l'icône, sinon son empreinte (anciens guides sans nom)
 const NIVEAUX = ["bronze", "silver", "gold", "diamond"];
-const EMPREINTES = { "12ed8d3e2779": 3, beaa6844bdb9: 4, dad691e7a539: 4 };
+const EMPREINTES = [
+  "1bdfc86bb94f f43b3daa4379 7dcfbf4851ef 629f128fac27",
+  "6a74ab9a9e6c 58bfc97ebbdf 9b418db26d5f 61a12893d8b2 3bd703ebe20f 0f683f7f47af",
+  "12ed8d3e2779 6f7cab45a416 4022511471c5 0d340ed70dfc aa94fbf915ee af240e7d3328",
+  "dad691e7a539 beaa6844bdb9 42e94fd942c0 cebee2c97443 0bc7cf83e37b b590748648f3",
+];
 
 export function lireNiveau(image) {
   const nom = NIVEAUX.findIndex((niveau) => image.alt.toLowerCase().startsWith(niveau));
   const empreinte = image.src.match(/([0-9a-f]{12})[0-9a-f]{28}/)?.[1];
-  return nom + 1 || EMPREINTES[empreinte] || 0;
+  return nom + 1 || (empreinte ? EMPREINTES.findIndex((liste) => liste.includes(empreinte)) + 1 : 0);
 }

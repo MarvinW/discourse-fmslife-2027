@@ -31,7 +31,7 @@ export default class FmsSaison extends Component {
     const { serie } = lireSerie(this.topic?.title);
     // « Team Guide » suffit : les émojis « Team » et « Guides » diraient la même chose
     const balises = lireBalises(this.topic?.fancyTitle).filter(
-      ({ texte }) => !estGuide(this.topic) || !/^(team|guides?)$/i.test(texte)
+      ({ texte }) => !estGuide(this.topic) || !/^(team|guides?|world|tour)$/i.test(texte)
     );
     return [...(serie ? [serie] : []), ...balises]
       .filter(({ texte, story }) => !plume || (!story && texte !== plume.texte))

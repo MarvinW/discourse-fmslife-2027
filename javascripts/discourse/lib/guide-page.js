@@ -43,7 +43,8 @@ function decouper(message) {
     if (noeud.nodeType === 1 && noeud.matches("h1, h2")) {
       // Le nom du challenge (« Trading ») est un sous-titre : il reste avec sa partie
       const nom = cle(noeud.textContent);
-      if (noeud.matches("h1") || SECTIONS.some(([mots]) => mots.test(nom))) {
+      const dansChallenge = /^(challenge|defi)/.test(parties.at(-1).cle) && /^(challenge|defi)/.test(nom);
+      if (noeud.matches("h1") || (!dansChallenge && SECTIONS.some(([mots]) => mots.test(nom)))) {
         parties.push({ titre: noeud, cle: nom, noeuds: [] });
         return;
       }
@@ -87,6 +88,12 @@ function enParagraphes(noeuds) {
   const sortie = [];
   let libre;
   noeuds.forEach((noeud) => {
+    // Deux retours à la ligne de suite : un nouveau paragraphe
+    if (noeud.nodeName === "BR" && libre?.lastElementChild?.nodeName === "BR" && !libre.lastElementChild.nextSibling?.textContent.trim()) {
+      libre.lastElementChild.remove();
+      libre = null;
+      return;
+    }
     const enLigne = noeud.nodeType === 3 || (noeud.nodeType === 1 && noeud.matches("a, b, strong, em, i, span, img, br"));
     if (enLigne) {
       if (!libre && noeud.textContent.trim()) {
@@ -101,6 +108,17 @@ function enParagraphes(noeuds) {
     }
   });
   return sortie;
+}
+
+// Le système conseillé, lu dans le nom de l'image du terrain (« 4231 », « 433Reims »)
+function lireSysteme(parties) {
+  const tactique = parties.find(({ cle: nom }) => /^tactique/.test(nom));
+  const chiffres = tactique?.noeuds
+    .filter(({ nodeType }) => nodeType === 1)
+    .flatMap((noeud) => [...noeud.querySelectorAll("img:not(.emoji)")])
+    .map(({ alt }) => alt.match(/(?<!\d)\d(?:-?\d){2,4}(?!\d)/)?.[0].replace(/-/g, ""))
+    .find((suite) => suite && [...suite].reduce((somme, n) => somme + Number(n), 0) === 10);
+  return chiffres && [...chiffres].join("-");
 }
 
 function presenterFiche(message, intro) {
@@ -256,17 +274,25 @@ function presenterEffectif(groupes) {
 }
 
 // Le nom d'un joueur mis en avant : écrit dans le titre ou dans « L'essentiel », sinon le joueur
-// des tableaux cité dès les premiers mots. Dans le doute, aucun nom.
+// des tableaux cité dès les premiers mots, ou la première personne nommée dans le texte.
+// Dans le doute, aucun nom. Le transfert n'est jamais dans les tableaux : ce sont ceux du club.
 function trouverNom({ titre, noeuds, cle: nom }, joueurs, essentiel) {
   const [, ecrit] = couper(titre.textContent);
   const mot = ["transfert", "jeune", "joueur"].find((m) => nom.includes(m));
   const resume = essentiel.find(([label]) => cle(label).includes(mot))?.[1];
-  const debut = noeuds.map((n) => n.textContent).join(" ").trim().slice(0, 60);
-  const cite = joueurs.find((j) => j.nom.length > 3 && cle(debut).includes(cle(j.nom)));
+  const texte = noeuds.map((n) => n.textContent).join(" ").trim();
+  const debut = cle(texte.slice(0, 60));
+  // « Prénom Nom » : deux mots de suite avec une majuscule
+  const depuis = texte.search(/\p{Lu}[\p{L}'’-]+ \p{Lu}\p{L}/u);
+  const premier = joueurs.find(
+    (j) => depuis >= 0 && j.prenom && cle(texte.slice(depuis)).startsWith(cle(j.prenom + j.nom))
+  );
+  const cite =
+    mot !== "transfert" && (joueurs.find((j) => j.nom.length > 3 && debut.includes(cle(j.nom))) ?? premier);
   const choisi = ecrit || resume;
   const joueur = choisi
     ? joueurs.find((j) => cle(choisi).endsWith(cle(j.nom)) && cle(choisi).includes(cle(j.prenom)))
-    : cite;
+    : cite || undefined;
   return { nom: choisi || (joueur && `${joueur.prenom} ${joueur.nom}`.trim()), joueur };
 }
 
@@ -298,11 +324,12 @@ function presenterVedette(partie, joueurs, essentiel) {
     "div",
     "fms-vedette__texte",
     // Sans nom, le transfert a déjà son titre juste au-dessus
-    nom || partie.section !== "transfert" ? creer("h3", "", nom || role) : null,
+    nom || partie.section !== "transfert" ? creer("h3", "fms-vedette__nom", nom || role) : null,
     nom ? creer("p", "fms-vedette__role", role + age) : null,
     ...enParagraphes(partie.noeuds.filter((n) => n.nodeType === 3 || !n.matches(".floatl, .floatr") || !estVide(n))),
     chiffres || null
   );
+  partie.nom = nom;
   partie.vedette = creer("div", `fms-vedette${face ? " --face" : ""}`, photo, texte);
   return true;
 }
@@ -317,6 +344,7 @@ function presenterChallenge(partie) {
   }
   const sousTitre = partie.noeuds.find((n) => n.nodeType === 1 && n.matches("h2, h3"));
   const nom = sousTitre && sansCapitales(sousTitre.textContent).replace(/^challenge\s*(\d+\s*[-–]\s*)?/i, "");
+  partie.nom = nom;
   const visuel = extraire(image);
   const carte = creer("div", "fms-defi");
   visuel.addEventListener("load", () => {
@@ -334,9 +362,20 @@ function presenterChallenge(partie) {
 }
 
 export default function presenterGuide(message, outils) {
-  if (message.classList.contains("fms-guide") || !estTeamGuide(message)) {
+  if (message.classList.contains("fms-guide")) {
     return;
   }
+  // Certains guides FM22 sont écrits tout entiers dans un ou deux anciens cadres : on les ouvre
+  const cadre = [...message.querySelectorAll("div:not([data-wrap])")].find(
+    (div) => div.querySelectorAll(":scope > h1").length > 2
+  );
+  if (!estTeamGuide(cadre ?? message)) {
+    return;
+  }
+  while (cadre && cadre.parentElement !== message) {
+    cadre.parentElement.replaceWith(...cadre.parentElement.childNodes);
+  }
+  cadre?.replaceWith(...cadre.childNodes);
   const post = outils?.getModel?.();
   message.classList.add("fms-guide");
 
@@ -349,6 +388,8 @@ export default function presenterGuide(message, outils) {
   if (CSS.supports("color", essentiel?.dataset.couleur ?? "")) {
     message.style.setProperty("--fms-club", essentiel.dataset.couleur);
   }
+
+  const systeme = lireSysteme(suite);
 
   // L'image du haut est déjà dans l'en-tête de la page, et l'objectif est le même partout
   const debutant = [...message.children].find((n) => !n.matches("[data-wrap]") && !estVide(n));
@@ -415,6 +456,23 @@ export default function presenterGuide(message, outils) {
     });
   }
 
+  // Sans bloc « essentiel », un résumé fait de ce que le guide dit déjà
+  if (!essentiel) {
+    const nomDe = (section) => suite.find((partie) => partie.section === section)?.nom;
+    const lignes = [
+      ["systeme", systeme],
+      ["joueur_a_suivre", nomDe("joueur")],
+      ["jeune_a_suivre", nomDe("jeune")],
+      ["challenge_court", nomDe("challenge")],
+      ["budget", fiche?.lignes.find(({ nom }) => cle(nom) === "budgettransferts")?.valeur],
+    ].filter(([, valeur]) => valeur);
+    if (lignes.length > 2) {
+      const bloc = creer("div", "", ...lignes.map(([nom, valeur]) => creer("li", "", `${t(nom)} : ${valeur}`)));
+      presenterEssentiel(bloc, aller);
+      message.prepend(bloc);
+    }
+  }
+
   blocs.forEach((bloc) => {
     if (bloc.dataset.wrap === "essentiel") {
       presenterEssentiel(bloc, aller);
@@ -438,7 +496,7 @@ export default function presenterGuide(message, outils) {
     return bouton;
   }));
   puces.setAttribute("aria-label", t("sommaire"));
-  (essentiel ?? message.querySelector(".fms-guide-banniere"))?.after(puces);
+  (message.querySelector(":scope > .fms-essentiel") ?? message.querySelector(".fms-guide-banniere"))?.after(puces);
   if (!puces.isConnected && !puces.parentNode) {
     message.prepend(puces);
   }
