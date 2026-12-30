@@ -31,6 +31,7 @@ import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import installerCouleurs from "../lib/couleurs";
+import repererImagesPales from "../lib/images-pales";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
@@ -101,6 +102,7 @@ export default apiInitializer((api) => {
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);
+  api.decorateCookedElement(repererImagesPales);
 
   api.renderBeforeWrapperOutlet("post-article", FmsDebutEpisode);
   api.renderInOutlet("before-header-panel", FmsLiensEntete);

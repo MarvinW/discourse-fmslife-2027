@@ -7,6 +7,7 @@ import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dDiscourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
+import { marquerImage } from "../lib/images-pales";
 import { estRecit } from "../lib/liens";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
@@ -40,6 +41,8 @@ export default class FmsRecitAuteur extends Component {
     return niveau >= SURVEILLER;
   }
 
+  mesurer = ({ target }) => marquerImage(target);
+
   suivre = async () => {
     try {
       const { id, details } = this.topic;
@@ -54,7 +57,7 @@ export default class FmsRecitAuteur extends Component {
   <template>
     {{#if this.recit}}
       {{#if this.topic.image_url}}
-        <img class="fms-recit-fond" src={{this.topic.image_url}} alt="" />
+        <img class="fms-recit-fond" src={{this.topic.image_url}} alt="" {{on "load" this.mesurer}} />
       {{/if}}
       <FmsEmblemes @topic={{this.topic}} />
       <div class="fms-recit-auteur">

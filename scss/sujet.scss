@@ -458,3 +458,10 @@ body.signup-page .signup-body p {
     color: oklch(from var(--fms-encre) max(l, 0.72) c h) !important;
   }
 }
+
+/* Bannières au texte blanc sur fond transparent, repérées par lib/images-pales.js */
+@container style(--scheme-type: light) {
+  .fms-image-pale {
+    filter: drop-shadow(0 0 1px rgb(15 23 24 / 0.75)) drop-shadow(0 2px 5px rgb(15 23 24 / 0.45));
+  }
+}

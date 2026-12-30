@@ -210,7 +210,11 @@ a.fms-barre__lien:is(:link, :visited, :hover, :focus) {
 
 .fms-barre a.fms-barre__lien[aria-current]:is(:link, :visited, :hover, :focus),
 .fms-barre__lien[aria-current] {
-  color: var(--tertiary);
+  /* La nuit, clarté minimale : certains habillages imposent une couleur très sombre */
+  color: light-dark(
+    var(--tertiary),
+    oklch(from var(--tertiary) max(l, 0.72) c h)
+  );
   font-weight: 600;
 }
 
