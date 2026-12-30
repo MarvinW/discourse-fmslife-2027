@@ -18,7 +18,8 @@ export default class FmsGuideEntete extends Component {
   }
 
   get accroche() {
-    return lireReglage(this.args.topic, "accroche");
+    // Le « ? » ne passe pas seul à la ligne
+    return lireReglage(this.args.topic, "accroche")?.replace(/ ([?!:;»])/g, "\u00a0$1");
   }
 
   get date() {

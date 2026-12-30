@@ -183,6 +183,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   .fms-guide-titre {
+    clear: both;
     margin: 56px 0 16px;
     padding: 0;
     border: 0;
@@ -213,6 +214,10 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   .fms-chapo {
     margin: -8px 0 20px;
     color: var(--n-doux);
+  }
+
+  > h3 u {
+    text-decoration: none;
   }
 
   /* Le nom du challenge est dans sa carte : le titre reste pour le sommaire */

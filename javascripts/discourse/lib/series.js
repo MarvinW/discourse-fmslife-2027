@@ -1,3 +1,4 @@
+import { estGuide } from "./guide";
 import titrePropre from "./titre";
 
 // « Discover Wonder - Endrick » : la série (réglage « series ») devient une étiquette, le titre
@@ -46,7 +47,7 @@ function couper(texte) {
 export default function lireSerie(titre) {
   const propre = titrePropre(titre);
   const coupe = couper(propre);
-  return { titre: coupe?.reste ?? propre, serie: coupe?.serie };
+  return { titre: coupe?.reste ?? propre, serie: coupe?.serie ?? (estGuide({ title: titre }) ? trouver("Team Guide") : undefined) };
 }
 
 // Pour un titre déjà affiché : le texte est raccourci sur place, sans retirer de morceau

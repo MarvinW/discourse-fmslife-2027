@@ -13,7 +13,12 @@ export function cle(texte) {
 
 export function estGuide(topic) {
   // « World Tour » : le nom essayé pendant FM26, abandonné depuis
-  return /^(team ?guides?|world ?tour)\s*[-–—:|]/i.test(titrePropre(topic?.title));
+  // Sans ces mots, les émojis « :fm27_team: :fm27_guides: » disent la même chose
+  const titre = topic?.title ?? "";
+  return (
+    /^(team ?guides?|world ?tour)\s*[-–—:|]/i.test(titrePropre(titre)) ||
+    /:fm\d+_(team:\s*:fm\d+_guides?|world:\s*:fm\d+_tour):/i.test(titre)
+  );
 }
 
 // « JOUEURS CLES » → « Joueurs cles » ; un titre déjà écrit normalement ne change pas
