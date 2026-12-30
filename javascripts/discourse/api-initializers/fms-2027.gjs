@@ -28,6 +28,7 @@ import FmsRecitClasse from "../components/fms-recit-classe";
 import FmsRecitHaut from "../components/fms-recit-haut";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
+import FmsTuile from "../components/fms-tuile";
 import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
@@ -65,7 +66,7 @@ const BlasonCellule = <template>
 const StatutEntete = <template><th class="topic-list-data fms-statut"></th></template>;
 
 const StatutCellule = <template>
-  <td class="topic-list-data fms-statut"><FmsSaison @topic={{@topic}} /></td>
+  <td class="topic-list-data fms-statut"><FmsTuile @topic={{@topic}} /></td>
 </template>;
 
 const ReponsesCellule = <template>

@@ -9,6 +9,7 @@ fr:
     toutes: "Toutes les catégories"
   liste:
     saison: "Saison %{numero}"
+    saison_courte: "S%{numero}"
     intro: "Intro"
     auteur: "Auteur"
     rubriques: "Rubriques"

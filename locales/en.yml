@@ -9,6 +9,7 @@ en:
     toutes: "All categories"
   liste:
     saison: "Season %{numero}"
+    saison_courte: "S%{numero}"
     intro: "Intro"
     auteur: "Author"
     rubriques: "Sections"

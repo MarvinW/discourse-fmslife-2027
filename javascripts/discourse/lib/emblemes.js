@@ -14,6 +14,16 @@ const estVide = (noeud) =>
   (noeud.nodeType === Node.ELEMENT_NODE &&
     noeud.matches(".sr-only, .edit-topic__wrapper"));
 
+// « :s128: » reste en toutes lettres quand l'émoji n'existe pas : la saison est déjà affichée à côté.
+// Le texte est vidé sur place, sans retirer de morceau du titre.
+export function effacerSaison(racine) {
+  racine.childNodes.forEach((noeud) => {
+    if (noeud.nodeType === Node.TEXT_NODE && /:s\d{1,3}:/i.test(noeud.data)) {
+      noeud.data = noeud.data.replace(/:s\d{1,3}:\s*/gi, "");
+    }
+  });
+}
+
 export function emojisDuBord(racine) {
   const noeuds = [...racine.childNodes].filter((noeud) => !estVide(noeud));
   if (noeuds.every(estEmoji)) {
@@ -29,6 +39,7 @@ export function emojisDuBord(racine) {
 
 export function lireEmblemes(html) {
   const page = new DOMParser().parseFromString(html ?? "", "text/html");
+  effacerSaison(page.body);
   const vus = new Map();
   emojisDuBord(page.body).forEach((image) => {
     const nom = (image.title || image.alt).replaceAll(":", "");

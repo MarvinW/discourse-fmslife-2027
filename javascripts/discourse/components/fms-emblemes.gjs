@@ -1,6 +1,6 @@
 import Component from "@glimmer/component";
 import { modifier } from "ember-modifier";
-import { emojisDuBord, lireEmblemes } from "../lib/emblemes";
+import { effacerSaison, emojisDuBord, lireEmblemes } from "../lib/emblemes";
 
 // Le titre voisin garde ses émojis dans le code, mais ne les montre plus en double.
 // Rien n'est déplacé : Discourse reste maître de son titre.
@@ -17,6 +17,7 @@ const masquerDansTitre = modifier((element) => {
       "a.title, a.fancy-title, a.topic-link > span"
     );
     if (lien) {
+      effacerSaison(lien);
       const bord = new Set(emojisDuBord(lien));
       lien
         .querySelectorAll("img.emoji")
