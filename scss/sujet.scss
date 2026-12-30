@@ -368,3 +368,62 @@ body.signup-page .signup-body p {
     display: none;
   }
 }
+
+/* Tableaux sur téléphone, repérés par lib/tableaux.js. Les !important passent devant les
+   habillages de récits, qui règlent l'espace des cases. */
+@media (max-width: 760px) {
+  .fms-tableau table {
+    border-spacing: 4px !important;
+    font-size: 15px;
+  }
+
+  .fms-tableau :is(td, th) {
+    padding: 4px 7px !important;
+  }
+
+  /* Il reste des colonnes à droite : le bord s'efface, jusqu'à la dernière */
+  .fms-tableau.fms-large:not(.--fin) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+  }
+
+  .fms-tableau.--fixe tr > :first-child {
+    position: sticky;
+    left: 3px;
+    z-index: 1;
+
+    /* Cache les cases qui passent dessous, puis redessine le contour de la case */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+    }
+
+    &::before {
+      inset: -6px -5px -6px -12px;
+      background: var(--fms-fond);
+    }
+
+    &::after {
+      inset: -1.5px;
+      border: inherit;
+      border-radius: inherit;
+    }
+  }
+
+  /* Fiche avec photo : le tableau passe dessous, sur toute la largeur */
+  .cooked .fms-empile:is(.floatl, .floatr) {
+    float: none;
+    width: auto;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .cooked .fms-tableau.fms-empile {
+    clear: both;
+
+    table {
+      width: 100%;
+    }
+  }
+}

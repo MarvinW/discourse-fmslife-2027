@@ -36,6 +36,7 @@ import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
 import installerRangs from "../lib/rangs";
+import suivreTableaux from "../lib/tableaux";
 
 const AuteurEntete = <template>
   <th class="topic-list-data fms-auteur" scope="col"><span
@@ -97,6 +98,7 @@ export default apiInitializer((api) => {
   );
 
   api.decorateCookedElement(etendreImages, { onlyStream: true });
+  api.decorateCookedElement(suivreTableaux);
 
   api.renderBeforeWrapperOutlet("post-article", FmsDebutEpisode);
   api.renderInOutlet("before-header-panel", FmsLiensEntete);

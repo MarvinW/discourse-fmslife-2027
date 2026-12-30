@@ -19,6 +19,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Page utilisateur** : carte aux couleurs du rang, quatre chiffres, sujets phares en images, autres statistiques repliées
 - **Éditeur** : titre en premier, barre d'outils au-dessus du texte, boutons « Modules FMSLife » (menu Story du pack) et « Cadre Jelly » nommés, grande fenêtre d'émojis ; en réponse, rappel du message d'origine et bouton « Citer ». Prévu pour le nouvel éditeur de Discourse (`enable composer redesign`)
 - **Étiquettes devant le titre** : quand on crée un sujet ou qu'on modifie son titre, une barre propose les étiquettes de la catégorie, la saison pour un récit, et une recherche de clubs et de pays. Elle écrit les mêmes émojis qu'à la main dans le titre. Les propositions par catégorie sont dans `lib/suggestions.js`
+- **Tableaux larges sur téléphone** (`lib/tableaux.js`) : première colonne fixe, fondu à droite tant qu'il reste des colonnes ; à côté d'une photo, le tableau passe dessous. Les modules du pack ne sont pas concernés
 - **Ligne choisie** dans une liste : pas de barre au clic, un contour au clavier
 
 ## Fichiers

@@ -445,6 +445,11 @@
   object-fit: contain;
 }
 
+/* Dans un tableau, 100 % laisse la colonne se réduire à rien : l'écusson devenait un point */
+:is(.cooked, .d-editor-preview) :is(td, th):not([data-wrap] *) > img.emoji-custom {
+  max-width: none;
+}
+
 @media (min-width: 761px) {
   /* !important : Discourse écrit 400px directement sur la fenêtre */
   .fk-d-menu[data-identifier="emoji-picker"] {
