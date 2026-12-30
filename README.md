@@ -14,6 +14,9 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Barre du bas** sur téléphone (réglage `barre_mobile`)
 - **Saison des récits** : lue dans les émojis du titre (`:s1:`, `:s2:`, `:intro:`…) et affichée en badge. Les titres ne sont pas modifiés
 - **Bannière de catégorie** : reprend l'image de fond et la description réglées dans la catégorie, avec les sous-catégories en pastilles
+- **Notifications** : phrases claires, badges regroupés, nouvelles et déjà vues séparées. Les avatars demandent le réglage du forum `show user menu avatars`
+- **Page utilisateur** : carte aux couleurs du rang, quatre chiffres, sujets phares en images, autres statistiques repliées
+- **Éditeur** : titre en premier, barre d'outils au-dessus du texte, bouton « Modules FMSLife » (menu Story du pack) ; en réponse, rappel du message d'origine et bouton « Citer ». Prévu pour le nouvel éditeur de Discourse (`enable composer redesign`)
 
 ## Fichiers
 
@@ -28,9 +31,10 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - `scss/sujet.scss` : titre du sujet et messages
 - `scss/recit.scss` : page d'un récit et mode lecture
 - `scss/habillages.scss` : habillages de récits du pack (contours gardés, fonds retirés) et blocs « electric », compétitions
-- `scss/rangs.scss`, `javascripts/discourse/lib/rangs.js` : rangs des messages. Qui, couleur et motif se règlent dans `rangs` ; motifs fournis dans `assets/motif_*.png` (nuit et jour, 1600 × 120), symboles devant les titres dans `assets/symbole_*.png` (96 × 96)
+- `scss/rangs.scss`, `javascripts/discourse/lib/rangs.js` : rangs des messages. Qui, couleur et motif se règlent dans `rangs` ; motifs fournis dans `assets/motif_*.png` (nuit et jour, 1600 × 120), symboles devant les titres dans `assets/symbole_*.png` (96 × 96), bandes des grands symboles dans `assets/symboles_*.png` (160 px par symbole) pour l'étiquette à plusieurs symboles (`tous_les_symboles`) et la bulle au survol (`lib/bulle-rang.js`)
+- `scss/notifications.scss`, `scss/profil.scss`, `scss/editeur.scss` : ces trois écrans
 - `scss/accueil.scss` : accueil, toutes les catégories, inscription
-- `scss/panneaux.scss` : menus, fenêtres, carte de membre, éditeur
+- `scss/panneaux.scss` : menus, fenêtres, carte de membre
 - `scss/adaptations-mobiles.scss` : adaptations mobiles
 
 Palettes fournies : **2027 Nuit** et **2027 Jour**.

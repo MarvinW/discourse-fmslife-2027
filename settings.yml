@@ -251,6 +251,7 @@ rangs:
       equipe: false
       couleur: "#ffb600"
       motif: groot
+      tous_les_symboles: true
     - nom: "CaptainAmericka"
       pseudos: "CaptainAmericka"
       groupes: ""
@@ -440,10 +441,12 @@ rangs:
         type: upload
       symbole:
         type: upload
+      tous_les_symboles:
+        type: boolean
   description:
-    fr: "Rangs affichés sur les messages. « pseudos » et « groupes » : un ou plusieurs noms séparés par des virgules (le groupe doit être le groupe principal du membre). « equipe » : tous les modérateurs et administrateurs. Un pseudo passe avant l'équipe, qui passe avant le groupe. « image » remplace le motif fourni : 1600 × 120, fond transparent ; « image_jour » est facultative. « symbole » : petite image carrée affichée devant le titre du membre (96 × 96, fond transparent), à fournir si tu importes ton propre motif."
-    en: "Ranks shown on posts. “pseudos” and “groupes”: one or more names separated by commas (the group must be the member's primary group). “equipe”: all moderators and admins. A username wins over staff, which wins over a group. “image” replaces the built-in pattern: 1600 × 120, transparent; “image_jour” is optional. “symbole”: small square picture shown before the member's title (96 × 96, transparent), needed with a custom pattern."
+    fr: "Rangs affichés sur les messages. « pseudos » et « groupes » : un ou plusieurs noms séparés par des virgules (le groupe doit être le groupe principal du membre). « equipe » : tous les modérateurs et administrateurs. Un pseudo passe avant l'équipe, qui passe avant le groupe. « image » remplace le motif fourni : 1600 × 120, fond transparent ; « image_jour » est facultative. « symbole » : petite image carrée affichée devant le titre du membre (96 × 96, fond transparent), à fournir si tu importes ton propre motif. « tous_les_symboles » : l'étiquette montre tous les symboles du motif fourni au lieu d'un seul (la bulle au survol les montre toujours tous)."
+    en: "Ranks shown on posts. “pseudos” and “groupes”: one or more names separated by commas (the group must be the member's primary group). “equipe”: all moderators and admins. A username wins over staff, which wins over a group. “image” replaces the built-in pattern: 1600 × 120, transparent; “image_jour” is optional. “symbole”: small square picture shown before the member's title (96 × 96, transparent), needed with a custom pattern. “tous_les_symboles”: the label shows every symbol of the built-in pattern instead of one (the hover bubble always shows them all)."
 svg_icons:
   type: list
   list_type: compact
-  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments"
+  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments|calendar-days|pencil|chart-simple|chevron-down|heart|eye|eye-slash|quote-right|check"

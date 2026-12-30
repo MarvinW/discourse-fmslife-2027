@@ -1,0 +1,624 @@
+/* Page utilisateur : une carte (bannière, rang, présentation, quatre chiffres), les sujets phares
+   en images, puis les listes de Discourse. */
+body.fms-profil {
+  --n-profil: var(--primary);
+
+  &.fms-rang {
+    --n-profil: oklch(from var(--n-rang) var(--n-ct-l) c h);
+  }
+
+  .user-main {
+    background: none;
+  }
+
+  .user-main .about {
+    overflow: hidden;
+    border: 1px solid var(--n-contour);
+    border-radius: var(--n-r-grand);
+    background: var(--n-carte);
+  }
+
+  .user-main .about.has-background .user-profile-image {
+    height: 210px;
+  }
+
+  .user-main .about .details {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .user-main .about .details .primary {
+    align-items: flex-start;
+    gap: 0 20px;
+    padding: 20px 28px;
+    box-sizing: border-box;
+  }
+
+  .user-main .about .details .primary > :not(.fms-profil-motif) {
+    position: relative;
+  }
+
+  /* Le motif du rang, à droite, qui s'éteint vers le nom */
+  .user-main .fms-profil-motif {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100%, 800px);
+    height: 60px;
+    background: var(--n-rang-motif-nuit) right top / 800px 60px no-repeat;
+    mask-image: linear-gradient(90deg, transparent 35%, #000 85%), linear-gradient(#000 60%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+
+  .user-main .about .details .primary .user-profile-avatar {
+    flex: none;
+    margin: 0;
+  }
+
+  .user-main .about.has-background:not(.collapsed-info) .details .user-profile-avatar {
+    margin-top: -74px;
+  }
+
+  .user-main .about .details .primary .user-profile-avatar .avatar {
+    margin: 0;
+    border: 4px solid var(--n-carte);
+    box-sizing: border-box;
+    background: var(--n-carte);
+  }
+
+  &.fms-rang .user-main .about .details .user-profile-avatar .avatar {
+    outline: 3px solid oklch(from var(--n-rang) max(l, 0.6) c h);
+    outline-offset: 2px;
+  }
+
+  &.fms-rang .user-profile-avatar .avatar-flair {
+    display: none;
+  }
+
+  /* Carte repliée : la pastille de présence reste sur l'avatar */
+  .user-main .about.collapsed-info .details .primary::before {
+    top: 22px;
+    left: 28px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .user-main .primary-textual {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-profile-names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .user-profile-names__primary {
+    color: var(--n-profil);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .user-profile-names__primary .d-icon {
+    color: var(--n-doux);
+    font-size: 17px;
+  }
+
+  .user-profile-names__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 11px;
+    border-radius: 99px;
+    background: var(--n-carte-haute);
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  &.fms-rang .user-profile-names__title {
+    background: color-mix(in srgb, var(--n-rang) 16%, var(--n-carte));
+    color: var(--n-profil);
+  }
+
+  &.fms-rang-symbole .user-profile-names__title::before {
+    content: "";
+    width: calc(21px * var(--n-rang-nombre, 1));
+    height: 21px;
+    background: var(--n-rang-symbole-nuit) center / contain no-repeat;
+  }
+
+  .user-main .bio {
+    max-width: 75ch;
+    margin-top: 14px;
+  }
+
+  .user-main .bio p:last-child {
+    margin-bottom: 0;
+  }
+
+  .user-profile__location-and-website {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+    margin-top: 10px;
+    color: var(--n-doux);
+    font-size: 15px;
+  }
+
+  .user-profile__location-and-website .d-icon {
+    margin-right: 8px;
+    color: inherit;
+  }
+
+  .user-main .about .controls {
+    align-self: flex-end;
+    max-width: none;
+    margin: 44px 0 0;
+  }
+
+  .user-main .about .controls ul {
+    justify-content: flex-end;
+    max-width: 360px;
+    margin: 0;
+  }
+
+  .user-main .about .controls .btn {
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+    font-weight: 600;
+  }
+
+  .user-main .about .secondary {
+    padding: 0 28px;
+    box-sizing: border-box;
+    border-color: var(--n-trait);
+  }
+
+  .user-main .staff-counters {
+    margin: 0;
+    padding: 10px 28px;
+    background: var(--n-carte-haute);
+    color: var(--primary);
+  }
+
+  .user-main .staff-counters :is(a, div) {
+    color: var(--primary);
+  }
+
+  /* Les quatre chiffres */
+  .fms-profil-chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    border-top: 1px solid var(--n-trait);
+    list-style: none;
+  }
+
+  .fms-profil-chiffres li {
+    padding: 18px 28px;
+    color: var(--n-doux);
+    font-size: 15px;
+  }
+
+  .fms-profil-chiffres b {
+    display: block;
+    color: var(--primary);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  /* Onglets */
+  .new-user-wrapper {
+    margin-top: 18px;
+  }
+
+  .user-navigation-primary,
+  .user-navigation-primary .horizontal-overflow-nav {
+    border: 0;
+  }
+
+  .user-navigation-primary .main-nav {
+    gap: 4px;
+  }
+
+  .user-navigation-primary .main-nav a {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: var(--d-button-border-radius);
+    color: var(--n-doux);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .user-navigation-primary .main-nav a::after {
+    display: none;
+  }
+
+  .user-navigation-primary .main-nav a .d-icon {
+    display: none;
+  }
+
+  .new-user-wrapper .user-navigation-primary .main-nav.nav-pills li a span {
+    display: inline;
+  }
+
+  .user-navigation-primary .main-nav a:hover {
+    background: var(--n-carte-haute);
+    color: var(--primary);
+  }
+
+  .user-navigation-primary .main-nav a.active {
+    background: var(--n-carte-haute);
+    color: var(--primary);
+  }
+
+  /* Résumé */
+  &.user-summary-page .user-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 22px;
+    background: none;
+  }
+
+  .fms-phares h3,
+  .user-content .stats-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .fms-phares h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .fms-phares h3 a {
+    color: var(--tertiary);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .fms-phares__liste {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .fms-phare {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+    background: #1a2526;
+    color: #fff;
+  }
+
+  .fms-phare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fms-phare__texte {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 56px 18px 15px;
+    background: linear-gradient(transparent, rgb(6 12 13 / 0.92) 60%);
+  }
+
+  .fms-phare em {
+    color: #f2cf41;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .fms-phare b {
+    display: block;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .fms-phare small {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 3px;
+    color: #d5dedc;
+    font-size: 14px;
+  }
+
+  .fms-phare small .d-icon {
+    color: #ff5d73;
+  }
+
+  .fms-phare small span::before {
+    content: "·";
+    margin-right: 7px;
+  }
+
+  .top-section {
+    margin: 0;
+  }
+
+  &.user-summary-page .top-section:not(.stats-section, .badges-section, .top-categories-section) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  &.user-summary-page .top-section::before,
+  &.user-summary-page .top-section::after {
+    display: none;
+  }
+
+  .top-sub-section {
+    display: flex;
+    flex-direction: column;
+    float: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .top-sub-section :is(ul, table) {
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--n-trait);
+    border-radius: var(--n-r-grand);
+    background: var(--n-carte);
+  }
+
+  .top-sub-section table {
+    display: block;
+  }
+
+  .top-sub-section :is(thead, tbody) {
+    display: block;
+    border: 0;
+  }
+
+  .top-sub-section tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px 90px;
+    align-items: center;
+  }
+
+  .top-sub-section li {
+    height: auto;
+    margin: 0;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: var(--n-r);
+  }
+
+  .top-sub-section li:hover {
+    background: var(--n-carte-haute);
+  }
+
+  .top-sub-section li > a:not(.domain) {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .top-sub-section .topic-info {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  .top-sub-section .more {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--tertiary);
+    font-weight: 600;
+  }
+
+  .summary-user-list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+
+  .badge-card {
+    border: 1px solid var(--n-trait);
+    border-radius: var(--n-r);
+    background: var(--n-carte);
+  }
+
+  /* Les autres statistiques, tout en bas et repliées */
+  .fms-profil-plus {
+    order: 8;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: -16px;
+    padding: 16px 24px;
+    border: 1px solid var(--n-trait);
+    border-radius: var(--n-r-grand);
+    background: var(--n-carte);
+    font-weight: 600;
+  }
+
+  .fms-profil-plus .d-icon {
+    margin: 0;
+  }
+
+  .fms-profil-plus .d-icon-chevron-down {
+    margin-left: auto;
+    transition: transform 0.2s;
+  }
+
+  .fms-profil-plus[aria-expanded="true"] .d-icon-chevron-down {
+    transform: rotate(180deg);
+  }
+
+  .stats-section {
+    order: 9;
+  }
+
+  .fms-profil-plus[aria-expanded="false"] ~ .stats-section,
+  .stats-section .stats-title {
+    display: none;
+  }
+
+  .stats-section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--n-trait);
+    border-radius: var(--n-r-grand);
+    background: var(--n-carte);
+  }
+
+  .stats-section li,
+  .stats-section li.linked-stat a {
+    margin: 0;
+    padding: 12px 14px;
+  }
+
+  .stats-section li.linked-stat {
+    padding: 0;
+  }
+
+  .stats-section .value {
+    display: block;
+    font-size: 20px;
+  }
+}
+
+@container style(--scheme-type: light) {
+  body.fms-profil .user-main .fms-profil-motif {
+    background-image: var(--n-rang-motif-jour);
+  }
+
+  body.fms-profil.fms-rang-symbole .user-profile-names__title::before {
+    background-image: var(--n-rang-symbole-jour);
+  }
+
+  body.fms-profil .user-navigation-primary .main-nav a.active {
+    background: var(--n-carte);
+  }
+}
+
+@media (max-width: 760px) {
+  body.fms-profil {
+    .user-main .about.has-background .user-profile-image {
+      height: 120px;
+    }
+
+    .user-main .about .details .primary {
+      gap: 12px 14px;
+      padding: 14px 16px 16px;
+    }
+
+    .user-main .about .details .primary .user-profile-avatar .avatar {
+      width: 84px;
+      height: 84px;
+    }
+
+    .user-main .about.has-background:not(.collapsed-info) .details .user-profile-avatar {
+      margin-top: -50px;
+    }
+
+    /* Le nom à côté de l'avatar, tout le reste dessous sur la largeur */
+    .user-main .about:not(.collapsed-info) .primary-textual {
+      display: contents;
+      text-align: left;
+    }
+
+    .user-main .about:not(.collapsed-info) .primary-textual > * {
+      position: relative;
+      flex: 1 1 100%;
+      min-width: 0;
+      margin: 0;
+      text-align: left;
+    }
+
+    .user-main .about:not(.collapsed-info) .primary-textual > span {
+      display: none;
+    }
+
+    .user-main .about:not(.collapsed-info) .primary-textual > .user-profile-names {
+      flex: 1 1 55%;
+      min-height: 50px;
+    }
+
+    .user-profile__location-and-website,
+    .user-profile__location-and-website > * {
+      justify-content: flex-start;
+      overflow: visible;
+    }
+
+    .user-main .about .details .primary .bio {
+      text-align: left;
+    }
+
+    .user-profile-names__primary {
+      font-size: 24px;
+    }
+
+    .user-main .about .controls {
+      flex: 1 1 100%;
+      margin: 0;
+    }
+
+    .user-main .about .controls ul {
+      max-width: none;
+    }
+
+    .user-main .about .controls .btn {
+      width: 100%;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    .fms-profil-chiffres {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fms-profil-chiffres li {
+      padding: 12px 16px;
+    }
+
+    .fms-profil-chiffres b {
+      font-size: 22px;
+    }
+
+    .fms-phares__liste {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .fms-phare {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+    }
+
+    &.user-summary-page .top-section:not(.stats-section, .badges-section, .top-categories-section),
+    .summary-user-list ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-sub-section tr {
+      grid-template-columns: minmax(0, 1fr) 64px 76px;
+    }
+  }
+}

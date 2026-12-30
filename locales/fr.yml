@@ -98,3 +98,45 @@ fr:
     suis_texte: "Une notification à chaque nouvel épisode."
     demande: "Demande un avis"
     demande_texte: "Tactique, recrutement, bug : des joueurs te répondent."
+  notifications:
+    titre: "Notifications"
+    toutes: "Voir toutes les notifications"
+    nouvelles: "Nouvelles"
+    vues: "Déjà vues"
+    tout_lu_court: "Tout lu"
+    tout_lu: "Tout marquer comme lu"
+    posted: "a répondu"
+    replied: "t'a répondu"
+    quoted: "t'a cité"
+    mentioned: "t'a mentionné"
+    linked: "a mis un lien vers ton message"
+    edited: "a modifié ton message"
+    private_message: "t'a écrit"
+    liked: "a aimé ton message"
+    liked_pluriel: "ont aimé ton message"
+    badges:
+      one: "Badge obtenu"
+      other: "%{count} badges obtenus"
+  profil:
+    depuis: "Membre depuis %{date}"
+    modifier: "Modifier mon profil"
+    messages:
+      one: "message"
+      other: "messages"
+    sujets:
+      one: "sujet créé"
+      other: "sujets créés"
+    jaime:
+      one: "j'aime reçu"
+      other: "j'aime reçus"
+    jours:
+      one: "jour de présence"
+      other: "jours de présence"
+    toutes: "Toutes les statistiques"
+    phares: "Sujets phares"
+    tous_sujets: "Tous ses sujets"
+  editeur:
+    citer: "Citer"
+    brouillon: "Brouillon enregistré"
+    apercu: "Aperçu"
+    modules: "Modules FMSLife"

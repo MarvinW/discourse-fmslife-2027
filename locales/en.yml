@@ -98,3 +98,45 @@ en:
     suis_texte: "A notification for every new episode."
     demande: "Ask for advice"
     demande_texte: "Tactics, recruitment, bugs: players answer you."
+  notifications:
+    titre: "Notifications"
+    toutes: "See all notifications"
+    nouvelles: "New"
+    vues: "Seen"
+    tout_lu_court: "All read"
+    tout_lu: "Mark all as read"
+    posted: "replied"
+    replied: "replied to you"
+    quoted: "quoted you"
+    mentioned: "mentioned you"
+    linked: "linked to your post"
+    edited: "edited your post"
+    private_message: "wrote to you"
+    liked: "liked your post"
+    liked_pluriel: "liked your post"
+    badges:
+      one: "Badge earned"
+      other: "%{count} badges earned"
+  profil:
+    depuis: "Member since %{date}"
+    modifier: "Edit my profile"
+    messages:
+      one: "post"
+      other: "posts"
+    sujets:
+      one: "topic created"
+      other: "topics created"
+    jaime:
+      one: "like received"
+      other: "likes received"
+    jours:
+      one: "day visited"
+      other: "days visited"
+    toutes: "All statistics"
+    phares: "Top topics"
+    tous_sujets: "All topics"
+  editeur:
+    citer: "Quote"
+    brouillon: "Draft saved"
+    apercu: "Preview"
+    modules: "FMSLife modules"

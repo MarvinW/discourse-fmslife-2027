@@ -2,7 +2,7 @@ import { ajax } from "discourse/lib/ajax";
 import { number } from "discourse/lib/formatter";
 import Category from "discourse/models/category";
 import { i18n } from "discourse-i18n";
-import { categorieDe } from "./liens";
+import { categorieDe, estRecit } from "./liens";
 import lireSaison from "./saison";
 import titrePropre from "./titre";
 
@@ -49,6 +49,30 @@ async function sujets(url, combien, avecImage = false) {
       .filter((topic) => !topic.pinned && !topic.closed && (!avecImage || topic.image_url))
       .slice(0, combien)
       .map((topic) => carte(topic, auteurs));
+  } catch {
+    return [];
+  }
+}
+
+// Les trois sujets illustrés les plus aimés d'un membre, ses récits d'abord
+export async function sujetsPhares(pseudo) {
+  try {
+    const { topic_list: liste } = await ajax(
+      `/topics/created-by/${encodeURIComponent(pseudo)}.json`,
+      { data: { order: "likes" } }
+    );
+    const illustres = liste.topics.filter((topic) => topic.image_url);
+    const recit = (topic) => estRecit(Category.findById(topic.category_id));
+    const format = new Intl.NumberFormat(document.documentElement.lang || "fr");
+    return [
+      ...illustres.filter(recit),
+      ...illustres.filter((topic) => !recit(topic)),
+    ]
+      .slice(0, 3)
+      .map((topic) => ({
+        ...carte(topic, new Map()),
+        jaime: format.format(topic.like_count ?? 0),
+      }));
   } catch {
     return [];
   }

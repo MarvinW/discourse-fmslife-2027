@@ -1,0 +1,351 @@
+/* Éditeur : le titre en grand et en premier, la barre d'outils juste au-dessus du texte pour un
+   nouveau sujet, une fenêtre plus étroite pour une réponse. */
+#reply-control.open {
+  --primary-low: var(--n-trait);
+
+  &.hide-preview {
+    max-width: 860px;
+  }
+
+  .reply-area {
+    position: relative;
+    background: none;
+  }
+
+  .reply-to {
+    flex: none;
+    height: 50px;
+    padding: 4px 14px 0 26px;
+    border: 0;
+    box-sizing: border-box;
+    color: var(--n-doux);
+    font-size: 16px;
+  }
+
+  .action-title {
+    gap: 8px;
+  }
+
+  .original-username {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .fms-destinataire {
+    color: oklch(from var(--n-rang) var(--n-ct-l) c h);
+  }
+
+  .reply-to-glyph {
+    display: none;
+  }
+
+  .fms-brouillon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    margin: 0 8px 0 auto;
+    color: var(--n-doux);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .fms-brouillon .d-icon {
+    color: #4cc38a;
+  }
+
+  /* Le message auquel on répond */
+  .fms-extrait {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 26px 6px;
+    padding: 5px 6px 5px 10px;
+    border-radius: 12px;
+    background: var(--n-carte-haute);
+    color: var(--n-doux);
+    font-size: 15px;
+  }
+
+  .fms-extrait p {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-extrait .btn {
+    flex: none;
+    color: var(--tertiary);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .fms-extrait .btn .d-icon {
+    color: inherit;
+  }
+
+  /* Titre, catégorie, étiquettes */
+  .composer-fields {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .composer-fields .title-input {
+    order: -1;
+    flex: none;
+    border: 0;
+  }
+
+  .composer-fields #reply-title {
+    padding: 2px 26px 8px !important;
+    background: none;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .composer-fields .title-and-category {
+    justify-content: flex-start;
+    gap: 8px !important;
+    padding: 0 26px 14px !important;
+    border: 0;
+    box-sizing: border-box;
+  }
+
+  .category-input,
+  .tags-input,
+  .user-selector {
+    flex: 0 1 auto;
+    width: auto !important;
+    border: 0 !important;
+  }
+
+  .category-input .select-kit.combo-box .select-kit-header,
+  .tags-input .select-kit.multi-select .multi-select-header {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--n-contour);
+    border-radius: 10px;
+    background: none;
+    font-size: 15px;
+  }
+
+  .category-input .has-selection .select-kit-header {
+    border-color: transparent !important;
+    background: var(--n-carte-haute) !important;
+    font-weight: 600;
+  }
+
+  .tags-input .select-kit:not(.has-selection) .multi-select-header {
+    border-style: dashed;
+  }
+
+  &.private-message .user-selector {
+    flex: 1 1 auto;
+  }
+
+  &.private-message .user-selector .add-warning {
+    flex: none;
+  }
+
+  &.private-message .user-selector .multi-select-header {
+    border-radius: 10px;
+  }
+
+  /* Texte et aperçu */
+  .d-editor-input {
+    padding: 18px 26px !important;
+    background: none;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .d-editor-textarea-wrapper {
+    background: none;
+  }
+
+  .d-editor-preview-wrapper {
+    padding: 18px 26px !important;
+    border-color: var(--n-trait) !important;
+    background: var(--secondary);
+  }
+
+  /* Barre d'outils */
+  .d-editor-button-bar .btn {
+    margin: 0;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: var(--n-doux);
+  }
+
+  .d-editor-button-bar .btn:hover {
+    background: var(--n-carte-haute);
+    color: var(--primary);
+  }
+
+  .composer-footer {
+    border: 0;
+  }
+
+  .d-editor-button-bar .fms_story {
+    flex: none;
+    gap: 8px;
+    width: max-content;
+    padding: 0 13px;
+    background: var(--n-carte-haute);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .fms_story::after {
+    content: var(--fms-editeur-modules);
+    white-space: nowrap;
+  }
+
+  .submit-panel {
+    gap: 8px;
+  }
+
+  .submit-panel .btn {
+    min-height: 40px;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 761px) {
+  #reply-control.open {
+    .toggle-preview {
+      display: none;
+    }
+
+    .composer-footer {
+      padding: 8px 20px 12px;
+    }
+
+    /* Nouveau sujet : la barre d'outils passe entre le titre et le texte */
+    .reply-area:has(.title-input) .composer-fields {
+      margin-bottom: 53px;
+    }
+
+    .reply-area:has(.title-input) .composer-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--n-trait);
+    }
+
+    .reply-area:has(.title-input) .composer-footer__toolbar {
+      position: absolute;
+      top: calc(50px + var(--composer-fields-height, 0px));
+      right: 0;
+      left: 0;
+      width: auto;
+      height: 53px;
+      padding: 8px 20px;
+      border-block: 1px solid var(--n-trait);
+      box-sizing: border-box;
+    }
+
+    .reply-area:has(.title-input) .submit-panel {
+      flex: 1;
+    }
+
+    /* Réponse : outils sur leur ligne, puis les boutons */
+    .reply-area:not(:has(.title-input)) .composer-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .reply-area:not(:has(.title-input)) .composer-footer__toolbar {
+      flex: none;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid var(--n-trait);
+    }
+
+    .submit-panel .save-or-cancel {
+      margin-left: auto;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  #reply-control.open {
+    .reply-to {
+      padding: 0 8px 0 16px;
+    }
+
+    .fms-brouillon {
+      font-size: 15px;
+    }
+
+    .fms-brouillon span {
+      display: none;
+    }
+
+    .fms-extrait {
+      margin-inline: 16px;
+    }
+
+    .d-editor-textarea-wrapper {
+      background: var(--n-carte);
+    }
+
+    /* En réponse, le message d'origine reste visible pendant qu'on écrit */
+    .reply-area:not(:has(.title-input)) .d-editor-textarea-wrapper {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .reply-area:not(:has(.title-input)) .d-editor-textarea-wrapper::before {
+      display: none;
+    }
+
+    .reply-area:not(:has(.title-input)) .reply-to {
+      pointer-events: auto !important;
+    }
+
+    .d-editor-button-bar .fms_story {
+      order: -1;
+    }
+
+    .composer-fields #reply-title {
+      padding-inline: 16px !important;
+      font-size: 22px;
+    }
+
+    .composer-fields .title-and-category {
+      padding: 0 16px 10px !important;
+    }
+
+    .d-editor-input {
+      padding: 14px 16px !important;
+    }
+
+    .submit-panel .save-or-cancel .btn.btn-primary {
+      background: var(--tertiary);
+      color: var(--d-button-primary-text-color);
+    }
+  }
+}
+
+/* Assez de hauteur pour écrire, l'extrait et les outils compris ; la page garde la place dessous */
+@media (min-width: 761px) and (min-height: 700px) {
+  #reply-control.open {
+    min-height: 370px;
+  }
+
+  #reply-control.open:has(.title-input) {
+    min-height: 520px;
+  }
+
+  html.composer-open:not(.has-full-page-chat) #main-outlet {
+    padding-bottom: max(var(--composer-height), 370px);
+  }
+}

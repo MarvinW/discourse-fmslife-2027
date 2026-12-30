@@ -1,0 +1,419 @@
+/* Menu du compte : onglets en ligne en haut, notifications en phrases avec avatar.
+   Les textes ajoutés (--fms-notif-…) viennent de lib/notifications.js. */
+.user-menu.revamped {
+  .panel-body {
+    max-width: none;
+  }
+
+  .panel-body-contents {
+    flex-direction: column;
+  }
+
+  .menu-tabs-container {
+    position: relative;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 60px 14px 12px;
+    border-bottom: 1px solid var(--n-trait);
+    overflow: visible;
+  }
+
+  .tabs-list {
+    flex-direction: row;
+    border: 0;
+  }
+
+  .top-tabs {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tabs-list .btn {
+    position: static;
+    flex: 1 1 0;
+    min-width: 40px;
+    height: 42px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--d-button-border-radius);
+  }
+
+  .tabs-list .btn .d-icon {
+    padding: 0;
+    background: none;
+    color: var(--n-doux);
+    font-size: 17px;
+  }
+
+  .tabs-list .btn.active,
+  .tabs-list .btn:not(.active):is(:hover, :focus-visible) {
+    background: var(--n-carte-haute);
+  }
+
+  .tabs-list .btn.active .d-icon,
+  .tabs-list .btn:not(.active):is(:hover, :focus-visible) .d-icon {
+    background: none;
+    color: var(--primary);
+  }
+
+  /* Le titre du panneau est celui de l'onglet ouvert */
+  .tabs-list .btn.active::before {
+    content: attr(title);
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  #user-menu-button-all-notifications.active::before {
+    content: var(--fms-notif-titre);
+  }
+
+  .tabs-list .btn .badge-notification {
+    position: relative;
+    top: -9px;
+    right: 5px;
+    min-width: 17px;
+    margin-right: -17px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 99px;
+    background: var(--tertiary);
+    color: var(--secondary);
+    font-size: 11px;
+    line-height: 17px;
+  }
+
+  .quick-access-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: min(440px, 90vw);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .quick-access-panel > ul {
+    flex: 1;
+    flex-wrap: nowrap;
+    min-height: 0;
+    padding: 4px 10px 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* « Tout marquer comme lu », à droite du titre */
+  .notifications-dismiss.btn {
+    border: 0;
+    position: absolute;
+    top: 13px;
+    right: 14px;
+    gap: 7px;
+    margin: 0;
+    padding: 6px;
+    background: none;
+    color: var(--tertiary);
+    font-size: 0;
+  }
+
+  .notifications-dismiss::after {
+    content: var(--fms-notif-tout_lu);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .notifications-dismiss .d-icon {
+    margin: 0;
+    color: inherit;
+    font-size: 14px;
+  }
+
+  .panel-body-bottom {
+    flex: none;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-top: 1px solid var(--n-trait);
+  }
+
+  .show-all.btn {
+    padding: 15px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 15px;
+  }
+
+  .show-all::after {
+    content: var(--fms-notif-toutes);
+    font-weight: 600;
+  }
+
+  .show-all .d-icon {
+    display: none;
+  }
+
+  /* Une ligne */
+  .quick-access-panel li:not(#quick-access-profile li) {
+    padding: 0;
+    background: none;
+  }
+
+  .quick-access-panel li:not(#quick-access-profile li) > a {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 30px 10px 10px;
+    border-radius: var(--n-r);
+    color: var(--primary);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .quick-access-panel li:not(#quick-access-profile li) > a > div:last-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quick-access-panel li:not(#quick-access-profile li) > a:is(:hover, :focus-visible) {
+    background: var(--n-carte-haute);
+  }
+}
+
+/* « #fms » n'existe pas : il donne à ces règles le poids d'un identifiant, face à celles de Discourse */
+:is(.user-menu.revamped, .user-notifications-list, #fms) {
+  li .item-label {
+    display: block;
+    color: inherit;
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  li .item-description {
+    display: block;
+    overflow: hidden;
+    color: inherit;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  li.notification {
+    --fms-type: #6cb2ff;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+  }
+
+  li.notification.liked,
+  li.notification.liked-consolidated,
+  li.notification.reaction {
+    --fms-type: #ff6b81;
+  }
+
+  li.notification.mentioned,
+  li.notification.quoted {
+    --fms-type: #b98cff;
+  }
+
+  li.notification.private-message,
+  li.notification.group-message-summary {
+    --fms-type: #5fd39a;
+  }
+
+  li.notification.fms-badges {
+    --fms-type: #f2c14e;
+  }
+
+  /* Les badges réunis dans la ligne du premier */
+  li.notification.fms-double {
+    display: none;
+  }
+
+  li.notification > a,
+  .fms-notif-bas {
+    grid-area: 2 / 1;
+  }
+
+  .quick-access-panel li.notification:not(#fms):has(.fms-notif-bas) > a {
+    padding-bottom: 32px;
+  }
+
+  .fms-notif-bas {
+    display: flex;
+    align-self: end;
+    gap: 10px;
+    padding: 0 30px 10px 64px;
+    color: var(--n-doux);
+    font-size: 13px;
+    line-height: 1.4;
+    pointer-events: none;
+  }
+
+  .fms-notif-bas__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: oklch(from var(--fms-cat) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+    font-weight: 600;
+  }
+
+  .fms-notif-bas__cat::before {
+    content: "";
+    width: 9px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--fms-cat);
+    transform: skewX(-12deg);
+  }
+
+  li.notification.read .item-label,
+  li.notification.read .item-description {
+    color: var(--n-doux);
+  }
+
+  /* Non lue : un point, plus de fond coloré */
+  li.notification.unread {
+    background: none;
+  }
+
+  li.notification.unread > a::after {
+    content: "";
+    position: absolute;
+    top: 26px;
+    right: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--tertiary);
+  }
+
+  /* L'avatar et la pastille du type */
+  .icon-avatar {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+
+  .icon-avatar .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon-avatar__icon-wrapper {
+    position: absolute;
+    top: auto;
+    right: -6px;
+    bottom: -5px;
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--fms-type, #6cb2ff);
+    box-shadow: 0 0 0 2px var(--n-carte);
+  }
+
+  .icon-avatar__icon-wrapper .d-icon {
+    margin: 0;
+    padding: 0;
+    color: #10191a;
+    font-size: 10px;
+  }
+
+  /* Personne à montrer (badges, « 25 réponses ») ou avatars coupés dans les réglages du forum :
+     l'icône dans un rond */
+  .icon-avatar.system-avatar .avatar {
+    display: none;
+  }
+
+  .icon-avatar.system-avatar .icon-avatar__icon-wrapper,
+  li.notification > a > .d-icon {
+    position: static;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--fms-type) 18%, var(--n-carte));
+    box-shadow: none;
+    color: oklch(from var(--fms-type) var(--n-ct-l) c h);
+  }
+
+  li.notification > a > .d-icon {
+    flex: none;
+    padding: 11px;
+  }
+
+  .icon-avatar.system-avatar .d-icon {
+    color: inherit;
+    font-size: 17px;
+  }
+
+  .item-description:has(.fms-puce-badge) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+    white-space: normal;
+  }
+
+  .fms-puce-badge {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: color-mix(in srgb, #f2c14e 16%, var(--n-carte));
+    color: oklch(from #f2c14e var(--n-ct-l) 0.11 h);
+    font-size: 13px;
+  }
+}
+
+/* Deux parties : ce qui est nouveau, ce qui est déjà vu */
+.user-menu.revamped .quick-access-panel ul > li.notification.unread:first-child::before,
+.user-menu.revamped .quick-access-panel ul > li.notification.read:first-child::before,
+.user-menu.revamped .quick-access-panel ul > li.notification.unread + li.notification.read::before {
+  content: var(--fms-notif-vues);
+  padding: 12px 10px 6px;
+  color: var(--n-doux);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-menu.revamped .quick-access-panel ul > li.notification.unread:first-child::before {
+  content: var(--fms-notif-nouvelles);
+}
+
+/* Le compteur sur l'avatar de la barre du haut */
+.d-header .current-user .badge-notification {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+/* Téléphone : le titre et « Tout lu » tiennent sur une ligne, les onglets se resserrent */
+@media (max-width: 760px) {
+  .user-menu.revamped {
+    .menu-tabs-container {
+      padding-inline: 8px;
+    }
+
+    .quick-access-panel {
+      width: auto;
+    }
+
+    .tabs-list .btn {
+      min-width: 32px;
+    }
+
+    .notifications-dismiss::after {
+      content: var(--fms-notif-tout_lu_court);
+    }
+  }
+}

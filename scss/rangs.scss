@@ -72,7 +72,7 @@
     content: "";
     display: inline-block;
     flex: none;
-    width: 19px;
+    width: calc(19px * var(--n-rang-nombre, 1));
     height: 19px;
     margin-right: 6px;
     background: var(--n-rang-symbole) center / contain no-repeat;
@@ -82,15 +82,45 @@
   .names:not(:has(.user-title))::after {
     order: 9;
     box-sizing: border-box;
-    width: 43px;
+    width: calc(24px + 19px * var(--n-rang-nombre, 1));
     height: 24px;
     margin-right: 0;
     align-self: center;
     border-radius: 999px;
     background:
-      var(--n-rang-symbole) center / 19px 19px no-repeat,
+      var(--n-rang-symbole) center / auto 19px no-repeat,
       color-mix(in srgb, var(--n-rang) 16%, var(--n-rang-fond));
   }
+}
+
+/* La bulle des symboles, au survol de l'étiquette (lib/bulle-rang.js) */
+.fms-bulle-rang {
+  --n-rang-grands: var(--n-rang-grands-nuit);
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px 12px;
+  border: 1px solid oklch(from var(--n-rang) max(l, 0.6) c h);
+  border-radius: var(--n-r);
+  background: color-mix(in srgb, var(--n-rang) 10%, var(--n-carte));
+  box-shadow: var(--n-ombre);
+  color: oklch(from var(--n-rang) var(--n-ct-l) c h);
+  font-size: 14px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.fms-bulle-rang[hidden] {
+  display: none;
+}
+
+.fms-bulle-rang__symboles {
+  width: calc(64px * var(--n-rang-total, 1));
+  height: 64px;
+  background: var(--n-rang-grands) center / contain no-repeat;
 }
 
 /* Mode Jour : les mêmes motifs, dessinés plus foncés */
@@ -98,6 +128,10 @@
   .topic-post.fms-rang .post__row {
     --n-rang-motif: var(--n-rang-motif-jour);
     --n-rang-symbole: var(--n-rang-symbole-jour);
+  }
+
+  .fms-bulle-rang__symboles {
+    --n-rang-grands: var(--n-rang-grands-jour);
   }
 }
 

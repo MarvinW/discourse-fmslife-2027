@@ -1,0 +1,144 @@
+// Menu des notifications : des phrases complètes et les badges regroupés sur une ligne
+import { trustHTML } from "@ember/template";
+import { ajax } from "discourse/lib/ajax";
+import Edited from "discourse/lib/notification-types/edited";
+import GrantedBadge from "discourse/lib/notification-types/granted-badge";
+import Liked from "discourse/lib/notification-types/liked";
+import Mentioned from "discourse/lib/notification-types/mentioned";
+import Replied from "discourse/lib/notification-types/replied";
+import { escapeExpression } from "discourse/lib/utilities";
+import { i18n } from "discourse-i18n";
+
+const texte = (cle, options) => i18n(themePrefix(`notifications.${cle}`), options);
+
+// Type de notification : [classe de Discourse à compléter, clé de la phrase]
+const PHRASES = {
+  posted: [null, "posted"],
+  replied: [Replied, "replied"],
+  quoted: [null, "quoted"],
+  mentioned: [Mentioned, "mentioned"],
+  linked: [null, "linked"],
+  edited: [Edited, "edited"],
+  private_message: [null, "private_message"],
+  liked: [Liked, "liked"],
+};
+
+function phrase(nom, cle) {
+  const gras = `<b>${escapeExpression(nom)}</b>`;
+  return trustHTML(cle ? `${gras} ${escapeExpression(texte(cle))}` : gras);
+}
+
+function regrouperBadges(liste, typeBadge) {
+  let tete = null;
+  liste.forEach((notification) => {
+    if (notification.notification_type !== typeBadge) {
+      // Déjà vus : seuls les badges qui se suivent sont réunis, pour garder l'ordre des dates
+      if (tete?.read) {
+        tete = null;
+      }
+      return;
+    }
+    if (tete && tete.read === notification.read) {
+      tete.fmsBadges.push(notification);
+      notification.fmsDouble = true;
+    } else {
+      tete = notification;
+      notification.fmsBadges = [notification];
+      notification.fmsDouble = false;
+    }
+  });
+}
+
+export default function installerNotifications(api) {
+  if (!api.getCurrentUser()) {
+    return;
+  }
+
+  const style = document.documentElement.style;
+  ["titre", "nouvelles", "vues", "tout_lu", "tout_lu_court", "toutes"].forEach((cle) =>
+    style.setProperty(`--fms-notif-${cle}`, JSON.stringify(texte(cle)))
+  );
+  style.setProperty(
+    "--fms-editeur-modules",
+    JSON.stringify(i18n(themePrefix("editeur.modules")))
+  );
+
+  Object.entries(PHRASES).forEach(([type, [Classe, cle]]) => {
+    api.registerNotificationTypeRenderer(type, (Base) => {
+      const Parent = Classe ?? Base;
+      return class extends Parent {
+        get label() {
+          const nom = super.label;
+          if (!nom) {
+            return nom;
+          }
+          // « 25 réponses » : Discourse a déjà écrit la phrase (un pseudo n'a pas d'espace)
+          const pluriel = type === "liked" && this.notification.data.count > 1;
+          if (/\s/.test(nom) && !pluriel) {
+            return phrase(nom);
+          }
+          return phrase(nom, pluriel ? "liked_pluriel" : cle);
+        }
+      };
+    });
+  });
+
+  api.registerModelTransformer("notification", (liste) => {
+    const types = api.container.lookup("service:site").notification_types;
+    regrouperBadges(liste, types.granted_badge);
+  });
+
+  api.registerNotificationTypeRenderer(
+    "granted_badge",
+    () =>
+      class extends GrantedBadge {
+        get badges() {
+          return this.notification.fmsBadges ?? [this.notification];
+        }
+
+        get classNames() {
+          const classes = [...super.classNames, "fms-badges"];
+          return this.notification.fmsDouble ? [...classes, "fms-double"] : classes;
+        }
+
+        get linkHref() {
+          return this.badges.length > 1
+            ? `${this.currentUser.path}/badges`
+            : super.linkHref;
+        }
+
+        get label() {
+          return phrase(texte("badges", { count: this.badges.length }));
+        }
+
+        get description() {
+          const noms = new Map();
+          this.badges.forEach(({ data }) =>
+            noms.set(data.badge_name, (noms.get(data.badge_name) ?? 0) + 1)
+          );
+          return trustHTML(
+            [...noms]
+              .map(
+                ([nom, fois]) =>
+                  `<span class="fms-puce-badge">${escapeExpression(nom)}${fois > 1 ? ` × ${fois}` : ""}</span>`
+              )
+              .join("")
+          );
+        }
+
+        // Discourse ne marque comme lue que la notification cliquée : les autres badges suivent
+        onClick() {
+          const autres = this.badges.filter(
+            (n) => n !== this.notification && !n.read
+          );
+          if (autres.length) {
+            autres.forEach((n) => n.set("read", true));
+            ajax("/notifications/mark-read", {
+              type: "PUT",
+              data: { dismiss_types: "granted_badge" },
+            }).catch(() => {});
+          }
+        }
+      }
+  );
+}

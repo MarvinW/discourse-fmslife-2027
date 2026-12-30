@@ -12,6 +12,14 @@ import FmsInscription from "../components/fms-inscription";
 import FmsLiensEntete from "../components/fms-liens-entete";
 import FmsMeta from "../components/fms-meta";
 import FmsNeuf from "../components/fms-neuf";
+import FmsNotifBas from "../components/fms-notif-bas";
+import FmsEditeurApercu from "../components/fms-editeur-apercu";
+import FmsEditeurBrouillon from "../components/fms-editeur-brouillon";
+import FmsEditeurReponse from "../components/fms-editeur-reponse";
+import FmsProfilDepuis from "../components/fms-profil-depuis";
+import FmsProfilModifier from "../components/fms-profil-modifier";
+import FmsProfilRang from "../components/fms-profil-rang";
+import FmsProfilResume from "../components/fms-profil-resume";
 import FmsPuces from "../components/fms-puces";
 import FmsRecitAppel from "../components/fms-recit-appel";
 import FmsRecitAuteur from "../components/fms-recit-auteur";
@@ -23,6 +31,7 @@ import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
+import installerNotifications from "../lib/notifications";
 import installerRangs from "../lib/rangs";
 
 const AuteurEntete = <template>
@@ -64,6 +73,7 @@ const AvatarMobile = <template>
 export default apiInitializer((api) => {
   installerMenu(api);
   installerRangs(api);
+  installerNotifications(api);
 
   // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
   api.registerValueTransformer("post-class", ({ value, context }) =>
@@ -75,6 +85,14 @@ export default apiInitializer((api) => {
   api.renderBeforeWrapperOutlet("post-article", FmsDebutEpisode);
   api.renderInOutlet("before-header-panel", FmsLiensEntete);
   api.renderInOutlet("below-footer", FmsBarre);
+  api.renderInOutlet("menu-item-end", FmsNotifBas);
+  api.renderInOutlet("before-user-profile-avatar", FmsProfilRang);
+  api.renderInOutlet("user-location-and-website", FmsProfilDepuis);
+  api.renderInOutlet("user-profile-controls", FmsProfilModifier);
+  api.renderInOutlet("above-user-summary-stats", FmsProfilResume);
+  api.renderInOutlet("before-composer-fields", FmsEditeurReponse);
+  api.renderInOutlet("before-composer-controls", FmsEditeurBrouillon);
+  api.renderInOutlet("composer-fields-below", FmsEditeurApercu);
   api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);
   api.renderInOutlet("discovery-above", FmsPuces);
   api.renderInOutlet("discovery-list-area", FmsZoneListe);
