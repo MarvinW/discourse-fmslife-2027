@@ -369,6 +369,12 @@ body.signup-page .signup-body p {
   }
 }
 
+/* Discourse laisse plus de marge à gauche qu'à droite des cases : le contenu paraissait décalé.
+   Même place au total, partagée des deux côtés : les tableaux ne s'élargissent pas. */
+.cooked .fms-tableau :is(td, th) {
+  padding-inline: 0.34em;
+}
+
 /* Tableaux sur téléphone, repérés par lib/tableaux.js. Les !important passent devant les
    habillages de récits, qui règlent l'espace des cases. */
 @media (max-width: 760px) {
