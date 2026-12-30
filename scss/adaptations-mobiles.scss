@@ -115,7 +115,7 @@
   }
 
   .title {
-    flex: 1 1 55%;
+    flex: 1 1 44%;
     min-width: 0;
     margin: 0;
   }
@@ -408,4 +408,34 @@ body.fms-recit .topic-post.topic-owner.fms-episode .cooked {
 
 .topic-list.topic-thumbnails-grid .main-link .title {
   font-size: 16px;
+}
+
+/* Nouveautés : le nombre seul, ou un point pour un sujet jamais ouvert.
+   La phrase entière reste lue par les lecteurs d'écran. */
+.fms-neuf {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 24px;
+  padding-inline: 7px;
+  text-align: center;
+}
+
+.fms-neuf__texte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fms-neuf__nombre {
+  display: inline;
+}
+
+.fms-neuf:not(:has(.fms-neuf__nombre)) {
+  width: 10px;
+  min-width: 0;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
 }

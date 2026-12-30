@@ -504,6 +504,10 @@
   vertical-align: 1px;
 }
 
+.fms-neuf__nombre {
+  display: none;
+}
+
 /* Un lien déjà visité prend la couleur d'accent : le texte disparaissait sur le fond */
 a.fms-neuf:is(:link, :visited, :hover, :focus) {
   color: var(--secondary);

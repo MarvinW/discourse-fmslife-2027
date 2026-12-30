@@ -8,6 +8,10 @@ export default class FmsNeuf extends Component {
     return this.args.outletArgs.topic;
   }
 
+  get nombre() {
+    return this.topic && get(this.topic, "unread_posts");
+  }
+
   get texte() {
     if (!this.topic) {
       return null;
@@ -21,6 +25,6 @@ export default class FmsNeuf extends Component {
   }
 
   <template>
-    {{#if this.texte}}<a class="fms-neuf" href={{this.topic.lastUnreadUrl}}>{{this.texte}}</a>{{/if}}
+    {{#if this.texte}}<a class="fms-neuf" href={{this.topic.lastUnreadUrl}}><span class="fms-neuf__texte">{{this.texte}}</span>{{#if this.nombre}}<span class="fms-neuf__nombre" aria-hidden="true">{{this.nombre}}</span>{{/if}}</a>{{/if}}
   </template>
 }
