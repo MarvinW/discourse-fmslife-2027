@@ -8,10 +8,9 @@ import dDiscourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import { estRecit } from "../lib/liens";
-import lirePlume from "../lib/plume";
-import lireSaison from "../lib/saison";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
+import FmsSaison from "./fms-saison";
 
 const SURVEILLER = 3;
 const NORMAL = 1;
@@ -33,20 +32,6 @@ export default class FmsRecitAuteur extends Component {
 
   get auteur() {
     return this.topic?.details?.created_by;
-  }
-
-  get saison() {
-    const saison = lireSaison(this.topic.title);
-    if (!saison) {
-      return null;
-    }
-    return saison.intro
-      ? i18n(themePrefix("liste.intro"))
-      : i18n(themePrefix("liste.saison"), { numero: saison.numero });
-  }
-
-  get plume() {
-    return lirePlume(this.topic);
   }
 
   get suivi() {
@@ -76,7 +61,7 @@ export default class FmsRecitAuteur extends Component {
         <DUserLink @username={{this.auteur.username}}>{{dAvatar this.auteur imageSize="medium"}}</DUserLink>
         <span class="fms-recit-auteur__texte">
           <b data-user-card={{this.auteur.username}}>{{this.auteur.username}}</b>
-          <span class="fms-recit-auteur__details">{{#if this.plume}}<span class={{this.plume.classe}} title={{this.plume.texte}}><span>{{this.plume.texte}}</span></span>{{/if}}{{#if this.saison}}<span class="fms-saison">{{this.saison}}</span>{{/if}}{{dDiscourseTags this.topic mode="list"}}</span>
+          <span class="fms-recit-auteur__details"><FmsSaison @topic={{this.topic}} />{{dDiscourseTags this.topic mode="list"}}</span>
         </span>
         {{#if this.currentUser}}
           <button type="button" class="btn btn-default fms-suivre" aria-pressed={{if this.suivi "true" "false"}} {{on "click" this.suivre}}>{{if this.suivi (i18n (themePrefix "recit.suivi")) (i18n (themePrefix "recit.suivre"))}}</button>
@@ -86,6 +71,7 @@ export default class FmsRecitAuteur extends Component {
       </div>
       <FmsChiffres @topic={{this.topic}} />
     {{else}}
+      <FmsSaison @topic={{this.topic}} />
       {{yield}}
       {{#unless this.topic.isPrivateMessage}}<FmsChiffres @topic={{this.topic}} />{{/unless}}
     {{/if}}

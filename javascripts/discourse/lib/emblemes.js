@@ -1,9 +1,11 @@
 // Les émojis collés au début ou à la fin d'un titre : le drapeau, l'écusson du club.
 // Ceux placés au milieu d'une phrase (« Rushall / :maidenhead: Maidenhead ») restent où ils sont.
 
-// Émojis « étiquette » : la saison et la catégorie sont déjà écrites à côté
-const ETIQUETTE =
-  /^(story.*|intro|s\d+|guide|guide_fms|article.*|tactic|news|commu|new_commu|amazon|fmslifebadge|fm2.*)$/i;
+import lireBalise from "./balises";
+
+// Saison et statut du récit : lus à part (saison.js, plume.js)
+const ETIQUETTE = /^(story.*|intro|s\d+)$/i;
+const STORY = /^story/i;
 
 const estEmoji = (noeud) => noeud.nodeName === "IMG" && noeud.classList.contains("emoji");
 
@@ -37,19 +39,46 @@ export function emojisDuBord(racine) {
   return [...debut, ...fin];
 }
 
-export function lireEmblemes(html) {
-  const page = new DOMParser().parseFromString(html ?? "", "text/html");
-  effacerSaison(page.body);
-  const vus = new Map();
-  emojisDuBord(page.body).forEach((image) => {
-    const nom = (image.title || image.alt).replaceAll(":", "");
-    if (!ETIQUETTE.test(nom)) {
-      vus.set(nom, {
-        nom: nom.replaceAll("_", " ").trim(),
+// Une même liste est lue plusieurs fois (emblèmes, étiquettes) : on garde le résultat
+const lus = new Map();
+
+function lireEmojis(html) {
+  if (!html?.includes("<img")) {
+    return [];
+  }
+  if (!lus.has(html)) {
+    const page = new DOMParser().parseFromString(html, "text/html");
+    effacerSaison(page.body);
+    lus.set(
+      html,
+      emojisDuBord(page.body).map((image) => ({
+        nom: (image.title || image.alt).replaceAll(":", ""),
         src: image.getAttribute("src"),
         ecusson: image.classList.contains("emoji-custom"),
-      });
+      }))
+    );
+  }
+  return lus.get(html);
+}
+
+export function lireEmblemes(html) {
+  const vus = new Map();
+  lireEmojis(html).forEach(({ nom, src, ecusson }) => {
+    if (!ETIQUETTE.test(nom) && !lireBalise(nom)) {
+      vus.set(nom, { nom: nom.replaceAll("_", " ").trim(), src, ecusson });
     }
   });
   return [...vus.values()];
+}
+
+// Les étiquettes d'un titre, dans l'ordre où elles sont écrites, sans doublon
+export function lireBalises(html) {
+  const vues = new Map();
+  lireEmojis(html).forEach(({ nom }) => {
+    const balise = STORY.test(nom) ? { texte: "Story", story: true } : lireBalise(nom);
+    if (balise && !vues.has(balise.texte)) {
+      vues.set(balise.texte, balise);
+    }
+  });
+  return [...vues.values()];
 }

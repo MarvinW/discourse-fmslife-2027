@@ -212,7 +212,7 @@
   height: 36px;
 }
 
-/* Ordinateur : (statut et saison d'un récit), emblèmes, titre, avatar, réponses, vues */
+/* Ordinateur : étiquettes, emblèmes, titre, avatar, réponses, vues */
 .desktop-view .topic-list {
   display: block;
   border: 0;
@@ -273,6 +273,11 @@
     display: none;
   }
 
+  /* Aucune étiquette dans toute la liste : pas de colonne pour rien */
+  &:not(:has(td.fms-statut .fms-etiquettes)) .fms-statut {
+    display: none;
+  }
+
   tr > .fms-statut {
     box-sizing: border-box;
     width: 100px;
@@ -298,6 +303,11 @@
     height: 24px;
     max-width: 34px;
     object-fit: contain;
+  }
+
+  /* Logo et mot dans la même image ([logo CLUB]) : lisible seulement en entier */
+  .fms-blason .fms-emblemes img[title$="badge" i] {
+    max-width: 78px;
   }
 
   .fms-blason .fms-emblemes.--vide::before {
@@ -494,7 +504,8 @@
   vertical-align: 1px;
 }
 
-.fms-neuf:hover {
+/* Un lien déjà visité prend la couleur d'accent : le texte disparaissait sur le fond */
+a.fms-neuf:is(:link, :visited, :hover, :focus) {
   color: var(--secondary);
 }
 

@@ -52,6 +52,33 @@
   --fms-plume: #f07fb0;
 }
 
+.fms-plume.--story {
+  --fms-plume: #e6c34a;
+}
+
+/* Balise du titre ([GUIDE], [FM27]…) : le même mot, dans la couleur de sa famille (lib/balises.js) */
+.fms-balise {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+  border-radius: 7px;
+  color: oklch(from var(--fms-balise, var(--n-doux)) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+  font-size: var(--font-down-1);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Grilles d'images : la version du jeu est déjà sur l'image et dans la catégorie */
+.topic-thumbnails-grid :is(.fms-balise.--version, .fms-etiquettes:not(:has(> :not(.--version)))) {
+  display: none;
+}
+
+.fms-balise:first-child {
+  background: color-mix(in srgb, var(--fms-balise) 13%, transparent);
+}
+
 .fms-plume.--legendaire {
   --fms-plume: #4a9bff;
 }
@@ -81,7 +108,7 @@
   display: none;
 }
 
-.mobile-view .d-header .fms-plume {
+.mobile-view .d-header :is(.fms-plume, .fms-balise) {
   display: none;
 }
 

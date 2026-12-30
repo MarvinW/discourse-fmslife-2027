@@ -31,7 +31,6 @@ import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
-import { estRecit } from "../lib/liens";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
@@ -141,14 +140,14 @@ export default apiInitializer((api) => {
   }
 
   api.registerValueTransformer("topic-list-class", ({ value: classes, context }) => {
-    if (context.listContext === "discovery" && estRecit(context.category)) {
-      classes.push("fms-liste-recits");
+    if (context.listContext === "discovery") {
+      classes.push("fms-liste");
     }
     return classes;
   });
 
   // Une ligne = les emblèmes, le titre, l'auteur, les réponses, les vues. La date passe sous le titre.
-  // Dans les listes de récits, le statut et la saison ouvrent la ligne.
+  // Les étiquettes (statut et saison d'un récit, balises du titre) ouvrent la ligne.
   // Les messages privés gardent les colonnes d'origine (les participants y sont utiles).
   api.registerValueTransformer(
     "topic-list-columns",
@@ -165,13 +164,11 @@ export default apiInitializer((api) => {
         { header: BlasonEntete, item: BlasonCellule },
         { before: "topic" }
       );
-      if (estRecit(context.category)) {
-        colonnes.add(
-          "fms-statut",
-          { header: StatutEntete, item: StatutCellule },
-          { before: "fms-blason" }
-        );
-      }
+      colonnes.add(
+        "fms-statut",
+        { header: StatutEntete, item: StatutCellule },
+        { before: "fms-blason" }
+      );
       colonnes.add("fms-auteur", { header: AuteurEntete, item: AuteurCellule });
       colonnes.add("fms-reponses", { header: VideEntete, item: ReponsesCellule });
       colonnes.add("fms-vues", { header: VideEntete, item: VuesCellule });

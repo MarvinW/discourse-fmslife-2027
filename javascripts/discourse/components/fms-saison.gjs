@@ -1,8 +1,15 @@
 import Component from "@glimmer/component";
+import { trustHTML } from "@ember/template";
 import { i18n } from "discourse-i18n";
+import { lireBalises } from "../lib/emblemes";
+import masquerDansTitre from "../lib/masquer";
 import lirePlume from "../lib/plume";
 import lireSaison from "../lib/saison";
 
+// Au plus trois étiquettes par sujet, pour garder des lignes régulières
+const MAXIMUM = 3;
+
+// Les étiquettes d'un sujet : plume et saison d'un récit, puis les balises de son titre
 export default class FmsSaison extends Component {
   get topic() {
     return this.args.topic ?? this.args.outletArgs?.topic;
@@ -13,7 +20,20 @@ export default class FmsSaison extends Component {
   }
 
   get visible() {
-    return this.plume || this.texte;
+    return this.plume || this.texte || this.balises.length;
+  }
+
+  get balises() {
+    const { plume } = this;
+    const place = MAXIMUM - (plume ? 1 : 0) - (this.texte ? 1 : 0);
+    return lireBalises(this.topic?.fancyTitle)
+      .filter(({ texte, story }) => !plume || (!story && texte !== plume.texte))
+      .slice(0, place)
+      .map(({ texte, couleur, story, version }) => ({
+        texte,
+        classe: story ? "fms-plume --story" : `fms-balise ${version ? "--version" : ""}`,
+        style: couleur ? trustHTML(`--fms-balise:${couleur}`) : null,
+      }));
   }
 
   get texte() {
@@ -28,9 +48,10 @@ export default class FmsSaison extends Component {
 
   <template>
     {{#if this.visible}}
-      <span class="fms-etiquettes">
+      <span class="fms-etiquettes" {{masquerDansTitre}}>
         {{#if this.plume}}<span class={{this.plume.classe}} title={{this.plume.texte}}><span>{{this.plume.texte}}</span></span>{{/if}}
         {{#if this.texte}}<span class="fms-saison">{{this.texte}}</span>{{/if}}
+        {{#each this.balises as |balise|}}<span class={{balise.classe}} style={{balise.style}}><span>{{balise.texte}}</span></span>{{/each}}
       </span>
     {{/if}}
   </template>
