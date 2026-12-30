@@ -2,6 +2,7 @@
 // Ceux placés au milieu d'une phrase (« Rushall / :maidenhead: Maidenhead ») restent où ils sont.
 
 import lireBalise from "./balises";
+import lireClub from "./clubs";
 
 // Saison et statut du récit : lus à part (saison.js, plume.js)
 const ETIQUETTE = /^(story.*|intro|s\d+)$/i;
@@ -51,11 +52,16 @@ function lireEmojis(html) {
     effacerSaison(page.body);
     lus.set(
       html,
-      emojisDuBord(page.body).map((image) => ({
-        nom: (image.title || image.alt).replaceAll(":", ""),
-        src: image.getAttribute("src"),
-        ecusson: image.classList.contains("emoji-custom"),
-      }))
+      emojisDuBord(page.body).map((image) => {
+        const nom = (image.title || image.alt).replaceAll(":", "");
+        const club = lireClub(nom);
+        return {
+          nom: club?.nom ?? nom,
+          src: club?.src ?? image.getAttribute("src"),
+          ecusson: image.classList.contains("emoji-custom"),
+          club: Boolean(club),
+        };
+      })
     );
   }
   return lus.get(html);
@@ -74,8 +80,10 @@ export function lireEmblemes(html) {
 // Les étiquettes d'un titre, dans l'ordre où elles sont écrites, sans doublon
 export function lireBalises(html) {
   const vues = new Map();
-  lireEmojis(html).forEach(({ nom }) => {
-    const balise = STORY.test(nom) ? { texte: "Story", story: true } : lireBalise(nom);
+  lireEmojis(html).forEach(({ nom, club }) => {
+    const balise = STORY.test(nom)
+      ? { texte: "Story", story: true }
+      : lireBalise(club ? "club" : nom);
     if (balise && !vues.has(balise.texte)) {
       vues.set(balise.texte, balise);
     }

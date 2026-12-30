@@ -71,6 +71,7 @@ export default class FmsRecitAuteur extends Component {
       </div>
       <FmsChiffres @topic={{this.topic}} />
     {{else}}
+      <FmsEmblemes @topic={{this.topic}} />
       <FmsSaison @topic={{this.topic}} />
       {{yield}}
       {{#unless this.topic.isPrivateMessage}}<FmsChiffres @topic={{this.topic}} />{{/unless}}

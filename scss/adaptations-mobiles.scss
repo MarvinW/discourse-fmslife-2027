@@ -203,6 +203,12 @@
   color: inherit;
 }
 
+/* Une rubrique déjà visitée prenait l'orange des liens, comme la page ouverte */
+a.fms-barre__lien:is(:link, :visited, :hover, :focus) {
+  color: var(--n-doux);
+}
+
+.fms-barre a.fms-barre__lien[aria-current]:is(:link, :visited, :hover, :focus),
 .fms-barre__lien[aria-current] {
   color: var(--tertiary);
   font-weight: 600;

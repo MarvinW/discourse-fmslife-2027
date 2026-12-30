@@ -47,6 +47,21 @@
   }
 }
 
+/* Hors récit : l'écusson reste petit, sur la ligne des étiquettes */
+body:not(.fms-recit) #topic-title .fms-emblemes {
+  order: 0;
+  gap: 6px;
+  margin: 0 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+
+  img {
+    height: 24px;
+  }
+}
+
 /* Barre du haut, quand on descend dans un sujet : emblèmes, titre, saison, catégorie */
 .d-header .extra-info-wrapper {
   display: flex;
