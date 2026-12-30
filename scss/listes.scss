@@ -11,6 +11,17 @@
   background: var(--n-carte-haute);
 }
 
+/* Discourse marque la ligne choisie d'une barre à gauche, même au simple clic.
+   Ici : rien au clic, un contour sur toute la carte quand on navigue au clavier. */
+.topic-list .topic-list-item.selected td:first-of-type {
+  box-shadow: none;
+}
+
+.topic-list .topic-list-item.selected:is(:focus-visible, :has(a.title:focus-visible)) {
+  outline: 2px solid var(--tertiary);
+  outline-offset: -2px;
+}
+
 .topic-list .topic-list-item .main-link a.title {
   margin-right: 8px;
   padding: 0;

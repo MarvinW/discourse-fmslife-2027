@@ -478,3 +478,195 @@
     }
   }
 }
+
+/* Étiquettes, saison et écussons à cliquer, sous le titre d'un sujet */
+.fms-choix {
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+}
+
+#reply-control.open .fms-choix {
+  padding: 0 26px 14px;
+}
+
+.edit-title__wrapper ~ .fms-choix,
+.edit-title__wrapper .fms-choix {
+  margin: 10px 0 4px;
+}
+
+.fms-choix__ligne,
+.fms-choix__resultats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.fms-choix__nom {
+  flex: none;
+  width: 108px;
+  color: var(--n-doux);
+}
+
+.fms-choix__bouton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--fms-balise, var(--n-doux)) 45%, transparent);
+  border-radius: 8px;
+  background: none;
+  color: oklch(from var(--fms-balise, var(--n-doux)) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &:hover {
+    background: color-mix(in srgb, var(--fms-balise, var(--n-doux)) 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--fms-balise, var(--n-doux));
+    background: color-mix(in srgb, var(--fms-balise, var(--n-doux)) 22%, transparent);
+    font-weight: 600;
+  }
+
+  &.--saison {
+    --fms-balise: #e6c34a;
+  }
+
+  &.--embleme {
+    border-color: var(--n-contour);
+    color: var(--primary);
+  }
+
+  &.--plus {
+    border-style: dashed;
+    border-color: var(--n-contour);
+    color: var(--n-doux);
+  }
+
+  .d-icon {
+    color: inherit;
+    font-size: 12px;
+  }
+
+  img {
+    width: auto;
+    max-width: 30px;
+    height: 18px;
+    object-fit: contain;
+  }
+}
+
+.fms-choix input.fms-choix__numero,
+.fms-choix input.fms-choix__champ {
+  height: 32px;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid var(--n-contour);
+  border-radius: 8px;
+  background: none;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.fms-choix input.fms-choix__numero {
+  width: 104px;
+}
+
+.fms-choix input.fms-choix__champ {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fms-choix__recherche {
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--n-carte-haute);
+}
+
+.fms-choix__resultats {
+  overflow-y: auto;
+  max-height: 112px;
+}
+
+.fms-choix__vide {
+  color: var(--n-doux);
+}
+
+.fms-choix__apercu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: var(--n-carte-haute);
+
+  .fms-etiquettes {
+    flex: none;
+    margin: 0;
+  }
+
+  /* Sur la page d'un sujet, l'en-tête agrandit ses écussons : ici, taille de la liste */
+  .fms-emblemes.fms-emblemes {
+    order: 0 !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  .fms-emblemes img {
+    height: 20px !important;
+  }
+
+  b {
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  #reply-control.open .fms-choix {
+    padding: 0 16px 10px;
+  }
+
+  /* Une seule ligne à faire glisser : le clavier du téléphone laisse peu de place */
+  .fms-choix__ligne {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fms-choix__nom {
+    display: none;
+  }
+
+  .fms-choix__bouton {
+    min-height: 36px;
+  }
+
+  .fms-choix input.fms-choix__numero,
+  .fms-choix input.fms-choix__champ {
+    flex: none;
+    height: 38px;
+    font-size: 16px;
+  }
+}

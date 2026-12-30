@@ -15,6 +15,7 @@ import FmsMeta from "../components/fms-meta";
 import FmsNeuf from "../components/fms-neuf";
 import FmsNotifBas from "../components/fms-notif-bas";
 import FmsEditeurApercu from "../components/fms-editeur-apercu";
+import FmsEditeurBalises from "../components/fms-editeur-balises";
 import FmsEditeurBrouillon from "../components/fms-editeur-brouillon";
 import FmsEditeurReponse from "../components/fms-editeur-reponse";
 import FmsProfilDepuis from "../components/fms-profil-depuis";
@@ -107,6 +108,8 @@ export default apiInitializer((api) => {
   api.renderInOutlet("above-user-summary-stats", FmsProfilResume);
   api.renderInOutlet("before-composer-fields", FmsEditeurReponse);
   api.renderInOutlet("before-composer-controls", FmsEditeurBrouillon);
+  api.renderInOutlet("composer-fields", FmsEditeurBalises);
+  api.renderAfterWrapperOutlet("edit-topic-title", FmsEditeurBalises);
   api.renderInOutlet("composer-fields-below", FmsEditeurApercu);
   api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);
   api.renderInOutlet("discovery-above", FmsPuces);
