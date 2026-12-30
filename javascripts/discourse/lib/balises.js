@@ -28,7 +28,7 @@ const MOTS = {
     giveaway: "Giveaway", partner: "Partner",
   },
   orange: {
-    commu: "Commu", aide_commu: "Aide", new_commu: "New", club: "Club", foot: "Foot",
+    commu: "Commu", aide_commu: "Aide", new_commu: "New", club: "Club", nation: "Nation", foot: "Foot",
     music: "Music", jeux: "Jeux", direct: "Direct", live: "Live", velo: "Vélo", f1: "F1",
     tennis: "Tennis", cinema: "Cinéma", series: "Séries", manga: "Manga", rugby: "Rugby",
     switch: "Switch", catch: "Catch", pokemon: "Pokémon", gaming: "Gaming", sport: "Sport",

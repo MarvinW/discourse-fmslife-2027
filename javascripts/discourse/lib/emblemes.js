@@ -59,7 +59,7 @@ function lireEmojis(html) {
           nom: club?.nom ?? nom,
           src: club?.src ?? image.getAttribute("src"),
           ecusson: image.classList.contains("emoji-custom"),
-          club: Boolean(club),
+          club: club?.balise,
         };
       })
     );
@@ -69,8 +69,11 @@ function lireEmojis(html) {
 
 export function lireEmblemes(html) {
   const vus = new Map();
-  lireEmojis(html).forEach(({ nom, src, ecusson }) => {
-    if (!ETIQUETTE.test(nom) && !lireBalise(nom)) {
+  const emojis = lireEmojis(html);
+  // Les étoiles d'une sélection sont déjà sur son écusson
+  const nation = emojis.some(({ club }) => club === "nation");
+  emojis.forEach(({ nom, src, ecusson }) => {
+    if (!ETIQUETTE.test(nom) && !lireBalise(nom) && !(nation && nom === "star")) {
       vus.set(nom, { nom: nom.replaceAll("_", " ").trim(), src, ecusson });
     }
   });
@@ -83,7 +86,7 @@ export function lireBalises(html) {
   lireEmojis(html).forEach(({ nom, club }) => {
     const balise = STORY.test(nom)
       ? { texte: "Story", story: true }
-      : lireBalise(club ? "club" : nom);
+      : lireBalise(club ?? nom);
     if (balise && !vues.has(balise.texte)) {
       vues.set(balise.texte, balise);
     }

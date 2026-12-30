@@ -1,6 +1,6 @@
-// Les émojis « [logo] CLUB » du forum : à l'affichage, l'écusson en couleur du même club
-// (un autre émoji du forum) les remplace, avec une étiquette « Club » à côté.
-// À gauche l'émoji « …badge », à droite l'écusson. Un club absent d'ici reste une image.
+// Les émojis « [logo] CLUB » et ceux des sélections : à l'affichage, l'écusson en couleur
+// (un autre émoji du forum) les remplace, avec une étiquette « Club » ou « Nation » à côté.
+// À gauche l'émoji « …badge », à droite l'écusson. Un émoji absent d'ici reste une image.
 
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -17,13 +17,20 @@ const ECUSSONS = {
   standard: "standard", strasbourg: "strasbourg", westham: "westham",
 };
 
+const NATIONS = {
+  arg: "groot_argentina", brazil: "grootbrazil", canada: "grootcanada",
+  eng: "groot_angleterre", esp: "groot_spain", fff: "groot_france", ger: "groot_germany",
+  ita: "groot_italy", por: "grootportugal", usa: "groot_usa",
+};
+
 export default function lireClub(emoji) {
-  const [, club] = emoji.toLowerCase().match(/^(\w+)badge$/) ?? [];
-  if (!club || !Object.hasOwn(ECUSSONS, club)) {
+  const [, cle] = emoji.toLowerCase().match(/^(fff$|\w+(?=badge$))/) ?? [];
+  const nation = Object.hasOwn(NATIONS, cle);
+  if (!nation && !Object.hasOwn(ECUSSONS, cle)) {
     return null;
   }
-  const nom = ECUSSONS[club];
+  const nom = nation ? NATIONS[cle] : ECUSSONS[cle];
   const src = emojiUrlFor(nom);
   // Écusson retiré du forum : on garde l'émoji d'origine
-  return src ? { nom, src } : null;
+  return src ? { nom, src, balise: nation ? "nation" : "club" } : null;
 }
