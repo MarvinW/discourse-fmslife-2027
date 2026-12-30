@@ -26,12 +26,17 @@ function estPale(image) {
   return pleins > 0 && vide > PART_VIDE && pales / pleins > PART_PALE;
 }
 
-export function marquerImage(image) {
+function marquerImage(image) {
   try {
     image.classList.toggle("fms-image-pale", estPale(image));
   } catch {
     // Image d'un autre site : le navigateur interdit de lire ses pixels, elle reste telle quelle
   }
+}
+
+// Pour une image posée par le thème : {{on "load" mesurerImage}}
+export function mesurerImage({ target }) {
+  marquerImage(target);
 }
 
 export default function repererImagesPales(message) {

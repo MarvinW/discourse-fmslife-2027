@@ -1,5 +1,6 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
+import { on } from "@ember/modifier";
 import { service } from "@ember/service";
 import { trustHTML } from "@ember/template";
 import bodyClass from "discourse/helpers/body-class";
@@ -7,6 +8,7 @@ import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
 import donneesAccueil from "../lib/donnees-accueil";
+import { mesurerImage } from "../lib/images-pales";
 import { categorieDe } from "../lib/liens";
 
 const couleur = (categorie) =>
@@ -97,7 +99,7 @@ export default class FmsAccueil extends Component {
         {{#if this.donnees.une}}
           {{#let this.donnees.une as |une|}}
             <a class="fms-une" href={{une.url}} style={{couleur une.categorie}}>
-              <img src={{une.image}} alt="" />
+              <img src={{une.image}} alt="" {{on "load" mesurerImage}} />
               <span class="fms-une__texte">
                 <span class="fms-genre"><i class="fms-marque" aria-hidden="true"></i>{{une.categorie.name}}</span>
                 <strong>{{une.titre}}</strong>
@@ -125,7 +127,7 @@ export default class FmsAccueil extends Component {
           <div class="fms-vignettes">
             {{#each this.donnees.vitrine as |sujet|}}
               <a class="fms-vignette" href={{sujet.url}}>
-                <img src={{sujet.image}} alt="" loading="lazy" />
+                <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
                 <h3>{{sujet.titre}}</h3>
                 <span class="fms-doux">{{sujet.categorie.name}}, {{sujet.messages}}</span>
               </a>
@@ -161,7 +163,7 @@ export default class FmsAccueil extends Component {
             <div class="fms-minis">
               {{#each this.donnees.progresser as |sujet|}}
                 <a class="fms-mini" href={{sujet.url}}>
-                  <img src={{sujet.image}} alt="" loading="lazy" />
+                  <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
                   <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
                 </a>
               {{/each}}
