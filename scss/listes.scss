@@ -212,7 +212,7 @@
   height: 36px;
 }
 
-/* Ordinateur : avatar, titre, réponses, vues */
+/* Ordinateur : (statut et saison d'un récit), emblèmes, titre, avatar, réponses, vues */
 .desktop-view .topic-list {
   display: block;
   border: 0;
@@ -262,6 +262,67 @@
     width: 36px;
   }
 
+  tr > .fms-blason {
+    display: flex;
+    justify-content: center;
+    width: 84px;
+  }
+
+  /* Aucun emblème dans toute la liste : pas de colonne pour rien */
+  &:not(:has(td.fms-blason img)) .fms-blason {
+    display: none;
+  }
+
+  tr > .fms-statut {
+    width: 136px;
+  }
+
+  /* Déjà montrés en début de ligne */
+  .topic-list-item:has(> .fms-blason) .main-link .fms-emblemes,
+  .topic-list-item:has(> .fms-statut) .main-link .fms-etiquettes {
+    display: none;
+  }
+
+  .fms-blason .fms-emblemes {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .fms-blason .fms-emblemes img {
+    height: 24px;
+    max-width: 34px;
+    object-fit: contain;
+  }
+
+  .fms-blason .fms-emblemes.--vide::before {
+    content: "";
+    width: 11px;
+    height: 20px;
+    border-radius: 3px;
+    background: var(--category-badge-color, var(--n-doux));
+    opacity: 0.55;
+    transform: skewX(-18deg);
+  }
+
+  .fms-statut .fms-etiquettes {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    margin: 0;
+  }
+
+  .fms-statut .fms-etiquettes > * {
+    justify-content: center;
+    padding-inline: 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+
   tr > .main-link,
   tr > .default {
     flex: 1;
@@ -269,13 +330,27 @@
   }
 
   tr > .num {
-    width: 84px;
+    width: 74px;
     text-align: right;
   }
 
   .topic-excerpt {
     margin-top: 6px;
     font-size: var(--font-down-1);
+  }
+}
+
+/* Fenêtre étroite : la place va au titre, les étiquettes reviennent à côté de lui */
+@media (max-width: 1050px) {
+  .desktop-view .topic-list:not(.topic-thumbnails-grid) {
+    tr > .fms-statut,
+    tr > .fms-num + .fms-num {
+      display: none;
+    }
+
+    .topic-list-item:has(> .fms-statut) .main-link .fms-etiquettes {
+      display: inline-flex;
+    }
   }
 }
 

@@ -6,7 +6,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 
 - **En-tête** uni avec recherche visible : Discord et Soutenir pour les visiteurs, « Nouveau sujet » pour les membres
 - **Menu de gauche** rangé par envie (réglage `menu`). Il remplace les catégories et étiquettes suivies ; menu vide = celui de Discourse
-- **Liste des sujets** : une surface par sujet, auteur à gauche, catégorie, dernier message, réponses et vues, « 2 nouveaux » en toutes lettres
+- **Liste des sujets** : une surface par sujet, drapeau et écusson à gauche, titre, catégorie, dernier message, puis avatar de l'auteur, réponses et vues ; dans les listes de récits, le statut (plume) et la saison ouvrent la ligne, « 2 nouveaux » en toutes lettres
 - **Accueil** à l'adresse principale, pour les visiteurs (réglage `accueil`) : récit à la une (choisi avec `accueil_recit_choisi`, visuel de secours `accueil_recit_visuel`, sinon automatique), accès rapides, sujets du moment. Tout vient des catégories choisies dans les réglages
 - **Récits** (catégorie `categorie_recits`) : colonne de lecture, auteur, bouton Suivre (surveille le sujet), chapitres, mode lecture
 - **Toutes les catégories** : une carte par thème (réglages `rubriques` et `categories_archives`). Une catégorie oubliée s'ajoute à la suite

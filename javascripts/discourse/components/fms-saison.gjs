@@ -4,8 +4,12 @@ import lirePlume from "../lib/plume";
 import lireSaison from "../lib/saison";
 
 export default class FmsSaison extends Component {
+  get topic() {
+    return this.args.topic ?? this.args.outletArgs?.topic;
+  }
+
   get plume() {
-    return lirePlume(this.args.outletArgs.topic);
+    return lirePlume(this.topic);
   }
 
   get visible() {
@@ -13,7 +17,7 @@ export default class FmsSaison extends Component {
   }
 
   get texte() {
-    const saison = lireSaison(this.args.outletArgs.topic?.title);
+    const saison = lireSaison(this.topic?.title);
     if (!saison) {
       return null;
     }

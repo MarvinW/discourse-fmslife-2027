@@ -5,6 +5,7 @@ import dNumber from "discourse/ui-kit/helpers/d-number";
 import { i18n } from "discourse-i18n";
 import FmsBarre from "../components/fms-barre";
 import FmsBandeau from "../components/fms-bandeau";
+import FmsBlason from "../components/fms-blason";
 import FmsChapitres from "../components/fms-chapitres";
 import FmsDebutEpisode from "../components/fms-debut-episode";
 import FmsEmblemes from "../components/fms-emblemes";
@@ -30,6 +31,7 @@ import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import { estEpisode } from "../lib/episode";
 import etendreImages from "../lib/images";
+import { estRecit } from "../lib/liens";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
@@ -53,6 +55,18 @@ const AuteurCellule = <template>
 </template>;
 
 const VideEntete = <template><th class="topic-list-data num"></th></template>;
+
+const BlasonEntete = <template><th class="topic-list-data fms-blason"></th></template>;
+
+const BlasonCellule = <template>
+  <td class="topic-list-data fms-blason"><FmsBlason @topic={{@topic}} /></td>
+</template>;
+
+const StatutEntete = <template><th class="topic-list-data fms-statut"></th></template>;
+
+const StatutCellule = <template>
+  <td class="topic-list-data fms-statut"><FmsSaison @topic={{@topic}} /></td>
+</template>;
 
 const ReponsesCellule = <template>
   <td class="topic-list-data num fms-num"><a href={{@topic.lastPostUrl}}><b>{{dNumber @topic.replyCount}}</b>{{i18n (themePrefix "liste.mot_reponses") count=@topic.replyCount}}</a></td>
@@ -126,7 +140,15 @@ export default apiInitializer((api) => {
     });
   }
 
-  // Une ligne = l'auteur, le titre, les réponses, les vues. La date passe sous le titre.
+  api.registerValueTransformer("topic-list-class", ({ value: classes, context }) => {
+    if (context.listContext === "discovery" && estRecit(context.category)) {
+      classes.push("fms-liste-recits");
+    }
+    return classes;
+  });
+
+  // Une ligne = les emblèmes, le titre, l'auteur, les réponses, les vues. La date passe sous le titre.
+  // Dans les listes de récits, le statut et la saison ouvrent la ligne.
   // Les messages privés gardent les colonnes d'origine (les participants y sont utiles).
   api.registerValueTransformer(
     "topic-list-columns",
@@ -138,13 +160,21 @@ export default apiInitializer((api) => {
       colonnes.delete("activity");
       colonnes.delete("replies");
       colonnes.delete("views");
-      colonnes.add("fms-reponses", { header: VideEntete, item: ReponsesCellule });
-      colonnes.add("fms-vues", { header: VideEntete, item: VuesCellule });
       colonnes.add(
-        "fms-auteur",
-        { header: AuteurEntete, item: AuteurCellule },
+        "fms-blason",
+        { header: BlasonEntete, item: BlasonCellule },
         { before: "topic" }
       );
+      if (estRecit(context.category)) {
+        colonnes.add(
+          "fms-statut",
+          { header: StatutEntete, item: StatutCellule },
+          { before: "fms-blason" }
+        );
+      }
+      colonnes.add("fms-auteur", { header: AuteurEntete, item: AuteurCellule });
+      colonnes.add("fms-reponses", { header: VideEntete, item: ReponsesCellule });
+      colonnes.add("fms-vues", { header: VideEntete, item: VuesCellule });
       return colonnes;
     }
   );

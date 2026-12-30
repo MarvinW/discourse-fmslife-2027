@@ -67,6 +67,7 @@
 .topic-list .topic-list-item .pull-left {
   float: none;
   flex: none;
+  order: 1;
 }
 
 .topic-list .topic-list-item .pull-left .avatar {
@@ -92,6 +93,37 @@
   float: none;
   padding: 0;
   font-size: var(--font-0);
+}
+
+/* Listes de récits : statut et saison d'abord, puis les emblèmes à côté du titre */
+.fms-liste-recits:not(.topic-thumbnails-grid) .topic-item-metadata .main-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+}
+
+.fms-liste-recits:not(.topic-thumbnails-grid) .main-link {
+  .fms-etiquettes {
+    order: -1;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .fms-emblemes {
+    margin: 0;
+  }
+
+  .title {
+    flex: 1 1 55%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .topic-statuses:not(:has(*)),
+  .topic-post-badges:not(:has(*)) {
+    display: none;
+  }
 }
 
 .topic-list .topic-item-metadata .topic-item-stats {
