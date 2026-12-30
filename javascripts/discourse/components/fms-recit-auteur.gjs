@@ -8,9 +8,11 @@ import dDiscourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import { mesurerImage } from "../lib/images-pales";
+import { estGuide } from "../lib/guide";
 import { estRecit } from "../lib/liens";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
+import FmsGuideEntete from "./fms-guide-entete";
 import FmsSaison from "./fms-saison";
 
 const SURVEILLER = 3;
@@ -29,6 +31,10 @@ export default class FmsRecitAuteur extends Component {
 
   get recit() {
     return estRecit(this.topic?.category) && !!this.auteur;
+  }
+
+  get guide() {
+    return estGuide(this.topic);
   }
 
   get auteur() {
@@ -79,7 +85,9 @@ export default class FmsRecitAuteur extends Component {
       </div>
       <FmsChiffres @topic={{this.topic}} />
     {{else}}
-      {{#if this.fond}}
+      {{#if this.guide}}
+        <FmsGuideEntete @topic={{this.topic}} @image={{this.fond}} />
+      {{else if this.fond}}
         <img class="fms-recit-fond" src={{this.fond}} alt="" {{on "load" mesurerImage}} />
       {{/if}}
       <FmsEmblemes @topic={{this.topic}} />

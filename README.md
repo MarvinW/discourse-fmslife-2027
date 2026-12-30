@@ -56,6 +56,37 @@ Palettes fournies : **2027 Nuit** et **2027 Jour**.
 
 Il utilise le filtre par auteur de Discourse, puis masque les courtes réponses de l'auteur (règle dans `lib/episode.js` : premier message, message long, illustré ou titré). Les messages masqués restent visibles dans « Récit et commentaires ».
 
+## Team Guides
+
+Un sujet dont le titre commence par « Team Guide - » et dont le premier message suit la trame du forum est remis en page tout seul, anciens guides compris : en-tête aux couleurs du club, fiche, sommaire, infrastructures, joueurs en onglets triables, portraits, challenge. Une partie qui n'a pas la forme attendue reste telle quelle.
+
+Trois blocs facultatifs, simples listes si le thème n'est pas actif :
+
+```
+[wrap=essentiel couleur="#c8152d" accroche="Une phrase sur le club."]
+- Système conseillé : 4-3-3
+- Le joueur à suivre : Keito Nakamura
+[/wrap]
+
+[wrap=tactique]
+- 4-3-3 | GB Diouf | DD Foket ! | DC Agbadou | DC Abdelhamid | DG De Smet | MD Matusiwa | MC Teuma | MC Munetsi | MOD Ito | MOG Nakamura | BT Daramy
+
+4-3-3 : le texte affiché avec ce système.
+[/wrap]
+
+[wrap=bilan]
+**Forces**
+- Des finances saines : le détail
+**Faiblesses**
+- Le poste d'arrière droit : le détail
+[/wrap]
+```
+
+- `couleur` : sans elle, la couleur vient de l'image du haut. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
+- Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Un portrait d'un autre format est recadré en grand.
+- « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.
+- Code : `lib/guide.js` (lecture), `lib/guide-page.js` (mise en page), `lib/guide-blocs.js` (blocs), `scss/guide.scss`.
+
 ## Composants
 
 À attacher : V2 FMSLife_Pack, Topic Thumbnails, DiscoTOC, Discourse gifs, Slick gallery.

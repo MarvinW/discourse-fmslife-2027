@@ -1,0 +1,1196 @@
+/* Team Guides (lib/guide-page.js). --fms-club : la couleur du club, lue dans l'image du guide ou
+   écrite par l'auteur. Les autres teintes en découlent, pour rester lisibles de nuit comme de jour. */
+body.fms-page-guide,
+.fms-guide {
+  --n-club: var(--fms-club, var(--tertiary));
+  --n-club-texte: light-dark(
+    oklch(from var(--n-club) min(l, 0.48) c h),
+    oklch(from var(--n-club) max(l, 0.76) min(c, 0.15) h)
+  );
+  --n-pelouse: light-dark(#2c6b52, #1b3029);
+  --n-craie: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.22));
+  --n-alerte: #ffb35c;
+}
+
+/* En-tête : toujours sombre, dans la couleur du club */
+body.fms-page-guide #topic-title {
+  --primary: #fff;
+  --secondary: #17191a;
+  --n-doux: rgb(255 255 255 / 0.8);
+  --n-ct-l: 0.86;
+
+  display: flex;
+  align-items: flex-end;
+  min-height: 430px;
+  padding: 40px;
+  background: linear-gradient(
+    105deg,
+    oklch(from var(--n-club) min(l, 0.36) min(c, 0.15) h),
+    oklch(from var(--n-club) min(l, 0.17) min(c, 0.06) h)
+  );
+  color: #fff;
+  color-scheme: dark;
+
+  &:not(:has(.fms-guide-photo)) {
+    min-height: 0;
+  }
+
+  .badge-category__wrapper:last-of-type::before {
+    display: none;
+  }
+
+  .title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    max-width: 46%;
+  }
+
+  &:not(:has(.fms-guide-photo)) .title-wrapper {
+    max-width: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 3.9vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .fms-etiquettes {
+    order: -1;
+    margin: 0;
+  }
+
+  .fms-balise {
+    border-color: rgb(255 255 255 / 0.4);
+    background: none;
+    color: #fff;
+  }
+
+  .fms-chiffres {
+    margin: 0;
+  }
+
+  /* Certaines palettes colorent ces liens : illisibles sur la couleur du club */
+  .topic-category :is(a, .badge-category__name, .discourse-tag):not(#fms-aucun) {
+    color: #fff;
+  }
+}
+
+.fms-guide-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  overflow: hidden;
+  width: 52%;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Photo du joueur à gauche de l'image, nom du club à droite : on ne garde que le joueur */
+  img.--gauche {
+    width: auto;
+    max-width: none;
+    height: 160%;
+    margin-top: -3%;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--n-club);
+    mix-blend-mode: multiply;
+    opacity: 0.4;
+  }
+}
+
+.fms-guide-raies {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: oklch(from var(--n-club) max(l, 0.62) c h);
+
+  .--claire {
+    fill: #fff;
+    opacity: 0.85;
+  }
+}
+
+.fms-guide-accroche {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.fms-guide-auteur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  margin: 0;
+  color: var(--n-doux);
+  font-size: 14px;
+
+  a {
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+/* Le guide se lit sans cadre autour, comme un épisode de récit */
+body.fms-page-guide .topic-post:has(.fms-guide) {
+  --topic-body-width-padding: 0px;
+
+  .post__row {
+    padding: clamp(20px, 1.8vw, 36px);
+    background-color: transparent;
+  }
+
+  .topic-avatar {
+    position: absolute;
+    top: auto;
+    width: auto;
+    margin: 0;
+  }
+
+  .topic-meta-data {
+    align-items: center;
+    min-height: 48px;
+    margin-left: 62px;
+  }
+}
+
+/* « clip » au lieu de « hidden » : le sommaire du téléphone peut rester collé en haut */
+.topic-post .cooked.fms-guide {
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+
+.fms-guide {
+  > * {
+    scroll-margin-top: calc(var(--header-offset, 60px) + 24px);
+  }
+
+  .fms-guide-titre {
+    margin: 56px 0 16px;
+    padding: 0;
+    border: 0;
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  > .fms-guide-puces + .fms-guide-titre,
+  > .fms-guide-puces + .fms-guide-banniere + .fms-guide-titre {
+    margin-top: 32px;
+  }
+
+  .fms-chapo {
+    margin: -8px 0 20px;
+    color: var(--n-doux);
+  }
+
+  /* Le nom du challenge est dans sa carte : le titre reste pour le sommaire */
+  .fms-guide-titre.--discret {
+    height: 0;
+    margin: 56px 0 0;
+    overflow: hidden;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.topic-post .fms-guide .fms-guide-banniere {
+  display: none;
+}
+
+.fms-guide .fms-essentiel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
+  margin: 0 0 14px;
+  border: 1px solid var(--n-trait);
+  border-radius: 18px;
+  background: var(--n-trait);
+
+  > * {
+    flex: 1 1 28%;
+    padding: 17px 20px;
+    background: var(--n-carte);
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  > button:hover {
+    background: var(--n-carte-haute);
+  }
+
+  span,
+  b {
+    display: block;
+  }
+
+  span {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  b {
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+/* Fiche du club : dans le guide sur téléphone, à droite sur grand écran */
+.fms-fiche-club {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--n-carte);
+}
+
+.fms-fiche-club__logo {
+  flex: none;
+  align-self: flex-start;
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+}
+
+.fms-fiche-club dl,
+.fms-guide-cote dl {
+  display: grid;
+  gap: 11px 24px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+
+  dt {
+    color: var(--n-doux);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .emoji {
+    width: 17px;
+    height: 17px;
+    vertical-align: -3px;
+  }
+}
+
+.fms-fiche-club dl {
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.fms-guide-cote {
+  margin-bottom: 24px;
+
+  .fms-fiche-club__logo {
+    display: block;
+    margin-bottom: 16px;
+  }
+}
+
+.fms-guide-sommaire {
+  display: grid;
+  margin-top: 24px;
+  border-left: 1px solid var(--n-trait);
+
+  button {
+    margin-left: -1px;
+    padding: 6px 0 6px 14px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: none;
+    color: var(--n-doux);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--primary);
+  }
+
+  button[aria-current] {
+    border-color: var(--n-club-texte);
+    color: var(--primary);
+    font-weight: 600;
+  }
+}
+
+.fms-guide .fms-guide-puces {
+  display: none;
+}
+
+.topic-navigation:not(.with-timeline) .fms-guide-cote {
+  display: none;
+}
+
+.container.posts:has(.topic-navigation.with-timeline .fms-guide-cote) .fms-fiche-club {
+  display: none;
+}
+
+/* Écran peu haut : la colonne garde le sommaire seul, la fiche revient dans le guide */
+@media (max-height: 1000px) {
+  .fms-guide-cote :is(dl, .fms-fiche-club__logo) {
+    display: none;
+  }
+
+  .fms-guide-cote .fms-guide-sommaire {
+    margin-top: 0;
+  }
+
+  .container.posts:has(.topic-navigation.with-timeline .fms-guide-cote) .fms-fiche-club {
+    display: flex;
+  }
+}
+
+/* Infrastructures */
+.fms-infras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.fms-guide .fms-infra {
+  --n-niveau: light-dark(#8f4a1f, #d98a55);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 96px 20px 20px;
+  border-radius: 18px;
+  background: var(--n-carte);
+
+  &.--n2 {
+    --n-niveau: light-dark(#5c6870, #aab6be);
+  }
+
+  &.--n3 {
+    --n-niveau: light-dark(#8f5e00, #e9ab3b);
+  }
+
+  &.--n4 {
+    --n-niveau: light-dark(#0b7389, #55cfe4);
+  }
+
+  img {
+    position: absolute;
+    top: -20px;
+    right: -26px;
+    width: 150px;
+    height: auto;
+    border-radius: 0;
+    mask-image: radial-gradient(circle at 78% 22%, #000 28%, transparent 62%);
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  b {
+    color: var(--n-niveau);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  small {
+    color: var(--n-doux);
+    font-size: 13px;
+  }
+}
+
+.fms-paliers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 12px 0 9px;
+
+  i {
+    height: 7px;
+    border-radius: 9px;
+    background: var(--n-trait);
+  }
+
+  .--plein {
+    background: var(--n-niveau);
+  }
+}
+
+/* Onglets */
+.fms-onglets-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.fms-guide .fms-onglet {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: var(--n-carte);
+  font-size: 15px;
+  font-weight: 500;
+
+  em {
+    margin-left: 2px;
+    font-style: normal;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  &:hover {
+    background: var(--n-carte-haute);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--secondary);
+    font-weight: 600;
+  }
+}
+
+/* Effectif */
+.fms-effectif-cadre {
+  container-type: inline-size;
+  padding: 4px 20px 10px;
+  border-radius: 18px;
+  background: var(--n-carte);
+}
+
+.fms-joueur-ligne {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1.5fr) 44px 156px minmax(110px, 1fr) 84px 58px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--n-trait);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+
+  em {
+    display: none;
+    font-style: normal;
+  }
+
+  .--drapeaux {
+    display: flex;
+    gap: 5px;
+  }
+
+  .--drapeaux .emoji {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  .--nom b {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .--nom span {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  .--poste {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--n-doux);
+    font-size: 13px;
+  }
+
+  .--valeur b {
+    font-weight: 600;
+  }
+}
+
+.fms-joueur-ligne.--entetes {
+  padding: 8px 0;
+  border: 0;
+  color: var(--n-doux);
+  font-size: 13px;
+
+  button,
+  .--poste {
+    min-height: 32px;
+    padding: 0;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  button:hover {
+    color: var(--primary);
+  }
+
+  .--tri {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .--tri::after {
+    content: " ↓";
+  }
+
+  .--tri.--montant::after {
+    content: " ↑";
+  }
+}
+
+.fms-mini {
+  flex: none;
+  width: 58px;
+  height: 38px;
+  border-radius: 5px;
+  background: var(--n-pelouse);
+
+  svg {
+    display: block;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--n-craie);
+  }
+
+  circle {
+    fill: #fff;
+  }
+}
+
+.fms-jauge {
+  display: block;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 5px;
+  background: var(--n-trait);
+
+  i {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--n-club-texte);
+  }
+}
+
+@container (max-width: 640px) {
+  .fms-joueur-ligne {
+    grid-template-columns: 1fr minmax(96px, auto);
+    gap: 9px 12px;
+    padding: 15px 0;
+
+    em {
+      display: inline;
+    }
+
+    .--age {
+      display: none;
+    }
+
+    .--drapeaux {
+      grid-area: 1 / 2;
+      justify-content: flex-end;
+      align-self: start;
+    }
+
+    .--nom {
+      grid-area: 1 / 1;
+    }
+
+    .--valeur,
+    .--contrat {
+      text-align: right;
+    }
+
+    .--salaire,
+    .--contrat {
+      color: var(--n-doux);
+      font-size: 13px;
+    }
+  }
+
+  .fms-joueur-ligne.--entetes {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    padding: 6px 0;
+    scrollbar-width: none;
+
+    > span {
+      display: none;
+    }
+
+    button {
+      min-height: 40px;
+      color: var(--n-doux);
+    }
+
+    .--age {
+      display: block;
+    }
+
+    .--tri {
+      color: var(--primary);
+    }
+  }
+}
+
+/* Joueurs mis en avant et transfert */
+.fms-vedette {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  overflow: hidden;
+  margin: 0 0 16px;
+  border-radius: 20px;
+  background: var(--n-carte);
+}
+
+.fms-vedette__photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 330px;
+  background: oklch(from var(--n-club) 0.86 min(c, 0.05) h);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+
+  .fms-guide & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 20%;
+    mix-blend-mode: multiply;
+    scale: 1.13;
+  }
+}
+
+.fms-vedette + .fms-vedette {
+  grid-template-columns: 1fr 270px;
+
+  .fms-vedette__photo {
+    order: 2;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+  }
+}
+
+/* Face DF11 : entière, sans teinte ni découpe */
+.fms-guide .fms-vedette.--face {
+  grid-template-columns: auto 1fr;
+
+  .fms-vedette__photo {
+    order: 0;
+    min-height: 0;
+    padding: 28px 0 28px 30px;
+    background: none;
+    clip-path: none;
+  }
+
+  .fms-vedette__photo img {
+    position: static;
+    max-width: none;
+    height: auto;
+    mix-blend-mode: normal;
+    scale: none;
+  }
+}
+
+.fms-guide .fms-vedette__texte {
+  align-self: center;
+  min-width: 0;
+  padding: 28px 30px;
+  font-size: 16px;
+  line-height: 1.6;
+
+  h3 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 10px 0 0;
+  }
+
+  .fms-vedette__role {
+    margin-top: 3px;
+    color: var(--n-club-texte);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.fms-vedette__chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 18px;
+  color: var(--n-doux);
+  font-size: 13px;
+
+  b {
+    display: block;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Terrain */
+.fms-terrain {
+  position: relative;
+  aspect-ratio: 1.62;
+  border-radius: 18px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 9.09%, transparent 9.09% 18.18%), var(--n-pelouse);
+
+  svg {
+    position: absolute;
+    inset: 3.5%;
+    width: 93%;
+    height: 93%;
+    fill: none;
+    stroke: var(--n-craie);
+    stroke-width: 1.5;
+  }
+
+  svg * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  svg.--haut {
+    display: none;
+  }
+}
+
+.fms-pion {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: 108px;
+  color: #fff;
+  text-align: center;
+  translate: -50% -19px;
+  transition: top 0.55s var(--n-vif), left 0.55s var(--n-vif), opacity 0.3s;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: auto;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: oklch(from var(--n-club) min(l, 0.52) c h);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+  }
+
+  &.--gardien i {
+    background: #1d2527;
+  }
+
+  &.--faible i {
+    background: var(--n-alerte);
+    color: #2b1700;
+  }
+
+  &.--absent {
+    opacity: 0;
+  }
+}
+
+.fms-guide .fms-legende:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 16px;
+  color: var(--n-doux);
+  font-size: 14px;
+
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--n-alerte);
+  }
+}
+
+/* Aperçu de l'éditeur : moitié moins large qu'une page */
+.d-editor-preview.fms-guide {
+  .fms-vedette,
+  .fms-vedette + .fms-vedette {
+    grid-template-columns: 1fr;
+  }
+
+  .fms-vedette .fms-vedette__photo {
+    order: 0;
+    clip-path: none;
+  }
+
+  .fms-infras {
+    grid-template-columns: 1fr;
+  }
+
+  .fms-defi {
+    grid-template-columns: 1fr;
+  }
+
+  .fms-defi img {
+    width: 150px;
+  }
+}
+
+/* Aide à l'auteur : dans l'aperçu de l'éditeur seulement */
+.topic-post .fms-guide-erreur {
+  display: none;
+}
+
+.fms-guide-erreur {
+  color: var(--danger);
+}
+
+.fms-guide .fms-bilan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+
+  > div {
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: var(--n-carte);
+  }
+
+  .--plus {
+    --n-signe: light-dark(#14704a, #69d3a0);
+    --n-marque: "+";
+  }
+
+  .--moins {
+    --n-signe: light-dark(#8a4d08, #ffb35c);
+    --n-marque: "–";
+  }
+
+  h3 {
+    color: var(--n-signe);
+  }
+
+  ul {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    margin: 0;
+    padding-left: 28px;
+    color: var(--n-doux);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  li::before {
+    content: var(--n-marque);
+    position: absolute;
+    top: -2px;
+    left: 0;
+    color: var(--n-signe);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  li b {
+    display: block;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+/* Challenge : la couleur de son visuel (--fms-defi, lue dans l'image) */
+.fms-guide .fms-defi {
+  --n-defi: var(--fms-defi, var(--n-club));
+
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 22px;
+  background: oklch(from var(--n-club) 0.22 min(c, 0.07) h);
+  color: #fff;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  h3 {
+    color: oklch(from var(--n-defi) max(l, 0.86) min(c, 0.13) h);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 12px 0 0;
+    font-size: 15px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 760px) {
+  body.fms-page-guide #topic-title {
+    display: block;
+    min-height: 0;
+    padding: 0 20px 22px;
+    border-radius: 22px;
+
+    .title-wrapper {
+      max-width: none;
+      gap: 12px;
+      padding-top: 238px;
+    }
+
+    &:not(:has(.fms-guide-photo)) .title-wrapper {
+      padding-top: 22px;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+  }
+
+  .fms-guide-photo {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 230px;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+
+    img.--gauche {
+      width: 218%;
+      height: auto;
+      margin-top: -4%;
+    }
+  }
+
+  .fms-guide-raies {
+    display: none;
+  }
+
+  .fms-guide-accroche {
+    font-size: 16px;
+  }
+
+  .fms-guide .fms-guide-titre {
+    margin-top: 44px;
+    font-size: 24px;
+  }
+
+  .fms-guide .fms-essentiel {
+    > * {
+      flex-basis: 40%;
+      padding: 14px;
+    }
+
+    b {
+      font-size: 15px;
+    }
+  }
+
+  .fms-guide .fms-guide-puces {
+    position: sticky;
+    top: var(--header-offset, 60px);
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -10px 8px;
+    padding: 10px;
+    background: var(--n-fond);
+    scrollbar-width: none;
+
+    button {
+      flex: none;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--n-carte);
+      font-size: 14px;
+    }
+
+    [aria-current] {
+      background: var(--primary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+  }
+
+  .fms-guide > * {
+    scroll-margin-top: calc(var(--header-offset, 60px) + 76px);
+  }
+
+  .fms-fiche-club {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fms-infras {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .fms-guide .fms-infra {
+    padding-top: 18px;
+
+    img {
+      width: 130px;
+    }
+  }
+
+  .fms-effectif-cadre {
+    padding-inline: 16px;
+  }
+
+  .fms-vedette,
+  .fms-vedette + .fms-vedette {
+    grid-template-columns: 1fr;
+
+    .fms-vedette__photo {
+      order: 0;
+      min-height: 250px;
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+    }
+
+    .fms-vedette__photo img {
+      object-position: 50% 14%;
+      scale: 1.2;
+    }
+  }
+
+  .fms-guide .fms-vedette__texte {
+    padding: 10px 20px 24px;
+  }
+
+  .fms-guide .fms-vedette.--face {
+    grid-template-columns: 1fr;
+
+    .fms-vedette__photo {
+      padding: 20px 20px 0;
+    }
+  }
+
+  .fms-terrain {
+    aspect-ratio: 0.72;
+    background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.04) 0 9.09%, transparent 9.09% 18.18%), var(--n-pelouse);
+
+    svg.--large {
+      display: none;
+    }
+
+    svg.--haut {
+      display: block;
+    }
+  }
+
+  .fms-pion {
+    top: calc(94% - var(--x) * 0.95%);
+    left: calc(var(--y) * 1%);
+    width: 84px;
+
+    span {
+      font-size: 12px;
+    }
+  }
+
+  .fms-guide .fms-defi {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 20px;
+
+    img {
+      width: 150px;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fms-pion {
+    transition: none;
+  }
+}

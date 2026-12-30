@@ -3,6 +3,7 @@ import { trustHTML } from "@ember/template";
 import { i18n } from "discourse-i18n";
 import { lireBalises } from "../lib/emblemes";
 import masquerDansTitre from "../lib/masquer";
+import { estGuide } from "../lib/guide";
 import lirePlume from "../lib/plume";
 import lireSaison from "../lib/saison";
 import lireSerie from "../lib/series";
@@ -28,7 +29,11 @@ export default class FmsSaison extends Component {
     const { plume } = this;
     const place = MAXIMUM - (plume ? 1 : 0) - (this.texte ? 1 : 0);
     const { serie } = lireSerie(this.topic?.title);
-    return [...(serie ? [serie] : []), ...lireBalises(this.topic?.fancyTitle)]
+    // « Team Guide » suffit : les émojis « Team » et « Guides » diraient la même chose
+    const balises = lireBalises(this.topic?.fancyTitle).filter(
+      ({ texte }) => !estGuide(this.topic) || !/^(team|guides?)$/i.test(texte)
+    );
+    return [...(serie ? [serie] : []), ...balises]
       .filter(({ texte, story }) => !plume || (!story && texte !== plume.texte))
       .slice(0, place)
       .map(({ texte, couleur, story, version }) => ({

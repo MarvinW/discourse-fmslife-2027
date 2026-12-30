@@ -192,7 +192,7 @@ categories_bas:
 series:
   type: list
   list_type: simple
-  default: "Discover Wonder|Future Wonder|Back To Wonder|Wonderkids Series|Discover Bargain|Que sont-ils devenus ?|Retranscription|The By Line|Basics Guide|Rôles & Postes|Deep Dive|Le Staff en Action"
+  default: "Discover Wonder|Future Wonder|Back To Wonder|Wonderkids Series|Discover Bargain|Que sont-ils devenus ?|Retranscription|The By Line|Basics Guide|Rôles & Postes|Deep Dive|Le Staff en Action|Team Guide"
   description:
     fr: "Séries d'articles : au début d'un titre (« Discover Wonder - Endrick »), le nom devient une étiquette et le titre garde le reste. Les petites différences d'écriture (accents, pluriels, espaces) sont acceptées. Les titres enregistrés ne changent pas."
     en: "Article series: at the start of a title (“Discover Wonder - Endrick”), the name becomes a label and the title keeps the rest. Small spelling differences are accepted. Stored titles are not changed."

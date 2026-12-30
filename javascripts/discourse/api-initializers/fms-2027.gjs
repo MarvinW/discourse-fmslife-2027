@@ -9,6 +9,8 @@ import FmsBlason from "../components/fms-blason";
 import FmsChapitres from "../components/fms-chapitres";
 import FmsDebutEpisode from "../components/fms-debut-episode";
 import FmsEmblemes from "../components/fms-emblemes";
+import FmsGuideClasse from "../components/fms-guide-classe";
+import FmsGuideCote from "../components/fms-guide-cote";
 import FmsInscription from "../components/fms-inscription";
 import FmsLiensEntete from "../components/fms-liens-entete";
 import FmsMeta from "../components/fms-meta";
@@ -34,6 +36,7 @@ import installerAccent from "../lib/accent";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { estEpisode } from "../lib/episode";
+import presenterGuide from "../lib/guide-page";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
@@ -101,6 +104,8 @@ export default apiInitializer((api) => {
     estEpisode(context.post) ? [...value, "fms-episode"] : value
   );
 
+  // Avant les autres : les parties d'un guide sont refaites, le reste est ensuite traité comme partout
+  api.decorateCookedElement(presenterGuide);
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);
@@ -125,6 +130,8 @@ export default apiInitializer((api) => {
   api.renderInOutlet("topic-above-post-stream", FmsRecitHaut);
   api.renderInOutlet("topic-category-wrapper", FmsRecitAuteur);
   api.renderInOutlet("topic-navigation", FmsChapitres);
+  api.renderInOutlet("topic-navigation", FmsGuideCote);
+  api.renderInOutlet("topic-area-bottom", FmsGuideClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
