@@ -11,6 +11,9 @@ import donneesAccueil, { suiteAccueil } from "../lib/donnees-accueil";
 import { mesurerImage } from "../lib/images-pales";
 import { categorieDe } from "../lib/liens";
 
+// Sous un titre : sa série en étiquette, sinon sa catégorie
+const Origine = <template>{{#if @sujet.serie}}<span class="fms-balise" style={{@sujet.serie.style}}>{{@sujet.serie.texte}}</span> {{else}}{{@sujet.categorie.name}}, {{/if}}</template>;
+
 const couleur = (categorie) =>
   categorie ? trustHTML(`--category-badge-color: #${categorie.color};`) : null;
 
@@ -144,7 +147,7 @@ export default class FmsAccueil extends Component {
               <a class="fms-vignette" href={{sujet.url}}>
                 <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
                 <h3>{{sujet.titre}}</h3>
-                <span class="fms-doux">{{sujet.categorie.name}}, {{sujet.messages}}</span>
+                <span class="fms-doux"><Origine @sujet={{sujet}} />{{sujet.messages}}</span>
               </a>
             {{/each}}
           </div>
@@ -160,7 +163,7 @@ export default class FmsAccueil extends Component {
                 {{#each liste.sujets as |sujet|}}
                   <li><a class="fms-mini --petite" href={{sujet.url}}>
                       {{#if sujet.image}}<img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />{{/if}}
-                      <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{dFormatDate sujet.date format="medium" leaveAgo="true" noTitle=true}}, {{sujet.messages}}</span></span>
+                      <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{#if sujet.serie}}<Origine @sujet={{sujet}} />{{/if}}{{dFormatDate sujet.date format="medium" leaveAgo="true" noTitle=true}}, {{sujet.messages}}</span></span>
                     </a></li>
                 {{/each}}
               </ul>
@@ -178,7 +181,7 @@ export default class FmsAccueil extends Component {
               {{#each this.suite.decouvertes as |sujet|}}
                 <a class="fms-mini" href={{sujet.url}}>
                   <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
-                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
+                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux"><Origine @sujet={{sujet}} />{{sujet.vues}}</span></span>
                 </a>
               {{/each}}
               </div>
@@ -191,7 +194,7 @@ export default class FmsAccueil extends Component {
               {{#each this.suite.tactiques as |sujet|}}
                 <a class="fms-mini" href={{sujet.url}}>
                   <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
-                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
+                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux"><Origine @sujet={{sujet}} />{{sujet.vues}}</span></span>
                 </a>
               {{/each}}
               </div>
@@ -228,7 +231,7 @@ export default class FmsAccueil extends Component {
               {{#each this.donnees.progresser as |sujet|}}
                 <a class="fms-mini" href={{sujet.url}}>
                   <img src={{sujet.image}} alt="" loading="lazy" {{on "load" mesurerImage}} />
-                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux">{{sujet.categorie.name}}, {{sujet.vues}}</span></span>
+                  <span><h3>{{sujet.titre}}</h3><span class="fms-doux"><Origine @sujet={{sujet}} />{{sujet.vues}}</span></span>
                 </a>
               {{/each}}
             </div>

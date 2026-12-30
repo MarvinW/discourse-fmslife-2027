@@ -1,5 +1,6 @@
 import { modifier } from "ember-modifier";
 import { effacerSaison, emojisDuBord } from "./emblemes";
+import { effacerSerie } from "./series";
 
 // Le titre voisin garde ses émojis dans le code, mais ne les montre plus en double.
 // Rien n'est déplacé : Discourse reste maître de son titre.
@@ -17,6 +18,7 @@ const masquerDansTitre = modifier((element) => {
     );
     if (lien) {
       effacerSaison(lien);
+      effacerSerie(lien);
       const bord = new Set(emojisDuBord(lien));
       lien
         .querySelectorAll("img.emoji")

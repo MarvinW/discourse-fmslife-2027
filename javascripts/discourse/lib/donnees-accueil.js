@@ -1,3 +1,4 @@
+import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { number } from "discourse/lib/formatter";
 import Category from "discourse/models/category";
@@ -5,7 +6,7 @@ import { i18n } from "discourse-i18n";
 import { categorieDe, estRecit } from "./liens";
 import lirePlume from "./plume";
 import lireSaison from "./saison";
-import titrePropre from "./titre";
+import lireSerie from "./series";
 
 // Une image assez grande pour une vignette, sans charger l'original
 function image(topic) {
@@ -20,9 +21,11 @@ function carte(topic, auteurs) {
   const saison = lireSaison(topic.title);
   const reponses = Math.max(topic.posts_count - 1, 0);
   const count = topic.posts_count;
+  const { titre, serie } = lireSerie(topic.title);
   return {
     id: topic.id,
-    titre: titrePropre(topic.title),
+    titre,
+    serie: serie && { ...serie, style: trustHTML(`--fms-balise:${serie.couleur}`) },
     url: `/t/${topic.slug}/${topic.id}`,
     image: image(topic),
     auteur: auteurs.get(topic.posters?.[0]?.user_id),

@@ -173,8 +173,29 @@ categories_archives:
   list_type: simple
   default: "166|160|151|140|134|123|102|50|34|9|42|13"
   description:
-    fr: "Numéros des catégories rangées sous « Anciens FM », en bas de la page des catégories."
-    en: "Ids of the categories folded under “Older FM” at the bottom of the categories page."
+    fr: "Numéros des catégories rangées dans le bandeau « Anciens FM » de la page des catégories."
+    en: "Ids of the categories listed in the “Older FM” band of the categories page."
+categories_une:
+  type: list
+  list_type: simple
+  default: "172|25"
+  description:
+    fr: "Page des catégories : numéros des catégories mises en avant tout en haut, avec leur image de fond. Les anciens FM viennent juste dessous."
+    en: "Categories page: ids of the categories highlighted at the top, with their background image. Older FM versions come right below."
+categories_bas:
+  type: list
+  list_type: simple
+  default: "39|108|lounge"
+  description:
+    fr: "Page des catégories : celles à placer tout en bas, après le staff. Numéro, ou nom dans l'adresse (« lounge »)."
+    en: "Categories page: those placed last, after the staff ones. Id, or name in the address (“lounge”)."
+series:
+  type: list
+  list_type: simple
+  default: "Discover Wonder|Future Wonder|Back To Wonder|Wonderkids Series|Discover Bargain|Que sont-ils devenus ?|Retranscription|The By Line|Basics Guide|Rôles & Postes|Deep Dive|Le Staff en Action"
+  description:
+    fr: "Séries d'articles : au début d'un titre (« Discover Wonder - Endrick »), le nom devient une étiquette et le titre garde le reste. Les petites différences d'écriture (accents, pluriels, espaces) sont acceptées. Les titres enregistrés ne changent pas."
+    en: "Article series: at the start of a title (“Discover Wonder - Endrick”), the name becomes a label and the title keeps the rest. Small spelling differences are accepted. Stored titles are not changed."
 categorie_recits:
   type: integer
   default: 25

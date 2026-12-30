@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { service } from "@ember/service";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
+import FmsSaison from "./fms-saison";
 
 // « Grobov, il y a 22 min » : l'auteur du sujet, puis un lien vers le dernier message
 export default class FmsMeta extends Component {
@@ -41,6 +42,8 @@ export default class FmsMeta extends Component {
       {{#if this.reponses}}
         <span class="fms-reponses">{{this.reponses}}</span>
       {{/if}}
+      {{! Grilles d'images seulement (listes.scss) : les étiquettes sous l'auteur }}
+      <span class="fms-meta__etiquettes"><FmsSaison @topic={{this.topic}} /></span>
     {{/if}}
   </template>
 }

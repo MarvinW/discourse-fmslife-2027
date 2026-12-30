@@ -13,6 +13,7 @@ import lireBalise from "../lib/balises";
 import { estRecit } from "../lib/liens";
 import { chercherBalises, chercherEmblemes, decrireEmbleme } from "../lib/recherche-emojis";
 import lireSaison from "../lib/saison";
+import lireSerie from "../lib/series";
 import suggestions from "../lib/suggestions";
 import { ajouter, decouper, estSaison, retirer } from "../lib/titre-balises";
 import FmsEmblemes from "./fms-emblemes";
@@ -153,8 +154,9 @@ export default class FmsEditeurBalises extends Component {
     if (this.site.mobileView || !this.codes.length) {
       return null;
     }
+    const { titre, serie } = lireSerie(texte);
     return {
-      texte: trustHTML(emojiUnescape(echapper(texte)) ?? ""),
+      texte: trustHTML(emojiUnescape(echapper(serie ? titre : texte)) ?? ""),
       topic: {
         title: this.titre,
         fancyTitle: emojiUnescape(echapper(this.titre)),

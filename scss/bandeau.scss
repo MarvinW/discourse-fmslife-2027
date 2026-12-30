@@ -77,6 +77,11 @@
   white-space: nowrap;
 }
 
+/* Un lien déjà visité prenait la couleur d'accent */
+a.fms-pastille:is(:link, :visited) {
+  color: var(--primary);
+}
+
 .fms-pastille:hover {
   background: var(--n-carte-haute);
   color: var(--primary);

@@ -97,7 +97,7 @@ export default class FmsProfilResume extends Component {
               <img src={{sujet.image}} alt="" loading="lazy" />
               <span class="fms-phare__texte">
                 {{#if sujet.saison}}<em>{{sujet.saison}}</em>{{/if}}
-                <b>{{sujet.titre}}</b>
+                <b>{{#if sujet.serie}}{{sujet.serie.texte}} - {{/if}}{{sujet.titre}}</b>
                 <small>{{dIcon "heart"}}{{sujet.jaime}}<span>{{sujet.messages}}</span></small>
               </span>
             </a>

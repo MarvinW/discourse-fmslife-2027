@@ -10,7 +10,9 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Accueil** à l'adresse principale, pour les visiteurs (réglage `accueil`) : récit à la une (choisi avec `accueil_recit_choisi`, visuel de secours `accueil_recit_visuel`, sinon automatique), accès rapides, sujets du moment, une colonne par sous-catégorie de FM27, jeunes talents, tactiques, récits en cours et guides. Tout vient des catégories choisies dans les réglages
 - **Page d'un sujet** : la première image se fond dans l'en-tête si elle est assez grande (600 px) et plus large que haute ; sinon la couleur de la catégorie reste seule
 - **Récits** (catégorie `categorie_recits`) : colonne de lecture, auteur, bouton Suivre (surveille le sujet), chapitres, mode lecture
-- **Toutes les catégories** : une carte par thème (réglages `rubriques` et `categories_archives`). Une catégorie oubliée s'ajoute à la suite
+- **Toutes les catégories** : en haut les catégories de `categories_une` avec leur image de fond, puis le bandeau des anciens FM (`categories_archives`), une carte par thème (`rubriques`), et en bas celles de `categories_bas`. Une catégorie oubliée s'ajoute après les thèmes
+- **Séries d'articles** (réglage `series`, `lib/series.js`) : « Discover Wonder - Endrick » s'affiche « Endrick » avec l'étiquette « Discover Wonder », dans les listes, l'accueil et la page du sujet. Les titres enregistrés ne changent pas
+- **Grilles d'images** : mêmes textes que l'accueil, étiquettes sur leur ligne sous l'auteur
 - **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
 - **Barre du bas** sur téléphone (réglage `barre_mobile`)
 - **Saison des récits** : lue dans les émojis du titre (`:s1:`, `:s2:`, `:intro:`…) et affichée en badge. Les titres ne sont pas modifiés

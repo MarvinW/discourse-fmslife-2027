@@ -250,6 +250,16 @@ a.fms-barre__lien:is(:link, :visited, :hover, :focus) {
   margin: 0;
 }
 
+.fms-categorie.--une {
+  min-height: 0;
+  padding: 22px 20px;
+}
+
+.fms-categorie.--une > img {
+  height: 350px;
+  clip-path: polygon(95.5% 0, 100% 0, 100% 100%, 93% 100%);
+}
+
 /* Accueil, catégories et inscription */
 .fms-accueil {
   gap: 32px;

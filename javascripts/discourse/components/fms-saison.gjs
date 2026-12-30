@@ -5,11 +5,12 @@ import { lireBalises } from "../lib/emblemes";
 import masquerDansTitre from "../lib/masquer";
 import lirePlume from "../lib/plume";
 import lireSaison from "../lib/saison";
+import lireSerie from "../lib/series";
 
 // Au plus trois étiquettes par sujet, pour garder des lignes régulières
 const MAXIMUM = 3;
 
-// Les étiquettes d'un sujet : plume et saison d'un récit, puis les balises de son titre
+// Les étiquettes d'un sujet : plume et saison d'un récit, puis la série et les balises de son titre
 export default class FmsSaison extends Component {
   get topic() {
     return this.args.topic ?? this.args.outletArgs?.topic;
@@ -26,7 +27,8 @@ export default class FmsSaison extends Component {
   get balises() {
     const { plume } = this;
     const place = MAXIMUM - (plume ? 1 : 0) - (this.texte ? 1 : 0);
-    return lireBalises(this.topic?.fancyTitle)
+    const { serie } = lireSerie(this.topic?.title);
+    return [...(serie ? [serie] : []), ...lireBalises(this.topic?.fancyTitle)]
       .filter(({ texte, story }) => !plume || (!story && texte !== plume.texte))
       .slice(0, place)
       .map(({ texte, couleur, story, version }) => ({

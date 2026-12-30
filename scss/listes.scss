@@ -347,8 +347,8 @@
     text-align: center;
   }
 
-  /* Récompenses du mois : le nom passe sur deux lignes */
-  .fms-statut .fms-plume:is(.--or, .--argent, .--bronze) {
+  /* Récompenses du mois, séries d'articles : le nom passe sur deux lignes */
+  .fms-statut :is(.fms-plume:is(.--or, .--argent, .--bronze), .fms-balise) {
     line-height: 1.25;
     white-space: normal;
   }
@@ -382,6 +382,10 @@
       display: inline-flex;
     }
   }
+}
+
+.fms-meta__etiquettes {
+  display: none;
 }
 
 /* Colonne « dernier message » du composant MD Topic List : fait double emploi avec la ligne du dessous */
@@ -482,10 +486,43 @@
 
   .main-link .link-bottom-line {
     display: flex;
+    flex-wrap: wrap;
   }
 
   .main-link .fms-meta .relative-date {
     display: inline;
+  }
+
+  /* Mêmes textes que sur l'accueil */
+  .main-link .title:not(#fms-aucun) {
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .main-link :is(.fms-meta, .fms-meta *, .fms-reponses) {
+    font-size: 14px;
+  }
+
+  /* Les étiquettes sur leur propre ligne, sous l'auteur */
+  .link-top-line .fms-etiquettes {
+    display: none;
+  }
+
+  .fms-meta__etiquettes {
+    display: block;
+    flex-basis: 100%;
+  }
+
+  .fms-meta__etiquettes .fms-etiquettes {
+    margin: 4px 0 0;
+  }
+
+  .topic-list-thumbnail.no-thumbnail .d-icon {
+    width: 56px;
+    height: 56px;
   }
 }
 

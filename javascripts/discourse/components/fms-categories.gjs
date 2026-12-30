@@ -10,8 +10,8 @@ const nombres = (texte) =>
 
 const lien = (categorie) => ({ nom: categorie.name, url: categorie.url });
 
-// Une carte par envie, les anciennes versions repliées en bas. Une catégorie absente des
-// réglages est ajoutée à la suite : rien ne peut disparaître du forum par oubli.
+// De haut en bas : les catégories à la une, les anciens FM, les autres, puis les moins actives.
+// Une catégorie absente des réglages est ajoutée après les autres : rien ne peut disparaître par oubli.
 export default class FmsCategories extends Component {
   @service site;
 
@@ -19,8 +19,26 @@ export default class FmsCategories extends Component {
     return this.site.categories.filter(
       (categorie) =>
         !categorie.parent_category_id &&
-        categorie.id !== this.site.uncategorized_category_id
+        categorie.id !== this.site.uncategorized_category_id &&
+        categorie.slug !== "uncategorized"
     );
+  }
+
+  get zones() {
+    const { cartes } = this;
+    const parmi = (reglage) => {
+      const cles = (reglage ?? "").split("|").map((c) => c.trim().toLowerCase());
+      return ({ id, slug }) => cles.includes(String(id)) || cles.includes(slug);
+    };
+    const enUne = parmi(settings.categories_une);
+    const enBas = parmi(settings.categories_bas);
+    return {
+      une: cartes.filter(enUne),
+      suite: [
+        ...cartes.filter((carte) => !enUne(carte) && !enBas(carte)),
+        ...cartes.filter((carte) => !enUne(carte) && enBas(carte)),
+      ],
+    };
   }
 
   get cartes() {
@@ -28,6 +46,9 @@ export default class FmsCategories extends Component {
     const carte = (nom, texte, [premiere, ...autres]) => ({
       nom,
       texte,
+      id: premiere.id,
+      slug: premiere.slug,
+      image: premiere.uploaded_background?.url,
       url: premiere.url,
       style: trustHTML(`--category-badge-color: #${premiere.color};`),
       liens: [
@@ -52,27 +73,43 @@ export default class FmsCategories extends Component {
     return nombres(settings.categories_archives)
       .map((id) => Category.findById(id))
       .filter(Boolean)
-      .map(lien);
+      .map((c) => ({ ...lien(c), style: trustHTML(`--category-badge-color: #${c.color};`) }));
   }
 
   <template>
     {{bodyClass "fms-page-categories"}}
-    <div class="fms-categories">
-      {{#each this.cartes as |carte|}}
-        <section class="fms-categorie" style={{carte.style}}>
-          <h2><i class="fms-marque" aria-hidden="true"></i><a href={{carte.url}}>{{carte.nom}}</a></h2>
-          {{#if carte.texte}}<p>{{carte.texte}}</p>{{/if}}
-          {{#if carte.liens.length}}
-            <ul>{{#each carte.liens as |sous|}}<li><a href={{sous.url}}>{{sous.nom}}</a></li>{{/each}}</ul>
-          {{/if}}
+    {{#let this.zones as |zones|}}
+      {{#if zones.une.length}}
+        <div class="fms-categories --une">
+          {{#each zones.une as |carte|}}
+            <section class="fms-categorie --une" style={{carte.style}}>
+              {{#if carte.image}}<img src={{carte.image}} alt="" />{{/if}}
+              <h2><a href={{carte.url}}>{{carte.nom}}</a></h2>
+              {{#if carte.texte}}<p>{{carte.texte}}</p>{{/if}}
+              {{#if carte.liens.length}}
+                <ul>{{#each carte.liens as |sous|}}<li><a href={{sous.url}}>{{sous.nom}}</a></li>{{/each}}</ul>
+              {{/if}}
+            </section>
+          {{/each}}
+        </div>
+      {{/if}}
+      {{#if this.archives.length}}
+        <section class="fms-categorie --archives">
+          <h2>{{i18n (themePrefix "categories.archives")}}</h2>
+          <ul>{{#each this.archives as |sous|}}<li><a href={{sous.url}} style={{sous.style}}><i class="fms-marque" aria-hidden="true"></i>{{sous.nom}}</a></li>{{/each}}</ul>
         </section>
-      {{/each}}
-    </div>
-    {{#if this.archives.length}}
-      <details class="fms-categorie --archives">
-        <summary><i class="fms-marque" aria-hidden="true"></i>{{i18n (themePrefix "categories.archives")}}</summary>
-        <ul>{{#each this.archives as |sous|}}<li><a href={{sous.url}}>{{sous.nom}}</a></li>{{/each}}</ul>
-      </details>
-    {{/if}}
+      {{/if}}
+      <div class="fms-categories">
+        {{#each zones.suite as |carte|}}
+          <section class="fms-categorie" style={{carte.style}}>
+            <h2><i class="fms-marque" aria-hidden="true"></i><a href={{carte.url}}>{{carte.nom}}</a></h2>
+            {{#if carte.texte}}<p>{{carte.texte}}</p>{{/if}}
+            {{#if carte.liens.length}}
+              <ul>{{#each carte.liens as |sous|}}<li><a href={{sous.url}}>{{sous.nom}}</a></li>{{/each}}</ul>
+            {{/if}}
+          </section>
+        {{/each}}
+      </div>
+    {{/let}}
   </template>
 }
