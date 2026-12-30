@@ -5,7 +5,8 @@
 import { emojiUrlFor } from "discourse/lib/text";
 
 const ECUSSONS = {
-  amiens: "amiens", arsenal: "arsenal", asm: "monaco", atletico: "atletico",
+  amiens: "amiens", arsenal: "arsenal", asm: "monaco", asse: "sainte",
+  atletico: "atletico",
   barca: "barcelona", bayern: "bayern", borussia: "dortmund", caen: "caen",
   celtic: "celtic", chelsea: "chelsea", city: "mancity", dijon: "dijon", estac: "estac",
   girondins: "bordeaux", guing: "guingamp", inter: "inter", juve: "juventus", lens: "lens",
