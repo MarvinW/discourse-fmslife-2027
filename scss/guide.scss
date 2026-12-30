@@ -1190,8 +1190,26 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
-/* À lire ensuite : la même sous-catégorie */
+/* À lire ensuite : la même sous-catégorie. Quatre cartes tiennent sur une ligne ou sur deux
+   lignes de deux, trois sur une ligne : jamais une carte seule en dessous. */
+@container (min-width: 480px) {
+  .fms-guide .fms-guide-suite > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &:has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@container (min-width: 800px) {
+  .fms-guide .fms-guide-suite > div:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .fms-guide .fms-guide-suite:not(:empty) {
+  container-type: inline-size;
   clear: both;
   margin: 56px 0 16px;
 
@@ -1202,7 +1220,6 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   > div {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 14px;
   }
 

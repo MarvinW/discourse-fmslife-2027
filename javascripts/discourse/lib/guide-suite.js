@@ -8,7 +8,7 @@ import lireSerie from "./series";
 
 // En bas d'un Team Guide : d'autres sujets de la même sous-catégorie
 
-const COMBIEN = 3;
+const COMBIEN = 4;
 const t = (nom, options) => i18n(themePrefix(`guide.${nom}`), options);
 
 // La version du jeu : l'émoji du titre (« :fm26: »), sinon l'étiquette du sujet

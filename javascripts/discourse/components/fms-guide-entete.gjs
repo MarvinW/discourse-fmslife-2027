@@ -6,7 +6,7 @@ import lireImage from "../lib/couleur-image";
 import { estPhotoEntete } from "../lib/guide";
 
 function lireMessage(topic) {
-  const html = topic.postStream?.posts?.find((post) => post.post_number === 1)?.cooked;
+  const html = topic?.postStream?.posts?.find((post) => post.post_number === 1)?.cooked;
   return new DOMParser().parseFromString(html ?? "", "text/html");
 }
 
@@ -45,6 +45,10 @@ export default class FmsGuideEntete extends Component {
 
   // La couleur écrite par l'auteur, sinon celle de l'image
   mesurer = ({ target }) => {
+    // L'image peut finir de charger quand le lecteur a déjà quitté le guide
+    if (!this.args.topic) {
+      return;
+    }
     const { aGauche, couleur } = lireImage(target);
     const cadrage = lireReglage(this.args.topic, "cadrage");
     // Une photo choisie pour l'en-tête est déjà cadrée par l'auteur
