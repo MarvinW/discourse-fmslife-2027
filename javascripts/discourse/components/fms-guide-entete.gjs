@@ -3,18 +3,30 @@ import { on } from "@ember/modifier";
 import { i18n } from "discourse-i18n";
 import DUserLink from "discourse/ui-kit/d-user-link";
 import lireImage from "../lib/couleur-image";
+import { estPhotoEntete } from "../lib/guide";
+
+function lireMessage(topic) {
+  const html = topic.postStream?.posts?.find((post) => post.post_number === 1)?.cooked;
+  return new DOMParser().parseFromString(html ?? "", "text/html");
+}
 
 // Une valeur du bloc [wrap=essentiel …] du premier message : couleur, accroche, cadrage
-function lireReglage(topic, nom) {
-  const html = topic.postStream?.posts?.find((post) => post.post_number === 1)?.cooked;
-  const bloc = new DOMParser().parseFromString(html ?? "", "text/html").querySelector('[data-wrap="essentiel"]');
-  return bloc?.dataset[nom];
-}
+const lireReglage = (topic, nom) => lireMessage(topic).querySelector('[data-wrap="essentiel"]')?.dataset[nom];
 
 // L'en-tête d'un Team Guide : la photo dans la couleur du club, l'accroche et l'auteur
 export default class FmsGuideEntete extends Component {
   get auteur() {
     return this.args.topic.details?.created_by;
+  }
+
+  // La photo nommée « entete » dans le message, sinon l'image du sujet
+  get photo() {
+    const photo = [...lireMessage(this.args.topic).querySelectorAll("img")].find(estPhotoEntete);
+    return photo && { src: photo.getAttribute("src"), srcset: photo.getAttribute("srcset") };
+  }
+
+  get image() {
+    return this.photo ?? (this.args.image && { src: this.args.image });
   }
 
   get accroche() {
@@ -35,7 +47,8 @@ export default class FmsGuideEntete extends Component {
   mesurer = ({ target }) => {
     const { aGauche, couleur } = lireImage(target);
     const cadrage = lireReglage(this.args.topic, "cadrage");
-    target.classList.toggle("--gauche", cadrage ? cadrage === "gauche" : !!aGauche);
+    // Une photo choisie pour l'en-tête est déjà cadrée par l'auteur
+    target.classList.toggle("--gauche", !this.photo && (cadrage ? cadrage === "gauche" : !!aGauche));
     const choisie = lireReglage(this.args.topic, "couleur");
     const retenue = CSS.supports("color", choisie ?? "")
       ? choisie
@@ -45,8 +58,8 @@ export default class FmsGuideEntete extends Component {
   };
 
   <template>
-    {{#if @image}}
-      <div class="fms-guide-photo"><img src={{@image}} alt="" {{on "load" this.mesurer}} /></div>
+    {{#if this.image}}
+      <div class="fms-guide-photo"><img src={{this.image.src}} srcset={{this.image.srcset}} alt="" {{on "load" this.mesurer}} /></div>
       <svg class="fms-guide-raies" viewBox="0 0 1057 430" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0h18L494 430h-18z" /><path class="--claire" d="M636 0h6L518 430h-6z" /></svg>
     {{/if}}
     {{#if this.accroche}}<p class="fms-guide-accroche">{{this.accroche}}</p>{{/if}}

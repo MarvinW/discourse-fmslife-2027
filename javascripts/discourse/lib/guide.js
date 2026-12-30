@@ -21,6 +21,11 @@ export function estGuide(topic) {
   );
 }
 
+// La photo ajoutée pour l'en-tête : ![entete|1600x1000](…). La bannière reste la vignette du sujet.
+export function estPhotoEntete({ alt }) {
+  return cle(alt) === "entete";
+}
+
 // « JOUEURS CLES » → « Joueurs cles » ; un titre déjà écrit normalement ne change pas
 export function sansCapitales(texte) {
   const propre = texte.replace(/\s+/g, " ").trim();

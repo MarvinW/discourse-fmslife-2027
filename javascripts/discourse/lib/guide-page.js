@@ -1,8 +1,10 @@
 import { i18n } from "discourse-i18n";
 import lireImage from "./couleur-image";
-import { cle, lireFiche, lireJoueurs, lireNiveau, lirePostes, sansCapitales } from "./guide";
-import { couper, creer, lireEssentiel, presenterBilan, presenterEssentiel, presenterTactique } from "./guide-blocs";
+import { cle, estPhotoEntete, lireFiche, lireJoueurs, lireNiveau, lirePostes, sansCapitales } from "./guide";
+import { couper, creer, lireEssentiel, presenterBilan, presenterConseils, presenterEssentiel } from "./guide-blocs";
 import etat from "./guide-etat";
+import proposerSuite from "./guide-suite";
+import presenterTactique from "./guide-terrain";
 
 // Met en page un Team Guide déjà écrit, à partir de sa trame habituelle. Chaque partie est
 // indépendante : si l'une n'a pas la forme attendue, elle reste telle que l'auteur l'a écrite.
@@ -330,6 +332,7 @@ function presenterVedette(partie, joueurs, essentiel) {
     chiffres || null
   );
   partie.nom = nom;
+  partie.portrait = image.src;
   partie.vedette = creer("div", `fms-vedette${face ? " --face" : ""}`, photo, texte);
   return true;
 }
@@ -396,6 +399,15 @@ export default function presenterGuide(message, outils) {
   if ([...(debutant?.querySelectorAll("img:not(.emoji)") ?? [])].some(({ width }) => width >= 600)) {
     debutant.classList.add("fms-guide-banniere");
   }
+  // La photo nommée « entete » est elle aussi dans l'en-tête, où qu'elle soit écrite
+  const photo = [...message.querySelectorAll("img")].find(estPhotoEntete);
+  if (photo && !photo.closest(".fms-guide-banniere")) {
+    const banniere = message.querySelector(".fms-guide-banniere") ?? creer("p", "fms-guide-banniere");
+    banniere.append(photo.closest(".lightbox-wrapper") ?? photo);
+    if (!banniere.isConnected && !banniere.parentNode) {
+      message.prepend(banniere);
+    }
+  }
   intro.noeuds
     .find((n) => n.nodeType === 1 && n.matches("blockquote") && cle(n.textContent).startsWith("objectif"))
     ?.remove();
@@ -426,6 +438,8 @@ export default function presenterGuide(message, outils) {
       presenterInfrastructures(partie);
     } else if (section === "challenge") {
       presenterChallenge(partie);
+    } else if (section === "recommandations") {
+      partie.noeuds.filter((n) => n.nodeName === "OL").forEach(presenterConseils);
     }
   });
 
@@ -478,7 +492,8 @@ export default function presenterGuide(message, outils) {
       presenterEssentiel(bloc, aller);
       message.prepend(bloc);
     } else if (bloc.dataset.wrap === "tactique") {
-      presenterTactique(bloc);
+      const portraits = vedettes.filter(({ nom }) => nom).map(({ nom, portrait }) => ({ nom, image: portrait }));
+      presenterTactique(bloc, joueurs, portraits);
     } else if (bloc.dataset.wrap === "bilan") {
       presenterBilan(bloc);
     }
@@ -504,6 +519,9 @@ export default function presenterGuide(message, outils) {
   // Pas dans l'aperçu de l'éditeur. Après l'affichage : la colonne de droite est déjà dessinée.
   if (post?.post_number === 1) {
     setTimeout(() => {
+      if (post.topic) {
+        proposerSuite(message, post.topic);
+      }
       etat.guide = { sujet: post.topic_id ?? post.topic?.id, sections, puces, lignes: fiche?.lignes ?? [], logo: fiche?.logo };
     });
   }
