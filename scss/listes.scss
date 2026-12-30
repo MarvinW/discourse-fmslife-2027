@@ -274,7 +274,9 @@
   }
 
   tr > .fms-statut {
-    width: 136px;
+    box-sizing: border-box;
+    width: 100px;
+    padding-inline: 0;
   }
 
   /* Déjà montrés en début de ligne */
@@ -312,15 +314,22 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
+    gap: 4px;
     margin: 0;
   }
 
   .fms-statut .fms-etiquettes > * {
     justify-content: center;
-    padding-inline: 6px;
+    gap: 4px;
+    padding: 1px 4px;
     font-size: 13px;
     text-align: center;
+  }
+
+  /* Récompenses du mois : le nom passe sur deux lignes */
+  .fms-statut .fms-plume:is(.--or, .--argent, .--bronze) {
+    line-height: 1.25;
+    white-space: normal;
   }
 
   tr > .main-link,
