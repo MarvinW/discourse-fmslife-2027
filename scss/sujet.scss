@@ -427,3 +427,16 @@ body.signup-page .signup-body p {
     }
   }
 }
+
+/* Textes trop pâles pour le mode Jour, repérés par lib/couleurs.js. Même teinte, plus foncée ;
+   le blanc et le gris prennent la couleur normale du texte.
+   « :not(#…) » ne vise rien : il passe devant les couleurs que le pack impose en !important. */
+@container style(--scheme-type: light) {
+  .cooked .fms-pale:not(#fms-aucun) {
+    color: oklch(from var(--fms-encre) min(l, 0.53) c h) !important;
+  }
+
+  .cooked .fms-pale.--sans-teinte:not(#fms-aucun) {
+    color: var(--primary) !important;
+  }
+}
