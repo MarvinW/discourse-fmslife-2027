@@ -400,10 +400,6 @@ export default function presenterGuide(message, outils) {
   const blocs = [...message.querySelectorAll("[data-wrap]")];
   const essentiel = blocs.find((b) => b.dataset.wrap === "essentiel");
   const resume = essentiel ? lireEssentiel(essentiel) : [];
-  // Dans l'éditeur, il n'y a pas d'en-tête pour donner la couleur du club
-  if (CSS.supports("color", essentiel?.dataset.couleur ?? "")) {
-    message.style.setProperty("--fms-club", essentiel.dataset.couleur);
-  }
 
   const systeme = lireSysteme(suite);
 
@@ -433,13 +429,26 @@ export default function presenterGuide(message, outils) {
   }
 
   const groupes = [];
+  const effectif = [];
   suite.forEach((partie) => {
     const section = SECTIONS.find(([mots]) => mots.test(partie.cle))?.[1];
     partie.section = section;
     const tableau = partie.noeuds.find((n) => n.nodeType === 1 && lireJoueurs(n));
     if (tableau) {
+      const tous = lireJoueurs(tableau);
+      effectif.push(...tous);
+      if (tous.some(({ groupes: rangs }) => rangs.length)) {
+        // Un joueur sans groupe n'est dans aucun onglet, mais sa fiche sert sur le terrain
+        ["cles", "pretes", "jeunes"].forEach((rang) => {
+          const choisis = tous.filter(({ groupes: rangs }) => rangs.includes(rang));
+          if (choisis.length) {
+            groupes.push({ nom: t(rang), joueurs: choisis, partie, tableau });
+          }
+        });
+        return;
+      }
       const nom = { jeunestalents: "jeunes", joueurscles: "cles", joueurspretes: "pretes" }[partie.cle];
-      groupes.push({ nom: nom ? t(nom) : sansCapitales(partie.titre.textContent), joueurs: lireJoueurs(tableau), partie, tableau });
+      groupes.push({ nom: nom ? t(nom) : sansCapitales(partie.titre.textContent), joueurs: tous, partie, tableau });
       return;
     }
     const traductions = ["infras", "tactique", "bilan", "challenge", "recommandations", "transfert"];
@@ -456,9 +465,8 @@ export default function presenterGuide(message, outils) {
     }
   });
 
-  const joueurs = groupes.flatMap((g) => g.joueurs);
   const vedettes = suite.filter(
-    (partie) => ["joueur", "jeune", "transfert"].includes(partie.section) && presenterVedette(partie, joueurs, resume)
+    (partie) => ["joueur", "jeune", "transfert"].includes(partie.section) && presenterVedette(partie, effectif, resume)
   );
   const transfert = suite.find(({ section }) => section === "transfert");
   if (transfert) {
@@ -506,7 +514,7 @@ export default function presenterGuide(message, outils) {
       message.prepend(bloc);
     } else if (bloc.dataset.wrap === "tactique") {
       const portraits = vedettes.filter(({ nom }) => nom).map(({ nom, portrait }) => ({ nom, image: portrait }));
-      presenterTactique(bloc, joueurs, portraits);
+      presenterTactique(bloc, effectif, portraits);
     } else if (bloc.dataset.wrap === "bilan") {
       presenterBilan(bloc);
     }

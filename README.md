@@ -86,10 +86,11 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 [/wrap]
 ```
 
-- `couleur` : sans elle, la couleur vient de l'image du haut. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
+- `couleur` : la couleur du club, pour l'en-tête seulement ; sans elle, elle vient de l'image du haut. Le reste du guide suit la couleur d'accentuation du lecteur. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
 - Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Une vraie photo, large ou haute, placée dans `[floatl]` remplit presque la moitié de la carte ; « gauche » ou « droite » dans son nom (`![photo droite|…]`) indique où se trouve le joueur.
 - « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.
 - « Blessé : » et « Recrue : », facultatifs : poste et nom, puis le texte et le retour séparés par « | ». Un blessé du onze porte une croix ; un autre est cité dans la fiche de celui qui joue à son poste. La recrue prend la place du blessé, sinon du poste à renforcer. Toucher un joueur ouvre sa fiche, remplie avec les tableaux et les portraits du guide.
+- Effectif en un seul tableau, facultatif : ajouter une colonne « Groupe » avec C (joueur clé), P (prêté) ou J (jeune talent) ; « C, J » pour deux onglets. Un joueur sans lettre n'apparaît dans aucun onglet, mais sa fiche sert sur le terrain. Les trois tableaux séparés marchent toujours.
 - Photo d'en-tête : une image nommée « entete », `![entete|1600x1000](…)`, sous la bannière. La bannière reste l'image du sujet dans les listes.
 - Recommandations : une liste numérotée (`1. Le conseil : le détail`) devient des cartes.
 - En bas de page : jusqu'à quatre autres sujets de la même sous-catégorie, les derniers actifs, avec leur vignette.

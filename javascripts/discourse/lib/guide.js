@@ -107,6 +107,15 @@ const joliMontant = (texte) =>
     .replace(/(\d)\s*([mk])\s*€/gi, (_, chiffre, unite) => `${chiffre} ${unite.toUpperCase()}€`)
     .replace(/(\d) ([MK]€) - (.*\2)$/, "$1 - $3");
 
+// Un seul tableau pour tout l'effectif : la colonne « Groupe » range chaque joueur.
+// C, P ou J, ou les mots entiers ; « C, J » range un jeune dans les deux onglets.
+const GROUPES = { cles: /^(c|cles?)$/, pretes: /^(p|pretes?)$/, jeunes: /^(j|jeunes?)$/ };
+
+const lireGroupes = (texte) => {
+  const mots = texte.split(/[\s,;/+&]+/).map(cle);
+  return Object.keys(GROUPES).filter((nom) => mots.some((mot) => GROUPES[nom].test(mot)));
+};
+
 // Les joueurs d'un tableau, ou null si ce n'est pas un tableau de joueurs
 export function lireJoueurs(element) {
   const [entete, ...lignes] = lireTableau(element);
@@ -131,6 +140,7 @@ export function lireJoueurs(element) {
         valeurTri: montant(lire("valeur")),
         salaire: joliMontant(lire("salaire")),
         salaireTri: montant(lire("salaire")),
+        groupes: lireGroupes(lire("groupe")),
         contrat: Number(lire("fdc").match(/\d{4}/)?.[0]) || 0,
       };
     })

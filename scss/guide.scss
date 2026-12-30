@@ -1,15 +1,33 @@
-/* Team Guides (lib/guide-page.js). --fms-club : la couleur du club, lue dans l'image du guide ou
-   écrite par l'auteur. Les autres teintes en découlent, pour rester lisibles de nuit comme de jour. */
+/* Team Guides (lib/guide-page.js). La couleur du club (--fms-club, lue dans l'image du guide ou
+   écrite par l'auteur) ne sert que dans l'en-tête ; tout le reste suit la couleur d'accentuation. */
 body.fms-page-guide,
 .fms-guide {
   --n-club: var(--fms-club, var(--tertiary));
-  --n-club-texte: light-dark(
-    oklch(from var(--n-club) min(l, 0.48) c h),
-    oklch(from var(--n-club) max(l, 0.76) min(c, 0.15) h)
+  --n-accent: var(--tertiary);
+  --n-accent-texte: light-dark(
+    oklch(from var(--n-accent) min(l, 0.48) c h),
+    oklch(from var(--n-accent) max(l, 0.66) c h)
   );
   --n-pelouse: light-dark(#2c6b52, #1b3029);
   --n-craie: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.22));
   --n-alerte: #ffb35c;
+}
+
+/* L'habillage de la catégorie (rouge FM26, saumon FM24…) est posé sur body et passait devant le
+   choix du lecteur : sur un guide, ces couleurs reviennent à celles de la page. */
+body.fms-page-guide {
+  --tertiary: inherit;
+  --tertiary-med-or-tertiary: inherit;
+  --topic-timeline-handle-color: inherit;
+  --topic-timeline-border-color: inherit;
+  --d-link-color: inherit;
+  --d-hover: inherit;
+  --d-selected: inherit;
+  --d-input-focused-color: inherit;
+  --d-nav-color--active: inherit;
+  --d-nav-border-color--active: inherit;
+  --d-nav-color--hover: inherit;
+  --d-unread-notification-background: inherit;
 }
 
 /* En-tête : toujours sombre, dans la couleur du club */
@@ -361,7 +379,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   button[aria-current] {
-    border-color: var(--n-club-texte);
+    border-color: var(--n-accent-texte);
     color: var(--primary);
     font-weight: 600;
   }
@@ -630,7 +648,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     display: block;
     height: 100%;
     border-radius: 5px;
-    background: var(--n-club-texte);
+    background: var(--n-accent-texte);
   }
 }
 
@@ -710,7 +728,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   position: relative;
   overflow: hidden;
   min-height: 330px;
-  background: oklch(from var(--n-club) 0.86 min(c, 0.05) h);
+  background: oklch(from var(--n-accent) 0.86 min(c, 0.05) h);
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
 
   .fms-guide & img {
@@ -780,6 +798,19 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
+/* Le deuxième joueur a sa photo à droite ; quand la place manque, elle repasse au-dessus du texte */
+.fms-guide .fms-vedette + .fms-vedette:is(.--photo, .--face) {
+  flex-wrap: wrap-reverse;
+
+  .fms-vedette__photo {
+    order: 2;
+  }
+}
+
+.fms-guide .fms-vedette + .fms-vedette.--face .fms-vedette__photo {
+  padding: 28px 30px 28px 20px;
+}
+
 .fms-guide .fms-vedette__texte {
   align-self: center;
   min-width: 0;
@@ -814,7 +845,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   .fms-vedette__role {
     margin-top: 3px;
-    color: var(--n-club-texte);
+    color: var(--n-accent-texte);
     font-size: 15px;
     font-weight: 600;
   }
@@ -886,7 +917,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     margin: auto;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: oklch(from var(--n-club) min(l, 0.52) c h);
+    background: oklch(from var(--n-accent) min(l, 0.52) c h);
     font-size: 13px;
     font-style: normal;
     font-weight: 700;
@@ -1040,7 +1071,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 .fms-guide .fms-pion-fiche__lien {
   margin-top: 8px;
   padding: 6px 0;
-  color: var(--n-club-texte);
+  color: var(--n-accent-texte);
   font-weight: 600;
   text-align: left;
 
@@ -1148,7 +1179,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 }
 
 .fms-guide button.fms-pion-blesse:hover b {
-  color: var(--n-club-texte);
+  color: var(--n-accent-texte);
 }
 
 /* Conseils numérotés */
@@ -1174,7 +1205,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   li::before {
     content: counter(conseil);
-    color: var(--n-club-texte);
+    color: var(--n-accent-texte);
     font-size: 32px;
     font-weight: 700;
     line-height: 1;
@@ -1249,7 +1280,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   small {
-    color: var(--n-club-texte);
+    color: var(--n-accent-texte);
     font-size: 13px;
     font-weight: 600;
   }
@@ -1394,7 +1425,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
 /* Challenge : la couleur de son visuel (--fms-defi, lue dans l'image) */
 .fms-guide .fms-defi {
-  --n-defi: var(--fms-defi, var(--n-club));
+  --n-defi: var(--fms-defi, var(--n-accent));
 
   display: grid;
   grid-template-columns: 230px 1fr;
@@ -1402,7 +1433,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   align-items: center;
   padding: 32px;
   border-radius: 22px;
-  background: oklch(from var(--n-club) 0.22 min(c, 0.07) h);
+  background: oklch(from var(--n-accent) 0.22 min(c, 0.07) h);
   color: #fff;
 
   img {
@@ -1567,7 +1598,8 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     min-height: 280px;
   }
 
-  .fms-guide .fms-vedette.--face {
+  .fms-guide .fms-vedette.--face,
+  .fms-guide .fms-vedette + .fms-vedette.--face {
     .fms-vedette__photo {
       padding: 20px 20px 0;
     }
