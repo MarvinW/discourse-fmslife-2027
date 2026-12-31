@@ -382,6 +382,13 @@ accueil_une:
   description:
     fr: "Accueil : catégorie du récit mis en avant quand aucun n'est choisi (le plus récemment actif)."
     en: "Home: category of the featured story when none is chosen (most recently active)."
+accueil_redaction:
+  type: list
+  list_type: simple
+  default: ""
+  description:
+    fr: "Accueil : « Le choix de la rédaction », sous le récit à la une. Colle les liens de tes articles, un par ligne : les trois premiers sont affichés, dans cet ordre, et ne sont pas répétés plus bas. Vide : la ligne n'apparaît pas."
+    en: "Home: “Editors' picks”, below the main story. Paste topic links, one per entry: the first three are shown, in this order, and are not repeated further down. Empty: the row is hidden."
 accueil_vitrine:
   type: string
   default: "/c/fm27/172"

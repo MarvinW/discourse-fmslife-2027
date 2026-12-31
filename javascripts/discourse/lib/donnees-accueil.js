@@ -3,6 +3,8 @@ import { ajax } from "discourse/lib/ajax";
 import { number } from "discourse/lib/formatter";
 import Category from "discourse/models/category";
 import { i18n } from "discourse-i18n";
+import lireBalise from "./balises";
+import lireEtiquettesTags from "./etiquettes-tags";
 import { categorieDe, estRecit } from "./liens";
 import lirePlume from "./plume";
 import lireSaison from "./saison";
@@ -43,6 +45,22 @@ function carte(topic, auteurs) {
   };
 }
 
+// Une seule étiquette par article choisi : sa plume, sa série, puis le mot de son titre ou de ses
+// tags (« Guide », « Tactic »…). La version du jeu ne sert qu'à défaut d'un autre mot.
+function etiquette(topic, { plume, serie }) {
+  if (plume) {
+    return plume;
+  }
+  const ecrites = [...topic.title.matchAll(/:([\w+-]+):/g)].map(([, code]) => lireBalise(code)).filter(Boolean);
+  const lues = ecrites.length ? ecrites : lireEtiquettesTags(topic);
+  const balise = serie ?? lues.find(({ version }) => !version) ?? lues[0];
+  return balise && {
+    classe: "fms-balise",
+    texte: balise.texte,
+    style: trustHTML(`--fms-balise:${balise.couleur}`),
+  };
+}
+
 // Une rubrique indisponible n'empêche pas les autres de s'afficher
 async function lire(url, data) {
   if (!categorieDe(url)) {
@@ -64,11 +82,19 @@ const ouvert = (topic) => !topic.pinned && !topic.closed;
 const illustre = (topic) => !!topic.image_url;
 const adresses = (reglage) => (reglage ?? "").split("|").filter(Boolean);
 
+// « Le choix de la rédaction » : trois articles au plus, qui ne sont pas répétés plus bas
+export function numerosRedaction() {
+  const numeros = adresses(settings.accueil_redaction).map(numeroSujet).filter(Boolean).map(Number);
+  return [...new Set(numeros)].slice(0, 3);
+}
+
+const libre = (topic) => !numerosRedaction().includes(topic.id);
+
 // Les plus récemment actifs d'une catégorie, sous-catégories comprises
 async function sujets(url, combien, avecImage = false) {
   const { topics, auteurs } = await lire(url);
   return topics
-    .filter((topic) => ouvert(topic) && (!avecImage || illustre(topic)))
+    .filter((topic) => ouvert(topic) && libre(topic) && (!avecImage || illustre(topic)))
     .slice(0, combien)
     .map((topic) => carte(topic, auteurs));
 }
@@ -77,7 +103,9 @@ async function sujets(url, combien, avecImage = false) {
 // Quand la catégorie tient sur une page, ses sous-catégories sont déjà dedans : rien d'autre à charger.
 async function vitrineEtSuite() {
   const mere = await lire(settings.accueil_vitrine);
-  const choisis = mere.topics.filter((topic) => ouvert(topic) && illustre(topic)).slice(0, 3);
+  const choisis = mere.topics
+    .filter((topic) => ouvert(topic) && libre(topic) && illustre(topic))
+    .slice(0, 3);
   const vus = new Set(choisis.map(({ id }) => id));
   const listes = await Promise.all(
     adresses(settings.accueil_sous_categories).map(async (url) => {
@@ -88,7 +116,7 @@ async function vitrineEtSuite() {
       const incluse = mere.complet && url.startsWith(settings.accueil_vitrine.replace(/\d+\/?$/, ""));
       const { topics, auteurs } = incluse ? mere : await lire(url);
       const libres = topics.filter(
-        (topic) => topic.category_id === categorie.id && !topic.closed && !vus.has(topic.id)
+        (topic) => topic.category_id === categorie.id && !topic.closed && libre(topic) && !vus.has(topic.id)
       );
       // Rien d'autre qu'un mode d'emploi épinglé : il invite à écrire le premier sujet
       const actifs = libres.filter(ouvert);
@@ -111,7 +139,7 @@ async function selection(reglage, combien) {
   const parts = await Promise.all(
     urls.map(async (url) => {
       const { topics, auteurs } = await lire(url);
-      const illustres = topics.filter(illustre);
+      const illustres = topics.filter((topic) => illustre(topic) && libre(topic));
       const neuf = (topic) => Date.now() - new Date(topic.created_at) < 14 * JOUR;
       const anciens = illustres.filter((topic) => !neuf(topic));
       const debut = (Math.floor(Date.now() / JOUR) * part) % Math.max(anciens.length, 1);
@@ -131,34 +159,45 @@ async function selection(reglage, combien) {
 // Les « j'aime » comptent moins avec les années, pour ne pas ressortir un guide de FM19.
 async function guides(combien) {
   const numeros = adresses(settings.accueil_progresser_choisis).map(numeroSujet).filter(Boolean);
-  const [choisis, ...listes] = await Promise.all([
+  const [trouves, ...listes] = await Promise.all([
     parNumeros(numeros),
     ...adresses(settings.accueil_progresser).map((url) => lire(url, { order: "op_likes" })),
   ]);
   const note = (topic) =>
     (topic.op_like_count ?? topic.like_count ?? 0) /
     (1 + (Date.now() - new Date(topic.created_at)) / (365 * JOUR));
-  const vus = new Set(choisis.map(({ id }) => id));
+  const choisis = trouves.filter(({ topic }) => illustre(topic) && libre(topic));
+  const vus = new Set(choisis.map(({ topic }) => topic.id));
   const aimes = listes
     .flatMap(({ topics, auteurs }) => topics.map((topic) => ({ topic, auteurs })))
-    .filter(({ topic }) => illustre(topic) && !topic.closed && !vus.has(topic.id))
-    .sort((a, b) => note(b.topic) - note(a.topic))
+    .filter(({ topic }) => illustre(topic) && !topic.closed && libre(topic) && !vus.has(topic.id))
+    .sort((a, b) => note(b.topic) - note(a.topic));
+  return [...choisis, ...aimes]
+    .slice(0, combien)
     .map(({ topic, auteurs }) => carte(topic, auteurs));
-  return [...choisis, ...aimes].slice(0, combien);
 }
 
+async function redaction() {
+  return (await parNumeros(numerosRedaction())).map(({ topic, auteurs }) => {
+    const sujet = carte(topic, auteurs);
+    return { ...sujet, etiquette: etiquette(topic, sujet) };
+  });
+}
+
+// Dans l'ordre demandé. Un sujet que le lecteur n'a pas le droit de voir n'est pas renvoyé par le forum.
 async function parNumeros(numeros) {
   if (!numeros.length) {
     return [];
   }
   try {
-    const { topic_list: liste } = await ajax("/latest.json", {
+    const { topic_list: liste, users } = await ajax("/latest.json", {
       data: { topic_ids: numeros.join(",") },
     });
+    const auteurs = new Map((users ?? []).map((user) => [user.id, user]));
     return numeros
       .map((numero) => liste.topics.find(({ id }) => id === Number(numero)))
-      .filter((topic) => topic?.image_url)
-      .map((topic) => carte(topic, new Map()));
+      .filter(Boolean)
+      .map((topic) => ({ topic, auteurs }));
   } catch {
     return [];
   }
@@ -233,14 +272,16 @@ async function chiffres() {
 }
 
 async function charger() {
-  const [stats, une, { vitrine, listes }, recits, progresser] = await Promise.all([
+  const [stats, une, choix, { vitrine, listes }, recits, progresser] = await Promise.all([
     chiffres(),
     recitALaUne(),
+    redaction(),
     vitrineEtSuite(),
     sujets(settings.accueil_recits, 5),
     guides(4),
   ]);
-  return { stats, une, vitrine, listes, recits, progresser };
+  const choisis = choix.filter(({ id }) => id !== une?.id);
+  return { stats, une, choisis, vitrine, listes, recits, progresser };
 }
 
 async function chargerSuite() {

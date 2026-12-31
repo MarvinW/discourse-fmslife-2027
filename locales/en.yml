@@ -92,6 +92,8 @@ en:
       one: "%{count} post"
       other: "%{count} posts"
     vues_compte: "%{nombre} views"
+    redaction: "Editors' picks"
+    par: "by %{nom}"
     acces: "Shortcuts"
     vitrine: "Happening now in %{nom}"
     vitrine_tout: "All %{nom}"

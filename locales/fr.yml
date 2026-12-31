@@ -92,6 +92,8 @@ fr:
       one: "%{count} message"
       other: "%{count} messages"
     vues_compte: "%{nombre} vues"
+    redaction: "Le choix de la rédaction"
+    par: "par %{nom}"
     acces: "Accès rapides"
     vitrine: "En ce moment sur %{nom}"
     vitrine_tout: "Tout %{nom}"

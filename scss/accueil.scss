@@ -156,6 +156,69 @@ body.fms-page-accueil #whos-online {
   }
 }
 
+/* Le choix de la rédaction : des cartes basses, pour ne pas concurrencer les grandes vignettes */
+.fms-choisis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 12px;
+}
+
+.fms-choisi {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 124px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--n-carte);
+
+  &:not(.--attente):hover {
+    background: var(--n-carte-haute);
+  }
+
+  img {
+    flex: none;
+    width: 136px;
+    aspect-ratio: 17 / 10;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 760px) {
+  .fms-choisis {
+    gap: 8px;
+  }
+
+  .fms-choisi {
+    gap: 14px;
+    min-height: 100px;
+    padding: 10px;
+
+    img {
+      width: 116px;
+    }
+  }
+}
+
 .fms-portes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

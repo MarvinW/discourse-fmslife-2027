@@ -7,7 +7,7 @@ import bodyClass from "discourse/helpers/body-class";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
-import donneesAccueil, { suiteAccueil } from "../lib/donnees-accueil";
+import donneesAccueil, { numerosRedaction, suiteAccueil } from "../lib/donnees-accueil";
 import { mesurerImage } from "../lib/images-pales";
 import { categorieDe } from "../lib/liens";
 
@@ -39,6 +39,11 @@ export default class FmsAccueil extends Component {
     if (!this.isDestroying && !this.isDestroyed) {
       this.suite = suite;
     }
+  }
+
+  // Pendant le chargement, la place des articles choisis est gardée : la page ne saute pas
+  get redaction() {
+    return this.donnees?.choisis ?? numerosRedaction().map((id) => ({ id, attente: true }));
   }
 
   get portes() {
@@ -129,6 +134,28 @@ export default class FmsAccueil extends Component {
           <span class="fms-une --attente"></span>
         {{/if}}
       </section>
+
+      {{#if this.redaction.length}}
+        <section>
+          <div class="fms-section"><h2>{{i18n (themePrefix "accueil.redaction")}}</h2></div>
+          <div class="fms-choisis">
+            {{#each this.redaction as |sujet|}}
+              {{#if sujet.attente}}
+                <span class="fms-choisi --attente"></span>
+              {{else}}
+                <a class="fms-choisi" href={{sujet.url}} style={{couleur sujet.categorie}}>
+                  {{#if sujet.image}}<img src={{sujet.image}} alt="" {{on "load" mesurerImage}} />{{/if}}
+                  <span>
+                    {{#if sujet.etiquette}}<span class={{sujet.etiquette.classe}} style={{sujet.etiquette.style}}><span>{{sujet.etiquette.texte}}</span></span>{{else}}<span class="fms-genre"><i class="fms-marque" aria-hidden="true"></i>{{sujet.categorie.name}}</span>{{/if}}
+                    <h3>{{sujet.titre}}</h3>
+                    {{#if sujet.auteur}}<span class="fms-doux">{{i18n (themePrefix "accueil.par") nom=sujet.auteur.username}}</span>{{/if}}
+                  </span>
+                </a>
+              {{/if}}
+            {{/each}}
+          </div>
+        </section>
+      {{/if}}
 
       <nav class="fms-portes" aria-label={{i18n (themePrefix "accueil.acces")}}>
         {{#each this.portes as |porte|}}
