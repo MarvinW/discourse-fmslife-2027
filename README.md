@@ -86,6 +86,7 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 [/wrap]
 ```
 
+- Introduction : un premier paragraphe qui commence par « Bonjour », « Salut », « Bienvenue »… s'affiche avant le titre « Le club ». Pour une introduction plus longue, écrire soi-même `# Le club` dans le message : tout ce qui précède est l'introduction.
 - `couleur` : la couleur du club, pour l'en-tête et tout le guide (éclaircie en mode Nuit, foncée en mode Jour). Sans elle, l'en-tête prend la couleur de l'image du haut et le reste du guide suit la couleur d'accentuation du lecteur. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
 - Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Une vraie photo, large ou haute, placée dans `[floatl]` remplit presque la moitié de la carte ; « gauche » ou « droite » dans son nom (`![photo droite|…]`) indique où se trouve le joueur.
 - « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.

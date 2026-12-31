@@ -420,10 +420,18 @@ export default function presenterGuide(message, outils) {
   intro.noeuds
     .find((n) => n.nodeType === 1 && n.matches("blockquote") && cle(n.textContent).startsWith("objectif"))
     ?.remove();
-  const fiche = presenterFiche(message, intro.noeuds);
-  const premier = [...message.children].find(
+  // L'auteur peut écrire lui-même le titre « Le club » : ce qui précède est son introduction
+  const club = /^(le|presentationdu)?club$/.test(suite[0]?.cle) ? suite[0] : null;
+  const fiche = presenterFiche(message, [...intro.noeuds, ...(club?.noeuds ?? [])]);
+  const debut = [...message.children].filter(
     (n) => !n.matches(".fms-guide-banniere, [data-wrap='essentiel'], br") && !estVide(n)
   );
+  // Sinon, le mot d'accueil (« Bonjour à tous… ») passe devant ce titre
+  const accueil = club
+    ? debut.slice(0, Math.max(debut.indexOf(club.titre), 0))
+    : debut.slice(0, debut[0]?.matches("p") && /^(bonjour|bonsoir|salut|hello|coucou|bienvenue)/.test(cle(debut[0].textContent)) ? 1 : 0);
+  accueil.forEach((n) => n.classList.add("fms-guide-intro"));
+  const premier = debut[accueil.length];
   if (premier && !premier.matches("h1")) {
     premier.before(nouveauTitre(t("club"), "club"));
   }

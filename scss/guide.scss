@@ -246,6 +246,20 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     margin-top: 32px;
   }
 
+  /* Le mot d'accueil de l'auteur, avant « Le club » */
+  > p.fms-guide-intro {
+    margin: 0 0 14px;
+    font-size: 1.1em;
+  }
+
+  > :not(.fms-guide-intro) + p.fms-guide-intro {
+    margin-top: 28px;
+  }
+
+  > .fms-guide-intro + .fms-guide-titre {
+    margin-top: 36px;
+  }
+
   .fms-chapo {
     margin: -8px 0 20px;
     color: var(--n-doux);
