@@ -90,6 +90,8 @@ body.fms-recit {
       position: absolute;
       top: auto;
       width: auto;
+      /* Discourse l'étire sur tout le message : invisible, il recevait les clics du bord gauche */
+      height: auto;
       margin: 0;
     }
 

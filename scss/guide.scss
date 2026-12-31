@@ -1,8 +1,10 @@
-/* Team Guides (lib/guide-page.js). La couleur du club (--fms-club, lue dans l'image du guide ou
-   écrite par l'auteur) ne sert que dans l'en-tête ; tout le reste suit la couleur d'accentuation. */
+/* Team Guides (lib/guide-page.js). La couleur du club (--fms-club, lue dans l'image du guide, ou
+   --fms-teinte, écrite par l'auteur) habille l'en-tête. Le reste suit la couleur d'accentuation du
+   lecteur, sauf si l'auteur a écrit la sienne : elle vaut alors pour tout le guide. */
 body.fms-page-guide,
+body.fms-guide-couleur #main-outlet,
 .fms-guide {
-  --n-club: var(--fms-club, var(--tertiary));
+  --n-club: var(--fms-teinte, var(--fms-club, var(--tertiary)));
   --n-accent: var(--tertiary);
   --n-accent-texte: light-dark(
     oklch(from var(--n-accent) min(l, 0.48) c h),
@@ -28,6 +30,18 @@ body.fms-page-guide {
   --d-nav-border-color--active: inherit;
   --d-nav-color--hover: inherit;
   --d-unread-notification-background: inherit;
+}
+
+/* Mêmes nuances que l'accentuation (base.scss), tirées de la couleur de l'auteur.
+   Le menu, le logo et les boutons du site gardent celle du lecteur. */
+body.fms-guide-couleur #main-outlet {
+  --fms-accent: var(--fms-teinte);
+  --topic-timeline-handle-color: var(--tertiary);
+  --d-link-color: var(--tertiary);
+  --d-input-focused-color: var(--tertiary);
+  --d-nav-color--active: var(--tertiary);
+  --d-nav-border-color--active: var(--tertiary);
+  --d-nav-color--hover: var(--tertiary);
 }
 
 /* En-tête : toujours sombre, dans la couleur du club */
@@ -180,6 +194,8 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     position: absolute;
     top: auto;
     width: auto;
+    /* Discourse l'étire sur tout le message : invisible, il recevait les clics du bord gauche */
+    height: auto;
     margin: 0;
   }
 

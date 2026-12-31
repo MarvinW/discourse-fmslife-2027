@@ -1,5 +1,6 @@
 import Component from "@glimmer/component";
 import { on } from "@ember/modifier";
+import bodyClass from "discourse/helpers/body-class";
 import { i18n } from "discourse-i18n";
 import DUserLink from "discourse/ui-kit/d-user-link";
 import lireImage from "../lib/couleur-image";
@@ -43,7 +44,13 @@ export default class FmsGuideEntete extends Component {
       : "";
   }
 
-  // La couleur écrite par l'auteur, sinon celle de l'image
+  // La couleur écrite par l'auteur : pour l'en-tête et tout le guide (scss/guide.scss)
+  get teinte() {
+    const couleur = lireReglage(this.args.topic, "couleur")?.trim();
+    return couleur && CSS.supports("color", couleur) ? `:root { --fms-teinte: ${couleur}; }` : null;
+  }
+
+  // Sans elle, l'en-tête prend la couleur de l'image, et le reste celle du lecteur
   mesurer = ({ target }) => {
     // L'image peut finir de charger quand le lecteur a déjà quitté le guide
     if (!this.args.topic) {
@@ -53,15 +60,16 @@ export default class FmsGuideEntete extends Component {
     const cadrage = lireReglage(this.args.topic, "cadrage");
     // Une photo choisie pour l'en-tête est déjà cadrée par l'auteur
     target.classList.toggle("--gauche", !this.photo && (cadrage ? cadrage === "gauche" : !!aGauche));
-    const choisie = lireReglage(this.args.topic, "couleur");
-    const retenue = CSS.supports("color", choisie ?? "")
-      ? choisie
-      : couleur && `oklch(from ${couleur} l max(c, 0.13) h)`;
+    const retenue = couleur && `oklch(from ${couleur} l max(c, 0.13) h)`;
     // Sans couleur trouvée, celle du guide précédent s'en va
     document.documentElement.style.setProperty("--fms-club", retenue || "");
   };
 
   <template>
+    {{#if this.teinte}}
+      {{bodyClass "fms-guide-couleur"}}
+      <style>{{this.teinte}}</style>
+    {{/if}}
     {{#if this.image}}
       <div class="fms-guide-photo"><img src={{this.image.src}} srcset={{this.image.srcset}} alt="" {{on "load" this.mesurer}} /></div>
       <svg class="fms-guide-raies" viewBox="0 0 1057 430" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0h18L494 430h-18z" /><path class="--claire" d="M636 0h6L518 430h-6z" /></svg>

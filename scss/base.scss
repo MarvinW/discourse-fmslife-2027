@@ -85,7 +85,8 @@ html body[class*="category-"] {
 
 /* Couleur choisie par le visiteur (lib/accent.js) : assez claire la nuit, assez foncée le jour.
    Les teintes dérivées de Discourse suivent. Un habillage de récit, posé sur body, passe devant. */
-html:root.fms-accent {
+html:root.fms-accent,
+body.fms-guide-couleur #main-outlet {
   --tertiary: light-dark(
     oklch(from var(--fms-accent) min(l, 0.5) c h),
     oklch(from var(--fms-accent) max(l, 0.74) c h)

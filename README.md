@@ -86,7 +86,7 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 [/wrap]
 ```
 
-- `couleur` : la couleur du club, pour l'en-tête seulement ; sans elle, elle vient de l'image du haut. Le reste du guide suit la couleur d'accentuation du lecteur. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
+- `couleur` : la couleur du club, pour l'en-tête et tout le guide (éclaircie en mode Nuit, foncée en mode Jour). Sans elle, l'en-tête prend la couleur de l'image du haut et le reste du guide suit la couleur d'accentuation du lecteur. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
 - Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Une vraie photo, large ou haute, placée dans `[floatl]` remplit presque la moitié de la carte ; « gauche » ou « droite » dans son nom (`![photo droite|…]`) indique où se trouve le joueur.
 - « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.
 - « Blessé : » et « Recrue : », facultatifs : poste et nom, puis le texte et le retour séparés par « | ». Un blessé du onze porte une croix ; un autre est cité dans la fiche de celui qui joue à son poste. La recrue prend la place du blessé, sinon du poste à renforcer. Toucher un joueur ouvre sa fiche, remplie avec les tableaux et les portraits du guide.
