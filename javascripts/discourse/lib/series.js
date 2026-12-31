@@ -43,11 +43,11 @@ function couper(texte) {
   return reste ? { serie, reste: reste[0].toUpperCase() + reste.slice(1) } : null;
 }
 
-// Pour un titre brut : { titre, serie }
-export default function lireSerie(titre) {
+// Pour un titre brut : { titre, serie }. Les tags servent à reconnaître un Team Guide.
+export default function lireSerie(titre, tags) {
   const propre = titrePropre(titre);
   const coupe = couper(propre);
-  return { titre: coupe?.reste ?? propre, serie: coupe?.serie ?? (estGuide({ title: titre }) ? trouver("Team Guide") : undefined) };
+  return { titre: coupe?.reste ?? propre, serie: coupe?.serie ?? (estGuide({ title: titre, tags }) ? trouver("Team Guide") : undefined) };
 }
 
 // Pour un titre déjà affiché : le texte est raccourci sur place, sans retirer de morceau

@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { trustHTML } from "@ember/template";
 import { i18n } from "discourse-i18n";
 import { lireBalises } from "../lib/emblemes";
+import lireEtiquettesTags from "../lib/etiquettes-tags";
 import masquerDansTitre from "../lib/masquer";
 import { estGuide } from "../lib/guide";
 import lirePlume from "../lib/plume";
@@ -11,7 +12,8 @@ import lireSerie from "../lib/series";
 // Au plus trois étiquettes par sujet, pour garder des lignes régulières
 const MAXIMUM = 3;
 
-// Les étiquettes d'un sujet : plume et saison d'un récit, puis la série et les balises de son titre
+// Les étiquettes d'un sujet : plume et saison d'un récit, puis la série et les balises
+// de son titre, ou à défaut de ses tags
 export default class FmsSaison extends Component {
   get topic() {
     return this.args.topic ?? this.args.outletArgs?.topic;
@@ -28,9 +30,12 @@ export default class FmsSaison extends Component {
   get balises() {
     const { plume } = this;
     const place = MAXIMUM - (plume ? 1 : 0) - (this.texte ? 1 : 0);
-    const { serie } = lireSerie(this.topic?.title);
-    // « Team Guide » suffit : les émojis « Team » et « Guides » diraient la même chose
-    const balises = lireBalises(this.topic?.fancyTitle).filter(
+    const { serie } = lireSerie(this.topic?.title, this.topic?.tags);
+    const ecrites = lireBalises(this.topic?.fancyTitle);
+    // Les émojis du titre passent devant ; un récit garde seulement sa plume et sa saison
+    const lues = ecrites.length || plume ? ecrites : lireEtiquettesTags(this.topic);
+    // « Team Guide » suffit : « Team » et « Guides » diraient la même chose
+    const balises = lues.filter(
       ({ texte }) => !estGuide(this.topic) || !/^(team|guides?|world|tour)$/i.test(texte)
     );
     return [...(serie ? [serie] : []), ...balises]

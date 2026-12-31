@@ -5,6 +5,7 @@ import { vignette } from "./donnees-accueil";
 import { estGuide } from "./guide";
 import { creer } from "./guide-blocs";
 import lireSerie from "./series";
+import nomsTags from "./tags";
 
 // En bas d'un Team Guide : d'autres sujets de la même sous-catégorie
 
@@ -12,8 +13,8 @@ const COMBIEN = 4;
 const t = (nom, options) => i18n(themePrefix(`guide.${nom}`), options);
 
 // La version du jeu : l'émoji du titre (« :fm26: »), sinon l'étiquette du sujet
-function version({ title, tags }) {
-  const noms = [title.match(/:(fm\d\d):/)?.[1], ...(tags ?? []).map((tag) => tag.name ?? tag)];
+function version(topic) {
+  const noms = [topic.title.match(/:(fm\d\d):/)?.[1], ...nomsTags(topic)];
   return noms.find((nom) => /^fm\d\d$/.test(nom ?? ""))?.toUpperCase();
 }
 
@@ -37,7 +38,7 @@ function carte(topic) {
     "",
     image ? Object.assign(creer("img"), { src: image, alt: "", loading: "lazy" }) : null,
     famille ? creer("small", "", famille) : null,
-    creer("b", "", lireSerie(topic.title).titre),
+    creer("b", "", lireSerie(topic.title, topic.tags).titre),
     creer("span", "", new Date(topic.created_at).toLocaleDateString(document.documentElement.lang || "fr", { month: "long", year: "numeric" }))
   );
   lien.href = `/t/${topic.slug}/${topic.id}`;

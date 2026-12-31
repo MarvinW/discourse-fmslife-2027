@@ -3,6 +3,7 @@
 // Tout se règle dans les réglages « plumes », « tag_plume_or », « tag_plume_argent », « tag_plume_bronze ».
 import Category from "discourse/models/category";
 import { i18n } from "discourse-i18n";
+import nomsTags from "./tags";
 
 const RECOMPENSES = ["or", "argent", "bronze"];
 
@@ -17,8 +18,7 @@ function statut(topic) {
   if (!plume || presentation?.endsWith(`/${topic.id}`)) {
     return null;
   }
-  // Selon les écrans, Discourse donne le nom du tag ou un objet
-  const tags = (topic.tags ?? []).map((tag) => (tag.name ?? tag).toLowerCase());
+  const tags = nomsTags(topic);
   return (
     RECOMPENSES.find((cle) => tagDe(cle) && tags.includes(tagDe(cle))) ?? plume.statut
   );

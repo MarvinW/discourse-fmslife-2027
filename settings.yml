@@ -196,6 +196,78 @@ series:
   description:
     fr: "Séries d'articles : au début d'un titre (« Discover Wonder - Endrick »), le nom devient une étiquette et le titre garde le reste. Les petites différences d'écriture (accents, pluriels, espaces) sont acceptées. Les titres enregistrés ne changent pas."
     en: "Article series: at the start of a title (“Discover Wonder - Endrick”), the name becomes a label and the title keeps the rest. Small spelling differences are accepted. Stored titles are not changed."
+etiquettes_tags:
+  type: objects
+  default:
+    - tag: challenge
+      emoji: challenge
+    - tag: giveaway
+      emoji: giveaway
+    - tag: update
+      emoji: update
+    - tag: updates
+      emoji: update
+    - tag: feature
+      emoji: feature
+    - tag: features
+      emoji: feature
+    - tag: news
+      emoji: news
+    - tag: interview
+      emoji: itw
+    - tag: tactics
+      emoji: tactic
+    - tag: tactiques
+      emoji: tactic
+    - tag: guides
+      emoji: guide
+    - tag: guide
+      emoji: guide
+    - tag: tuto
+      emoji: tuto
+    - tag: article
+      emoji: article_fm
+    - tag: skin
+      emoji: skins
+    - tag: logopack
+      emoji: logos
+    - tag: logos
+      emoji: logos
+    - tag: facepacks
+      emoji: faces
+    - tag: faces
+      emoji: faces
+    - tag: kitpack
+      emoji: kitpack
+    - tag: kits
+      emoji: kits
+    - tag: shortlist
+      emoji: shortlist
+    - tag: support
+      emoji: support
+    - tag: aide
+      emoji: aide
+    - tag: concours
+      emoji: concours
+    - tag: jeux
+      emoji: jeux
+    - tag: gallery
+      emoji: gallery
+    - tag: commu
+      emoji: commu
+  schema:
+    name: "étiquette"
+    identifier: tag
+    properties:
+      tag:
+        type: string
+        required: true
+      emoji:
+        type: string
+        required: true
+  description:
+    fr: "Quand un titre n'a pas d'émoji d'étiquette, ses étiquettes viennent de ses tags. À gauche le tag du sujet, à droite l'émoji d'avant (« challenge », « tactic », « giveaway »…), sans les deux-points. La version du jeu (tag « fm27 ») est ajoutée toute seule, et donne sa couleur. L'ordre de la liste est celui de l'affichage, trois étiquettes au plus. Les récits ne sont pas concernés."
+    en: "When a title has no label emoji, its labels come from its tags. Tag of the topic, then the former emoji name without colons. The game version (tag “fm27”) is added by itself and gives its colour. List order is display order, three labels at most. Stories are not affected."
 categorie_recits:
   type: integer
   default: 25

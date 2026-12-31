@@ -65,7 +65,7 @@ const BALISES = new Map(
   )
 );
 
-export default function lireBalise(nom) {
+function lireBalise(nom) {
   const cle = nom.toLowerCase();
   if (BALISES.has(cle)) {
     return BALISES.get(cle);
@@ -85,6 +85,19 @@ export default function lireBalise(nom) {
     };
   }
   return RUBRIQUES[suite] ? { texte: RUBRIQUES[suite], couleur } : null;
+}
+
+export default lireBalise;
+
+// « challenge » d'un sujet FM27 : le même violet que « :fm27_challenge: ». Sans version, le mot seul.
+export function baliseDeVersion(nom, version) {
+  const cle = nom.toLowerCase();
+  if (!RUBRIQUES[cle]) {
+    return lireBalise(cle);
+  }
+  return version
+    ? lireBalise(`${version}_${cle}`)
+    : lireBalise(cle) ?? { texte: RUBRIQUES[cle], couleur: COULEURS.bleu };
 }
 
 // Toutes les étiquettes connues : les mots, puis celles des deux dernières versions du jeu

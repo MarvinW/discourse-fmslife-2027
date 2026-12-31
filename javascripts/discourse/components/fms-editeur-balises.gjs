@@ -10,6 +10,7 @@ import { emojiUnescape } from "discourse/lib/text";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 import lireBalise from "../lib/balises";
+import lireEtiquettesTags from "../lib/etiquettes-tags";
 import { estRecit } from "../lib/liens";
 import { chercherBalises, chercherEmblemes, decrireEmbleme } from "../lib/recherche-emojis";
 import lireSaison from "../lib/saison";
@@ -151,17 +152,19 @@ export default class FmsEditeurBalises extends Component {
 
   get apercu() {
     const { texte } = decouper(this.titre);
-    if (this.site.mobileView || !this.codes.length) {
+    const tags = get(this.cible, "tags") ?? [];
+    const parTags = !this.recit && texte && lireEtiquettesTags({ tags }).length;
+    if (this.site.mobileView || !(this.codes.length || parTags)) {
       return null;
     }
-    const { titre, serie } = lireSerie(texte);
+    const { titre, serie } = lireSerie(texte, tags);
     return {
       texte: trustHTML(emojiUnescape(echapper(serie ? titre : texte)) ?? ""),
       topic: {
         title: this.titre,
         fancyTitle: emojiUnescape(echapper(this.titre)),
         category_id: this.categorie?.id,
-        tags: get(this.cible, "tags") ?? [],
+        tags,
       },
     };
   }

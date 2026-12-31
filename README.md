@@ -11,6 +11,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Page d'un sujet** : la première image se fond dans l'en-tête si elle est assez grande (600 px) et plus large que haute ; sinon la couleur de la catégorie reste seule
 - **Récits** (catégorie `categorie_recits`) : colonne de lecture, auteur, bouton Suivre (surveille le sujet), chapitres, mode lecture
 - **Toutes les catégories** : en haut les catégories de `categories_une` avec leur image de fond, puis le bandeau des anciens FM (`categories_archives`), une carte par thème (`rubriques`), et en bas celles de `categories_bas`. Une catégorie oubliée s'ajoute après les thèmes
+- **Étiquettes tirées des tags** (réglage `etiquettes_tags`, `lib/etiquettes-tags.js`) : un titre sans émoji prend les étiquettes de ses tags, avec les mêmes mots et couleurs (`fm27` + `challenge` = [FM27] [Challenge]). Les émojis encore présents dans un titre passent devant ; les récits ne changent pas
 - **Séries d'articles** (réglage `series`, `lib/series.js`) : « Discover Wonder - Endrick » s'affiche « Endrick » avec l'étiquette « Discover Wonder », dans les listes, l'accueil et la page du sujet. Les titres enregistrés ne changent pas
 - **Grilles d'images** : mêmes textes que l'accueil, étiquettes sur leur ligne sous l'auteur
 - **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
@@ -60,7 +61,7 @@ Il utilise le filtre par auteur de Discourse, puis masque les courtes réponses 
 
 Un sujet dont le titre commence par « Team Guide - » et dont le premier message suit la trame du forum est remis en page tout seul, anciens guides compris : en-tête aux couleurs du club, fiche, sommaire, infrastructures, joueurs en onglets triables, portraits, challenge. Une partie qui n'a pas la forme attendue reste telle quelle.
 
-Les émojis `:fm27_team: :fm27_guides:` suffisent, sans les mots dans le titre. L'ancien nom « World Tour - » est reconnu aussi, et porte l'étiquette « Team Guide ». Sans bloc `essentiel`, un court résumé (système, joueurs à suivre, challenge, budget) est tiré du guide quand au moins trois de ces informations y sont lisibles.
+Le tag `teamguides` suffit, ou les émojis `:fm27_team: :fm27_guides:`, sans les mots dans le titre. L'ancien nom « World Tour - » est reconnu aussi, et porte l'étiquette « Team Guide ». Sans bloc `essentiel`, un court résumé (système, joueurs à suivre, challenge, budget) est tiré du guide quand au moins trois de ces informations y sont lisibles.
 
 Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 

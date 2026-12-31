@@ -1,4 +1,5 @@
 import drapeauDe from "./nations";
+import nomsTags from "./tags";
 import titrePropre from "./titre";
 
 // Lecture d'un Team Guide : le sujet, la fiche du club, les tableaux de joueurs, les postes.
@@ -14,11 +15,12 @@ export function cle(texte) {
 
 export function estGuide(topic) {
   // « World Tour » : le nom essayé pendant FM26, abandonné depuis
-  // Sans ces mots, les émojis « :fm27_team: :fm27_guides: » disent la même chose
+  // Sans ces mots, le tag « teamguides » ou les émojis « :fm27_team: :fm27_guides: » disent la même chose
   const titre = topic?.title ?? "";
   return (
     /^(team ?guides?|world ?tour)\s*[-–—:|]/i.test(titrePropre(titre)) ||
-    /:fm\d+_(team:\s*:fm\d+_guides?|world:\s*:fm\d+_tour):/i.test(titre)
+    /:fm\d+_(team:\s*:fm\d+_guides?|world:\s*:fm\d+_tour):/i.test(titre) ||
+    nomsTags(topic).includes("teamguides")
   );
 }
 

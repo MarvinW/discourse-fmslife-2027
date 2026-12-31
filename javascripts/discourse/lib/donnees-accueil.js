@@ -21,7 +21,7 @@ function carte(topic, auteurs) {
   const saison = lireSaison(topic.title);
   const reponses = Math.max(topic.posts_count - 1, 0);
   const count = topic.posts_count;
-  const { titre, serie } = lireSerie(topic.title);
+  const { titre, serie } = lireSerie(topic.title, topic.tags);
   return {
     id: topic.id,
     titre,
