@@ -1,3 +1,4 @@
+import drapeauDe from "./nations";
 import titrePropre from "./titre";
 
 // Lecture d'un Team Guide : le sujet, la fiche du club, les tableaux de joueurs, les postes.
@@ -116,24 +117,51 @@ const lireGroupes = (texte) => {
   return Object.keys(GROUPES).filter((nom) => mots.some((mot) => GROUPES[nom].test(mot)));
 };
 
+// Les noms de colonnes : la trame du forum, puis ceux des tableaux exportés
+const COLONNES = {
+  groupe: ["groupe"],
+  nat1: ["nat1", "nation", "nationalite", "nat"],
+  nat2: ["nat2", "2emenat", "2enat", "2emenation", "2emenationalite", "deuxiemenationalite"],
+  prenom: ["prenom"],
+  nom: ["nom"],
+  joueur: ["joueur", "nomcomplet"],
+  age: ["age"],
+  poste: ["poste", "postes", "position", "positions"],
+  valeur: ["valeur", "montanttransfert", "montantdutransfert", "valeurtransfert", "valeurestimee"],
+  salaire: ["salaire"],
+  fdc: ["fdc", "expirele", "contrat", "findecontrat", "expiration"],
+};
+
+// « Hákon Arnar Haraldsson » → le dernier mot est le nom, avec sa particule (« Kevin De Bruyne »)
+function couperNom(complet) {
+  const [, prenom, nom] = complet.match(/^(.+?)\s+((?:(?:van|von|de|der|den|du|da|di|dos|del|della|le|la|el|al|ben|ter|ten)\s+)*\S+)$/i) ?? [];
+  return nom ? { prenom, nom } : { prenom: "", nom: complet };
+}
+
 // Les joueurs d'un tableau, ou null si ce n'est pas un tableau de joueurs
 export function lireJoueurs(element) {
   const [entete, ...lignes] = lireTableau(element);
-  const colonnes = entete?.map((case_) => cle(case_.textContent)) ?? [];
-  if (!["nom", "poste", "valeur"].every((nom) => colonnes.includes(nom))) {
+  const titres = entete?.map((case_) => cle(case_.textContent)) ?? [];
+  const rang = (nom) => titres.findIndex((titre) => COLONNES[nom].includes(titre));
+  if ((rang("nom") < 0 && rang("joueur") < 0) || rang("poste") < 0 || rang("valeur") < 0) {
     return null;
   }
   const joueurs = lignes
     .map((cases) => {
       const lire = (nom) => {
-        const case_ = cases[colonnes.indexOf(nom)];
+        const case_ = cases[rang(nom)];
         return case_ ? texteDe(case_) : "";
       };
+      const complet = rang("nom") < 0 ? couperNom(nomPropre(lire("joueur"))) : null;
       return {
-        drapeaux: drapeauxDe([cases[colonnes.indexOf("nat1")], cases[colonnes.indexOf("nat2")]]),
+        // Un émoji de drapeau, ou la nation écrite en lettres
+        drapeaux: ["nat1", "nat2"].flatMap((nom) => {
+          const emojis = drapeauxDe([cases[rang(nom)]]);
+          return emojis.length ? emojis : (drapeauDe(lire(nom)) ?? []);
+        }),
         // Un joueur connu sous un seul nom (« Alexsandro ») peut l'avoir dans l'une ou l'autre case
-        prenom: lire("nom") && !estVide(lire("prenom")) ? lire("prenom") : "",
-        nom: nomPropre(lire("nom") || lire("prenom")),
+        prenom: complet ? complet.prenom : lire("nom") && !estVide(lire("prenom")) ? lire("prenom") : "",
+        nom: complet ? complet.nom : nomPropre(lire("nom") || lire("prenom")),
         age: parseInt(lire("age"), 10) || 0,
         poste: lire("poste"),
         valeur: joliMontant(lire("valeur")),

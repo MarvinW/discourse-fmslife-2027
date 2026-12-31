@@ -56,6 +56,8 @@ function memePersonne(court, prenom, nom) {
   return (
     !!lu.nom &&
     (cle(court) === cle(prenom + nom) ||
+      // « Alexsandro » pour Alexsandro Ribeiro
+      (!lu.initiale && lu.nom === cle(prenom)) ||
       (lu.nom === cle(nom) && (!lu.initiale || !prenom || cle(prenom)[0] === lu.initiale)))
   );
 }
