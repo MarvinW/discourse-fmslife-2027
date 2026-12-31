@@ -680,4 +680,4 @@ articles_sites:
 svg_icons:
   type: list
   list_type: compact
-  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments|calendar-days|pencil|chart-simple|chevron-down|heart|eye|eye-slash|quote-right|check|palette|hand-holding-heart|cart-shopping"
+  default: "house|book-open|futbol|magnifying-glass|user|plus|right-to-bracket|pen-nib|bell|comments|calendar-days|pencil|chart-simple|chevron-down|heart|eye|eye-slash|quote-right|check|palette|hand-holding-heart|cart-shopping|download|up-right-from-square|fab-steam|fab-twitch|fab-discord|fab-x-twitter|fab-youtube"

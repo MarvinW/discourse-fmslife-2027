@@ -45,6 +45,7 @@ import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
 import installerRangs from "../lib/rangs";
 import suivreTableaux from "../lib/tableaux";
+import presenterTelechargements from "../lib/telechargements";
 
 const AuteurEntete = <template>
   <th class="topic-list-data fms-auteur" scope="col"><span
@@ -109,6 +110,7 @@ export default apiInitializer((api) => {
   // Avant les autres : les parties d'un guide sont refaites, le reste est ensuite traité comme partout
   api.decorateCookedElement(presenterGuide);
   api.decorateCookedElement(presenterArticle, { onlyStream: true });
+  api.decorateCookedElement(presenterTelechargements);
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);

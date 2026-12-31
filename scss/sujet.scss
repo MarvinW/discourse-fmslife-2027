@@ -409,6 +409,11 @@ body.signup-page .signup-body p {
     mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
   }
 
+  /* Le fond de la colonne fixe dépasse un peu : pas d'ascenseur vertical pour autant */
+  .fms-tableau.--fixe {
+    overflow-y: hidden;
+  }
+
   .fms-tableau.--fixe tr > :first-child {
     position: sticky;
     left: 3px;

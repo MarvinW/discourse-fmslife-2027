@@ -115,6 +115,10 @@ fr:
     lire: "Lire sur %{site}"
     aller: "Aller sur %{site}"
     sommaire: "Dans cet article"
+  telechargement:
+    telecharger: "Télécharger"
+    sur: "Télécharger sur %{site}"
+    ouvrir: "Ouvrir le lien"
   guide:
     systeme: "Système conseillé"
     joueur_a_suivre: "Le joueur à suivre"

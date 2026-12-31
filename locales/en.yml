@@ -115,6 +115,10 @@ en:
     lire: "Read on %{site}"
     aller: "Go to %{site}"
     sommaire: "In this article"
+  telechargement:
+    telecharger: "Download"
+    sur: "Download from %{site}"
+    ouvrir: "Open link"
   guide:
     systeme: "Recommended system"
     joueur_a_suivre: "Player to watch"
