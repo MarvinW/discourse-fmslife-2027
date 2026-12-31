@@ -99,15 +99,3 @@ export function baliseDeVersion(nom, version) {
     ? lireBalise(`${version}_${cle}`)
     : lireBalise(cle) ?? { texte: RUBRIQUES[cle], couleur: COULEURS.bleu };
 }
-
-// Toutes les étiquettes connues : les mots, puis celles des deux dernières versions du jeu
-export function codesBalises() {
-  const versions = Object.keys(VERSIONS).sort().slice(-2).reverse();
-  return [
-    ...BALISES.keys(),
-    ...versions.flatMap((version) => [
-      `fm${version}`,
-      ...Object.keys(RUBRIQUES).flatMap((cle) => [`fm${version}_${cle}`, `fm${version}${cle}`]),
-    ]),
-  ];
-}

@@ -10,12 +10,14 @@ import { emojiUnescape } from "discourse/lib/text";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 import lireBalise from "../lib/balises";
-import lireEtiquettesTags from "../lib/etiquettes-tags";
+import proposerTags, { chercherTags } from "../lib/choix-tags";
+import lireEtiquettesTags, { etiquetteDuTag, tagsDeEmoji, versionDe } from "../lib/etiquettes-tags";
+import { estGuide } from "../lib/guide";
 import { estRecit } from "../lib/liens";
-import { chercherBalises, chercherEmblemes, decrireEmbleme } from "../lib/recherche-emojis";
+import { chercherEmblemes, decrireEmbleme } from "../lib/recherche-emojis";
 import lireSaison from "../lib/saison";
 import lireSerie from "../lib/series";
-import suggestions from "../lib/suggestions";
+import nomsTags from "../lib/tags";
 import { ajouter, decouper, estSaison, retirer } from "../lib/titre-balises";
 import FmsEmblemes from "./fms-emblemes";
 import FmsSaison from "./fms-saison";
@@ -41,9 +43,11 @@ const echapper = (texte) =>
   texte.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 // Sous le titre d'un sujet qu'on crée ou qu'on modifie : les étiquettes, la saison et les
-// écussons à cliquer. Le thème écrit les mêmes émojis qu'à la main dans le titre.
+// écussons à cliquer. Les étiquettes posent des tags ; la saison d'un récit et les écussons
+// s'écrivent en émojis dans le titre, comme à la main.
 export default class FmsEditeurBalises extends Component {
   @service site;
+  @service siteSettings;
 
   @tracked ouvert = false;
   @tracked demande = "";
@@ -85,20 +89,60 @@ export default class FmsEditeurBalises extends Component {
     return [...new Set([...debut, ...fin].map((code) => code.toLowerCase()))];
   }
 
-  bouton = (code) => {
-    const { texte, couleur } = lireBalise(code);
-    return {
-      code,
-      texte,
-      style: trustHTML(`--fms-balise:${couleur}`),
-      actif: this.codes.includes(code),
-    };
-  };
+  get tags() {
+    return get(this.cible, "tags") ?? [];
+  }
 
-  get balises() {
-    const proposees = this.recit ? [] : suggestions(this.categorie);
-    const posees = this.codes.filter((code) => lireBalise(code) && !proposees.includes(code));
-    return [...proposees, ...posees].map(this.bouton);
+  // Un récit garde ses émojis ; un nouveau venu n'a pas encore le droit de poser des tags
+  get avecTags() {
+    return !this.recit && this.site.can_tag_topics;
+  }
+
+  // Les émojis du titre passés en tags : { tags, codes }. Tous ou aucun : un seul émoji restant
+  // dans le titre cacherait les étiquettes tirées des tags.
+  get conversion() {
+    const presents = nomsTags({ tags: this.tags });
+    const codes = this.avecTags ? this.codes.filter((code) => lireBalise(code)) : [];
+    const guide = estGuide({ title: this.titre });
+    const equivalents = codes.map((code) => tagsDeEmoji(code, guide));
+    const tags = [...new Set([...presents, ...equivalents.flat()])];
+    const possible =
+      equivalents.every((liste) => liste.length) &&
+      tags.length <= this.siteSettings.max_tags_per_topic;
+    return codes.length && possible ? { tags, codes } : { tags: presents, codes: [] };
+  }
+
+  // Un tag sans étiquette à l'écran (« moneyball ») se choisit dans la liste de Discourse
+  get etiquettes() {
+    if (!this.avecTags) {
+      return [];
+    }
+    const proposes = proposerTags(this.categorie);
+    const poses = this.conversion.tags.filter(
+      (tag) => !proposes.includes(tag) && etiquetteDuTag(tag)
+    );
+    return this.boutonsTags([...proposes, ...poses]);
+  }
+
+  boutonsTags(noms) {
+    const { tags } = this.conversion;
+    const complet = tags.length >= this.siteSettings.max_tags_per_topic;
+    return noms.map((tag) => {
+      const { texte, couleur } = etiquetteDuTag(tag, versionDe(tags));
+      const actif = tags.includes(tag);
+      return { tag, texte, style: trustHTML(`--fms-balise:${couleur}`), actif, bloque: complet && !actif };
+    });
+  }
+
+  // Les émojis d'étiquette qui ne passent pas en tags : un clic les retire du titre
+  get restes() {
+    const { codes } = this.conversion;
+    return this.codes
+      .filter((code) => lireBalise(code) && !codes.includes(code))
+      .map((code) => {
+        const { texte, couleur } = lireBalise(code);
+        return { code, texte, style: trustHTML(`--fms-balise:${couleur}`) };
+      });
   }
 
   get emblemes() {
@@ -127,32 +171,25 @@ export default class FmsEditeurBalises extends Component {
     if (!this.ouvert) {
       return null;
     }
-    const balises = this.recit
-      ? []
-      : chercherBalises(this.demande).map((code) => {
-          const bouton = this.bouton(code);
-          // « Giveaway » existe pour chaque jeu : la recherche dit duquel il s'agit
-          const jeu = code.match(/^fm(\d\d)./)?.[1];
-          return jeu ? { ...bouton, texte: `FM${jeu} ${bouton.texte}` } : bouton;
-        });
+    const etiquettes = this.avecTags ? this.boutonsTags(chercherTags(this.demande)) : [];
     const emblemes = chercherEmblemes(this.demande).map(({ code }) => ({
       ...decrireEmbleme(code),
       actif: this.codes.includes(code),
     }));
     return {
-      balises,
+      etiquettes,
       emblemes,
-      vide: Boolean(this.demande.trim()) && !balises.length && !emblemes.length,
+      vide: Boolean(this.demande.trim()) && !etiquettes.length && !emblemes.length,
     };
   }
 
   get invite() {
-    return i18n(themePrefix(this.recit ? "editeur.chercher_club" : "editeur.chercher_tout"));
+    return i18n(themePrefix(this.avecTags ? "editeur.chercher_tout" : "editeur.chercher_club"));
   }
 
   get apercu() {
     const { texte } = decouper(this.titre);
-    const tags = get(this.cible, "tags") ?? [];
+    const { tags } = this;
     const parTags = !this.recit && texte && lireEtiquettesTags({ tags }).length;
     if (this.site.mobileView || !(this.codes.length || parTags)) {
       return null;
@@ -170,6 +207,33 @@ export default class FmsEditeurBalises extends Component {
   }
 
   ecrire = (titre) => this.cible.set("title", titre);
+
+  // Les tags déjà là gardent leur objet Discourse ; un nouveau est reconnu par son nom
+  poser(noms) {
+    const presents = new Map(this.tags.map((tag) => [(tag.name ?? tag).toLowerCase(), tag]));
+    this.cible.set(
+      "tags",
+      noms.map((name) => presents.get(name) ?? { id: name, name, isNew: true })
+    );
+  }
+
+  // Les émojis d'un titre passent devant ses tags : ils sont convertis du même coup
+  convertir = () => {
+    const { tags, codes } = this.conversion;
+    if (codes.length) {
+      this.ecrire(retirer(this.titre, (code) => codes.includes(code)));
+    }
+    this.poser(tags);
+  };
+
+  basculerTag = ({ tag, bloque }) => {
+    if (bloque) {
+      return;
+    }
+    const { tags } = this.conversion;
+    this.convertir();
+    this.poser(tags.includes(tag) ? tags.filter((nom) => nom !== tag) : [...tags, tag]);
+  };
 
   basculer = (code) => {
     this.ecrire(
@@ -209,9 +273,11 @@ export default class FmsEditeurBalises extends Component {
       if (evenement.target.type === "number") {
         this.saisirSaison(evenement);
       } else if (this.demande.trim()) {
-        const premier = this.resultats.balises[0] ?? this.resultats.emblemes[0];
-        if (premier) {
-          this.basculer(premier.code);
+        const { etiquettes, emblemes } = this.resultats;
+        if (etiquettes.length) {
+          this.basculerTag(etiquettes[0]);
+        } else if (emblemes.length) {
+          this.basculer(emblemes[0].code);
         }
       }
     } else if (evenement.key === "Escape" && this.ouvert) {
@@ -234,21 +300,27 @@ export default class FmsEditeurBalises extends Component {
           </div>
         {{/if}}
         <div class="fms-choix__ligne">
-          <span class="fms-choix__nom">{{i18n (themePrefix (if this.recit "editeur.ecussons" "editeur.etiquettes"))}}</span>
-          {{#each this.balises key="code" as |balise|}}
-            <button type="button" class="fms-choix__bouton" style={{balise.style}} aria-pressed={{if balise.actif "true" "false"}} {{on "click" (fn this.basculer balise.code)}}>{{balise.texte}}</button>
+          <span class="fms-choix__nom">{{i18n (themePrefix (if this.avecTags "editeur.etiquettes" "editeur.ecussons"))}}</span>
+          {{#each this.etiquettes key="tag" as |choix|}}
+            <button type="button" class="fms-choix__bouton" style={{choix.style}} disabled={{choix.bloque}} aria-pressed={{if choix.actif "true" "false"}} {{on "click" (fn this.basculerTag choix)}}>{{choix.texte}}</button>
+          {{/each}}
+          {{#each this.restes key="code" as |reste|}}
+            <button type="button" class="fms-choix__bouton" style={{reste.style}} aria-pressed="true" {{on "click" (fn this.basculer reste.code)}}>{{reste.texte}}</button>
           {{/each}}
           {{#each this.emblemes key="code" as |embleme|}}
             <button type="button" class="fms-choix__bouton --embleme" aria-pressed="true" {{on "click" (fn this.basculer embleme.code)}}><img src={{embleme.src}} alt="" />{{embleme.nom}}</button>
           {{/each}}
-          <button type="button" class="fms-choix__bouton --plus" aria-expanded={{if this.ouvert "true" "false"}} {{on "click" this.basculerRecherche}}>{{dIcon (if this.ouvert "xmark" "plus")}}{{i18n (themePrefix (if this.ouvert "editeur.fermer" (if this.recit "editeur.club" "editeur.autres")))}}</button>
+          <button type="button" class="fms-choix__bouton --plus" aria-expanded={{if this.ouvert "true" "false"}} {{on "click" this.basculerRecherche}}>{{dIcon (if this.ouvert "xmark" "plus")}}{{i18n (themePrefix (if this.ouvert "editeur.fermer" (if this.avecTags "editeur.autres" "editeur.club")))}}</button>
+          {{#if this.conversion.codes.length}}
+            <button type="button" class="fms-choix__bouton --plus" {{on "click" this.convertir}}>{{dIcon "tag"}}{{i18n (themePrefix "editeur.convertir")}}</button>
+          {{/if}}
         </div>
         {{#if this.resultats}}
           <div class="fms-choix__recherche">
             <input type="text" class="fms-choix__champ" autocomplete="off" placeholder={{this.invite}} aria-label={{this.invite}} value={{this.demande}} {{on "input" this.chercher}} {{on "keydown" this.clavier}} />
             <div class="fms-choix__resultats">
-              {{#each this.resultats.balises key="code" as |balise|}}
-                <button type="button" class="fms-choix__bouton" style={{balise.style}} aria-pressed={{if balise.actif "true" "false"}} {{on "click" (fn this.basculer balise.code)}}>{{balise.texte}}</button>
+              {{#each this.resultats.etiquettes key="tag" as |choix|}}
+                <button type="button" class="fms-choix__bouton" style={{choix.style}} disabled={{choix.bloque}} aria-pressed={{if choix.actif "true" "false"}} {{on "click" (fn this.basculerTag choix)}}>{{choix.texte}}</button>
               {{/each}}
               {{#each this.resultats.emblemes key="code" as |embleme|}}
                 <button type="button" class="fms-choix__bouton --embleme" aria-pressed={{if embleme.actif "true" "false"}} {{on "click" (fn this.basculer embleme.code)}}><img src={{embleme.src}} alt="" />{{embleme.nom}}</button>

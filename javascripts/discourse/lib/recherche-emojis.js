@@ -1,15 +1,15 @@
-// Retrouver un écusson, un drapeau ou une étiquette par son nom, pour la barre de l'éditeur.
+// Retrouver un écusson ou un drapeau par son nom, pour la barre de l'éditeur.
 import { emojiUnescape, emojiUrlFor } from "discourse/lib/text";
 import PreloadStore from "discourse/lib/preload-store";
-import lireBalise, { codesBalises } from "./balises";
+import lireBalise from "./balises";
 import lireClub from "./clubs";
-import { sansDoublon } from "./suggestions";
 
 const A_PART = /^(story.*|intro|s\d+|\d.*|.*badge)$/;
 const ROYAUME_UNI = { Angleterre: "england", Écosse: "scotland", "Pays de Galles": "wales" };
 
-const simplifier = (texte) =>
-  texte.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+export function simplifier(texte) {
+  return texte.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 
 const joli = (nom) =>
   nom.replace(/_+/g, " ").trim().replace(/(^|\s)\p{L}/gu, (lettre) => lettre.toUpperCase());
@@ -53,7 +53,7 @@ function tousLesEmblemes() {
   return emblemes;
 }
 
-function filtrer(liste, demande, maximum) {
+export function filtrer(liste, demande, maximum) {
   const mots = simplifier(demande).split(" ").filter(Boolean);
   if (!mots.length) {
     return [];
@@ -67,18 +67,6 @@ function filtrer(liste, demande, maximum) {
 
 export function chercherEmblemes(demande) {
   return filtrer(tousLesEmblemes(), demande, 12);
-}
-
-export function chercherBalises(demande) {
-  const codes = sansDoublon(codesBalises().filter((code) => emojiUrlFor(code)));
-  if (!simplifier(demande)) {
-    return codes;
-  }
-  const liste = codes.map((code) => ({
-    code,
-    cle: simplifier(`${lireBalise(code).texte} ${code}`),
-  }));
-  return filtrer(liste, demande, 12).map(({ code }) => code);
 }
 
 export function decrireEmbleme(code) {

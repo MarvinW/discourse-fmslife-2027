@@ -544,6 +544,10 @@
     font-weight: 600;
   }
 
+  &:disabled {
+    opacity: 0.45;
+  }
+
   &.--saison {
     --fms-balise: #e6c34a;
   }

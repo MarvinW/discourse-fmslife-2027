@@ -192,7 +192,7 @@ categories_bas:
 series:
   type: list
   list_type: simple
-  default: "Discover Wonder|Future Wonder|Back To Wonder|Wonderkids Series|Discover Bargain|Que sont-ils devenus ?|Retranscription|The By Line|Basics Guide|Rôles & Postes|Deep Dive|Le Staff en Action|Team Guide"
+  default: "Discover Wonder|Future Wonder|Back To Wonder|Wonderkids Series|Discover Bargain|Que sont-ils devenus ?|Retranscription|The By Line|Basics Guide|Rôles & Postes|Deep Dive|Le Staff en Action|Team Guide|L'Instant Défi|L'Instant Conf|Les Confessions du vestiaire"
   description:
     fr: "Séries d'articles : au début d'un titre (« Discover Wonder - Endrick »), le nom devient une étiquette et le titre garde le reste. Les petites différences d'écriture (accents, pluriels, espaces) sont acceptées. Les titres enregistrés ne changent pas."
     en: "Article series: at the start of a title (“Discover Wonder - Endrick”), the name becomes a label and the title keeps the rest. Small spelling differences are accepted. Stored titles are not changed."
@@ -255,6 +255,44 @@ etiquettes_tags:
       emoji: gallery
     - tag: commu
       emoji: commu
+    - tag: défi
+      emoji: defi
+    - tag: fmslife
+      emoji: fmslifebadge
+    - tag: clubs
+      emoji: club
+    - tag: mercato
+      emoji: mercato
+    - tag: foot
+      emoji: foot
+    - tag: direct
+      emoji: direct
+    - tag: live
+      emoji: live
+    - tag: series
+      emoji: series
+    - tag: prono
+      emoji: prono
+    - tag: quizz
+      emoji: quizz
+    - tag: esport
+      emoji: esport
+    - tag: switch
+      emoji: switch
+    - tag: steam
+      emoji: steam
+    - tag: sport
+      emoji: sport
+    - tag: cyclisme
+      emoji: velo
+    - tag: nba
+      emoji: nba
+    - tag: f1
+      emoji: f1
+    - tag: award
+      emoji: award
+    - tag: graphs
+      emoji: graph
   schema:
     name: "étiquette"
     identifier: tag
