@@ -98,7 +98,7 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 - Forces et faiblesses : le bloc `bilan` n'est pas obligatoire, deux titres « Les forces » et « Les faiblesses » suivis chacun d'une liste suffisent.
 - Challenge détaillé : « V1 – … » et « V2 – … » deviennent deux cartes, un tableau « Étape | Objectif » devient un parcours numéroté.
 - Transfert : `## Nom - Club` donne le nom et le club. Une citation en italique (`> *…*`) devient la remarque de l'auteur, et un paragraphe qui commence par « Autres idées » a sa propre carte.
-- Recommandations : une seule phrase écrite tout en gras est mise en grand.
+- Recommandations : une seule phrase écrite tout en gras est mise en grand dans un encart.
 - Système du résumé automatique : lu dans le nom de l'image du terrain, sinon dans le texte s'il n'en cite qu'un seul.
 - Photo d'en-tête : une image nommée « entete », `![entete|1600x1000](…)`, sous la bannière. La bannière reste l'image du sujet dans les listes.
 - Recommandations : une liste numérotée (`1. Le conseil : le détail`) devient des cartes.

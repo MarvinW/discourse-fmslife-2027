@@ -357,12 +357,14 @@ function lireRecrue(noeuds) {
 // Au transfert : une citation en italique est la remarque de l'auteur, « Autres idées… » a sa carte
 function trierTransfert(paragraphes, auteur) {
   let idees;
+  const remarques = [];
   const textes = paragraphes.flatMap((n) => {
     const italiques = n.matches("blockquote") ? [...n.querySelectorAll("em, i")].map((e) => e.textContent).join("") : "";
     if (italiques && cle(italiques) === cle(n.textContent)) {
       const contenu = [...n.querySelectorAll("p")].flatMap((p) => [...p.childNodes]);
       n.remove();
-      return creer("p", "fms-guide-remarque", creer("b", "", auteur ? t("remarque_de", { auteur }) : t("remarque")), " ", ...contenu);
+      remarques.push(creer("p", "fms-guide-remarque", creer("b", "", auteur ? t("remarque_de", { auteur }) : t("remarque")), " ", ...contenu));
+      return [];
     }
     const debut = n.nodeName === "P" && document.createTreeWalker(n, NodeFilter.SHOW_TEXT).nextNode();
     if (!idees && debut && /^\s*autres (idées|pistes)/i.test(debut.data)) {
@@ -372,7 +374,7 @@ function trierTransfert(paragraphes, auteur) {
     }
     return n;
   });
-  return { textes, idees };
+  return { textes, idees, remarques };
 }
 
 // Le nom d'un joueur mis en avant : écrit dans le titre ou dans « L'essentiel », sinon le joueur
@@ -419,9 +421,11 @@ function presenterVedette(partie, joueurs, essentiel, auteur) {
   let paragraphes = enParagraphes(
     partie.noeuds.filter((n) => n !== recrue?.titre && (n.nodeType === 3 || !n.matches(".floatl, .floatr") || !estVide(n)))
   );
+  let remarques = [];
   if (partie.section === "transfert") {
-    const { textes, idees } = trierTransfert(paragraphes, auteur);
+    const { textes, idees, ...tri } = trierTransfert(paragraphes, auteur);
     paragraphes = textes;
+    remarques = tri.remarques;
     partie.idees = idees;
   }
   partie.nom = nom;
@@ -455,7 +459,7 @@ function presenterVedette(partie, joueurs, essentiel, auteur) {
     ...paragraphes,
     chiffres || null
   );
-  partie.vedette = creer("div", `fms-vedette${face ? " --face" : petits.length ? "" : " --photo"}`, photo, texte);
+  partie.vedette = creer("div", `fms-vedette${face ? " --face" : petits.length ? "" : " --photo"}`, photo, texte, ...remarques);
   return true;
 }
 
