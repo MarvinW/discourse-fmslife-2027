@@ -109,6 +109,12 @@ en:
   categories:
     titre: "All categories"
     archives: "Older FM and archives"
+  article:
+    origine: "Original article"
+    partage: "Shared article"
+    lire: "Read on %{site}"
+    aller: "Go to %{site}"
+    sommaire: "In this article"
   guide:
     systeme: "Recommended system"
     joueur_a_suivre: "Player to watch"

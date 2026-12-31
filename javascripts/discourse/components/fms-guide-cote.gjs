@@ -8,7 +8,8 @@ import { i18n } from "discourse-i18n";
 import { estGuide } from "../lib/guide";
 import etat from "../lib/guide-etat";
 
-// À droite d'un Team Guide : la fiche du club et le sommaire, avec la partie en cours de lecture
+// À droite d'un Team Guide : la fiche du club et le sommaire, avec la partie en cours de lecture.
+// À droite d'un article partagé : son sommaire seul.
 export default class FmsGuideCote extends Component {
   @tracked rang = 0;
 
@@ -36,7 +37,7 @@ export default class FmsGuideCote extends Component {
 
   // Sur téléphone, le sommaire est une ligne de boutons en haut du guide
   marquerPuce(rang) {
-    const boutons = [...(this.guide?.puces.children ?? [])];
+    const boutons = [...(this.guide?.puces?.children ?? [])];
     // Les joueurs du sommaire de droite n'ont pas de bouton : c'est celui de leur partie
     rang = (this.guide?.sections ?? []).slice(0, rang + 1).filter(({ sous }) => !sous).length - 1;
     if (boutons[rang]?.hasAttribute("aria-current")) {
@@ -61,7 +62,8 @@ export default class FmsGuideCote extends Component {
 
   get guide() {
     const { guide } = etat;
-    return estGuide(this.topic) && guide?.sujet === this.topic.id ? guide : null;
+    const present = guide?.article ? guide.sections.length : estGuide(this.topic);
+    return present && guide?.sujet === this.topic.id ? guide : null;
   }
 
   get sections() {
@@ -72,11 +74,11 @@ export default class FmsGuideCote extends Component {
     {{#if this.guide}}
       <div class="fms-guide-cote" {{this.observer}}>
         {{#if this.guide.logo}}<img class="fms-fiche-club__logo" src={{this.guide.logo}} alt="" />{{/if}}
-        <dl>
+        {{#if this.guide.article}}<h2>{{i18n (themePrefix "article.sommaire")}}</h2>{{else}}<dl>
           {{#each this.guide.lignes as |ligne|}}
             <div><dt>{{ligne.nom}}</dt><dd>{{#if ligne.drapeau}}<img class="emoji" src={{ligne.drapeau}} alt="" /> {{/if}}{{ligne.valeur}}</dd></div>
           {{/each}}
-        </dl>
+        </dl>{{/if}}
         <nav class="fms-guide-sommaire" aria-label={{i18n (themePrefix "guide.sommaire")}}>
           {{#each this.sections as |section|}}
             <button type="button" class={{if section.sous "--sous"}} aria-current={{if section.actuelle "true"}} {{on "click" (fn this.aller section)}}>{{section.nom}}</button>

@@ -9,6 +9,7 @@ import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import { mesurerImage } from "../lib/images-pales";
 import { estGuide } from "../lib/guide";
+import { imageEntete } from "../lib/images";
 import { estRecit } from "../lib/liens";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
@@ -47,11 +48,8 @@ export default class FmsRecitAuteur extends Component {
     return niveau >= SURVEILLER;
   }
 
-  // Hors récit : seulement une vraie image large, pas une petite capture ni un portrait
   get fond() {
-    const { image_url: image, isPrivateMessage: prive, thumbnails } = this.topic;
-    const { width, height } = thumbnails?.[0] ?? {};
-    return !prive && width >= 600 && width >= height * 1.2 ? image : null;
+    return imageEntete(this.topic);
   }
 
   suivre = async () => {

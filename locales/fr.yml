@@ -109,6 +109,12 @@ fr:
   categories:
     titre: "Toutes les catégories"
     archives: "Anciens FM et archives"
+  article:
+    origine: "Article d'origine"
+    partage: "Article partagé"
+    lire: "Lire sur %{site}"
+    aller: "Aller sur %{site}"
+    sommaire: "Dans cet article"
   guide:
     systeme: "Système conseillé"
     joueur_a_suivre: "Le joueur à suivre"

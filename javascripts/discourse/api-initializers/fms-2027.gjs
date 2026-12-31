@@ -3,6 +3,7 @@ import DUserLink from "discourse/ui-kit/d-user-link";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dNumber from "discourse/ui-kit/helpers/d-number";
 import { i18n } from "discourse-i18n";
+import FmsArticleClasse from "../components/fms-article-classe";
 import FmsBarre from "../components/fms-barre";
 import FmsBandeau from "../components/fms-bandeau";
 import FmsBlason from "../components/fms-blason";
@@ -33,6 +34,7 @@ import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import installerAccent from "../lib/accent";
+import presenterArticle from "../lib/article";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { estEpisode } from "../lib/episode";
@@ -106,6 +108,7 @@ export default apiInitializer((api) => {
 
   // Avant les autres : les parties d'un guide sont refaites, le reste est ensuite traité comme partout
   api.decorateCookedElement(presenterGuide);
+  api.decorateCookedElement(presenterArticle, { onlyStream: true });
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);
@@ -132,6 +135,7 @@ export default apiInitializer((api) => {
   api.renderInOutlet("topic-navigation", FmsChapitres);
   api.renderInOutlet("topic-navigation", FmsGuideCote);
   api.renderInOutlet("topic-area-bottom", FmsGuideClasse);
+  api.renderInOutlet("topic-area-bottom", FmsArticleClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
