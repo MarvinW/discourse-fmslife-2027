@@ -136,7 +136,8 @@
 }
 
 /* Un épisode est posé sur le fond de la page, sans carte */
-body.fms-recit .topic-post.topic-owner.fms-episode {
+body.fms-recit .topic-post.topic-owner.fms-episode,
+body.fms-page-guide .topic-post.fms-rang:has(.fms-guide) {
   --n-rang-fond: var(--n-fond);
 }
 

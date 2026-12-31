@@ -187,6 +187,8 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   .post__row {
     padding: clamp(20px, 1.8vw, 36px);
+    /* Le nom et la date tiennent dans la hauteur du motif du rang */
+    padding-top: 16px;
     background-color: transparent;
   }
 
