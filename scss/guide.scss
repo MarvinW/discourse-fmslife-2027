@@ -415,6 +415,12 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     color: var(--primary);
     font-weight: 600;
   }
+
+  /* Un joueur, sous « À suivre de près » */
+  button.--sous {
+    padding: 3px 0 3px 26px;
+    font-size: 13px;
+  }
 }
 
 .fms-guide .fms-guide-puces {
@@ -565,7 +571,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
 .fms-joueur-ligne {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1.5fr) 44px 156px minmax(110px, 1fr) 84px 58px;
+  grid-template-columns: 50px minmax(0, 1.5fr) 44px 156px minmax(126px, 1fr) 84px 58px;
   gap: 14px;
   align-items: center;
   padding: 12px 0;
@@ -582,6 +588,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   .--drapeaux {
     display: flex;
+    flex-wrap: wrap;
     gap: 5px;
   }
 
@@ -612,6 +619,46 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 
   .--valeur b {
     font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* Ce que l'auteur a écrit sous le tableau */
+.fms-guide .fms-effectif-texte:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 18px 0 12px;
+  border-top: 1px solid var(--n-trait);
+
+  > * {
+    max-width: 72ch;
+    margin: 0;
+  }
+}
+
+.fms-guide-attention,
+.fms-guide-question {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--n-carte-haute);
+
+  b {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .fms-guide & p {
+    margin: 0;
+  }
+}
+
+.fms-guide-attention {
+  background: color-mix(in srgb, var(--n-alerte) 14%, var(--n-carte));
+
+  b {
+    color: light-dark(#8a4d08, #ffb35c);
   }
 }
 
@@ -684,7 +731,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
-@container (max-width: 640px) {
+@container (max-width: 700px) {
   .fms-joueur-ligne {
     grid-template-columns: 1fr minmax(96px, auto);
     gap: 9px 12px;
@@ -776,7 +823,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
-.fms-vedette + .fms-vedette {
+.fms-vedette.--droite {
   grid-template-columns: 1fr 270px;
 
   .fms-vedette__photo {
@@ -831,7 +878,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
 }
 
 /* Le deuxième joueur a sa photo à droite ; quand la place manque, elle repasse au-dessus du texte */
-.fms-guide .fms-vedette + .fms-vedette:is(.--photo, .--face) {
+.fms-guide .fms-vedette.--droite:is(.--photo, .--face) {
   flex-wrap: wrap-reverse;
 
   .fms-vedette__photo {
@@ -839,7 +886,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 }
 
-.fms-guide .fms-vedette + .fms-vedette.--face .fms-vedette__photo {
+.fms-guide .fms-vedette.--droite.--face .fms-vedette__photo {
   padding: 28px 30px 28px 20px;
 }
 
@@ -898,6 +945,119 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Portrait détaillé : la photo et les chiffres à côté d'un long texte */
+.fms-guide .fms-vedette.--longue {
+  grid-template-columns: min(220px, 32%) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 28px;
+
+  &.--droite {
+    grid-template-columns: minmax(0, 1fr) min(220px, 32%);
+
+    .fms-vedette__fiche {
+      order: 2;
+    }
+  }
+
+  .fms-vedette__texte {
+    align-self: start;
+    padding: 0;
+  }
+}
+
+.fms-vedette__fiche {
+  .fms-guide & img {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  dl {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--n-trait);
+    }
+  }
+
+  dt {
+    color: var(--n-doux);
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.fms-lire {
+  .fms-guide & > * {
+    margin: 12px 0 0;
+  }
+
+  .fms-guide & > .fms-guide-question {
+    margin-top: 18px;
+  }
+}
+
+.fms-guide .fms-lire__bouton {
+  display: none;
+}
+
+/* Transfert : la remarque de l'auteur, et ses autres idées */
+.fms-guide .fms-vedette__texte .fms-guide-remarque {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--n-trait);
+  color: var(--n-doux);
+
+  b {
+    color: var(--primary);
+  }
+
+  em {
+    font-style: normal;
+  }
+}
+
+.fms-guide-idees {
+  margin: 0 0 16px;
+  padding: 18px 24px 20px;
+  border-radius: 18px;
+  background: var(--n-carte);
+  font-size: 16px;
+  line-height: 1.6;
+
+  .fms-guide & p {
+    margin: 4px 0 0;
+  }
+}
+
+/* La phrase à retenir des recommandations */
+.fms-guide > .fms-guide-phrase {
+  max-width: 30ch;
+  margin: 26px 0;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-wrap: balance;
 }
 
 /* Terrain */
@@ -1024,6 +1184,40 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     linear-gradient(#fff, #fff) center / 9px 3px no-repeat,
     linear-gradient(#fff, #fff) center / 3px 9px no-repeat,
     #d8344a;
+}
+
+/* Joueur prêté */
+.fms-prete {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  background: var(--n-alerte);
+  color: #2b1700;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+
+  &::after {
+    content: "P";
+  }
+}
+
+/* Le nom d'un joueur du terrain, dans le texte */
+.fms-guide .fms-cite {
+  display: inline;
+  padding: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--n-accent-texte) 55%, transparent);
+  font-weight: 600;
+  line-height: 1.25;
+
+  &:hover {
+    color: var(--n-accent-texte);
+  }
 }
 
 /* Fiche d'un joueur touché */
@@ -1344,7 +1538,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     gap: 9px;
   }
 
-  i:not(.fms-croix) {
+  i:not(.fms-croix, .fms-prete) {
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -1359,12 +1553,16 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     position: static;
     border: 0;
   }
+
+  .fms-prete {
+    position: static;
+  }
 }
 
 /* Aperçu de l'éditeur : moitié moins large qu'une page */
 .d-editor-preview.fms-guide {
   .fms-vedette,
-  .fms-vedette + .fms-vedette {
+  .fms-vedette.--droite {
     grid-template-columns: 1fr;
   }
 
@@ -1373,7 +1571,19 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     clip-path: none;
   }
 
-  .fms-infras {
+  .fms-vedette.--longue,
+  .fms-vedette.--longue.--droite {
+    grid-template-columns: 1fr;
+
+    .fms-vedette__fiche {
+      order: 0;
+      max-width: 200px;
+    }
+  }
+
+  .fms-infras,
+  .fms-versions,
+  .fms-bilan {
     grid-template-columns: 1fr;
   }
 
@@ -1453,6 +1663,16 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     font-size: 16px;
     font-weight: 600;
   }
+
+  /* De simples phrases, sans titre ni détail */
+  .--simples {
+    gap: 12px;
+
+    li {
+      color: var(--primary);
+      font-size: 16px;
+    }
+  }
 }
 
 /* Challenge : la couleur de son visuel (--fms-defi, lue dans l'image) */
@@ -1460,7 +1680,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   --n-defi: var(--fms-defi, var(--n-accent));
 
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: min(230px, 32%) minmax(0, 1fr);
   gap: 32px;
   align-items: center;
   padding: 32px;
@@ -1489,6 +1709,148 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   a {
     color: inherit;
     text-decoration: underline;
+  }
+
+  /* Les règles sont juste en dessous, dans la même carte */
+  &.--detaille {
+    align-items: start;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/* Règles d'un challenge détaillé */
+.fms-guide .fms-regles {
+  padding: 26px 32px 28px;
+  border-radius: 0 0 22px 22px;
+  background: var(--n-carte);
+
+  > p {
+    max-width: 72ch;
+    margin: 0 0 12px;
+  }
+
+  > h3 {
+    margin: 28px 0 12px;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul li {
+    position: relative;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  ul li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--n-accent-texte);
+  }
+}
+
+.fms-versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+
+  > div {
+    min-width: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--n-trait);
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  small {
+    color: var(--n-accent-texte);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin: 2px 0 12px;
+  }
+
+  .fms-guide & p {
+    margin: 0;
+  }
+
+  .fms-guide & p + p {
+    margin-top: 10px;
+  }
+}
+
+.fms-guide .fms-etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 120px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    margin: 0;
+    padding: 11px 0;
+    counter-increment: etape;
+  }
+
+  li::before {
+    content: counter(etape);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--n-carte-haute);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 2px;
+    height: 100%;
+    background: var(--n-trait);
+  }
+
+  /* La dernière étape : le but du challenge */
+  li:last-child::before {
+    background: var(--n-accent-texte);
+    color: var(--secondary);
+  }
+
+  span {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  b {
+    font-weight: 600;
+    line-height: 1.4;
   }
 }
 
@@ -1606,7 +1968,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   .fms-vedette,
-  .fms-vedette + .fms-vedette {
+  .fms-vedette.--droite {
     grid-template-columns: 1fr;
 
     .fms-vedette__photo {
@@ -1631,14 +1993,70 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   .fms-guide .fms-vedette.--face,
-  .fms-guide .fms-vedette + .fms-vedette.--face {
+  .fms-guide .fms-vedette.--droite.--face {
     .fms-vedette__photo {
       padding: 20px 20px 0;
     }
   }
 
+  .fms-guide .fms-vedette.--longue,
+  .fms-guide .fms-vedette.--longue.--droite {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+
+    .fms-vedette__fiche {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      order: 0;
+    }
+
+    .fms-vedette__texte {
+      padding: 0;
+    }
+
+    dl {
+      margin: 0;
+      font-size: 13px;
+    }
+  }
+
+  .fms-lire:not(.--ouvert) {
+    overflow: hidden;
+    max-height: 13.5em;
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+
+  .fms-guide .fms-lire__bouton {
+    display: block;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0;
+    color: var(--n-accent-texte);
+    font-weight: 600;
+  }
+
+  .fms-guide > .fms-guide-phrase {
+    font-size: 21px;
+  }
+
+  .fms-guide .fms-regles {
+    padding: 22px 18px;
+  }
+
+  .fms-guide .fms-etapes li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+
+  .fms-guide .fms-etapes li::before {
+    grid-row: 1 / 3;
+  }
+
   .fms-terrain {
-    aspect-ratio: 0.72;
+    aspect-ratio: 0.68;
     background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.04) 0 9.09%, transparent 9.09% 18.18%), var(--n-pelouse);
 
     svg.--large {
@@ -1654,6 +2072,11 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
     top: calc(94% - var(--x) * 0.95%);
     left: calc(var(--y) * 1%);
     width: 84px;
+
+    /* Un peu plus bas, pour laisser lire le nom du défenseur placé devant lui */
+    &.--gardien {
+      top: 89.5%;
+    }
 
     span {
       font-size: 12px;

@@ -37,6 +37,8 @@ export default class FmsGuideCote extends Component {
   // Sur téléphone, le sommaire est une ligne de boutons en haut du guide
   marquerPuce(rang) {
     const boutons = [...(this.guide?.puces.children ?? [])];
+    // Les joueurs du sommaire de droite n'ont pas de bouton : c'est celui de leur partie
+    rang = (this.guide?.sections ?? []).slice(0, rang + 1).filter(({ sous }) => !sous).length - 1;
     if (boutons[rang]?.hasAttribute("aria-current")) {
       return;
     }
@@ -77,7 +79,7 @@ export default class FmsGuideCote extends Component {
         </dl>
         <nav class="fms-guide-sommaire" aria-label={{i18n (themePrefix "guide.sommaire")}}>
           {{#each this.sections as |section|}}
-            <button type="button" aria-current={{if section.actuelle "true"}} {{on "click" (fn this.aller section)}}>{{section.nom}}</button>
+            <button type="button" class={{if section.sous "--sous"}} aria-current={{if section.actuelle "true"}} {{on "click" (fn this.aller section)}}>{{section.nom}}</button>
           {{/each}}
         </nav>
       </div>

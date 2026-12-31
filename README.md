@@ -74,6 +74,7 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 - 4-3-3 | GB Diouf | DD Foket ! | DC Agbadou | DC Abdelhamid | DG De Smet | MD Matusiwa | MC Teuma | MC Munetsi | MOD Ito | MOG Nakamura | BT Daramy
 - Blessé : DD Foket | Le couloir droit perd son titulaire | Retour en mars
 - Recrue : DD K.Sildillia | Pourquoi ce choix
+- Banc : MC Dupont et Durand | À faire jouer
 
 4-3-3 : le texte affiché avec ce système.
 [/wrap]
@@ -86,12 +87,19 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 [/wrap]
 ```
 
-- Introduction : un premier paragraphe qui commence par « Bonjour », « Salut », « Bienvenue »… s'affiche avant le titre « Le club ». Pour une introduction plus longue, écrire soi-même `# Le club` dans le message : tout ce qui précède est l'introduction.
+- Introduction : un premier paragraphe qui commence par « Bonjour », « Salut », « Bienvenue »… s'affiche avant le titre « Le club ». Si ce paragraphe est très court (« Bonjour à tous ! »), les suivants jusqu'à la fiche du club font aussi partie de l'introduction. Sinon, écrire soi-même `# Le club` dans le message : tout ce qui précède est l'introduction.
 - `couleur` : la couleur du club, pour l'en-tête et tout le guide (éclaircie en mode Nuit, foncée en mode Jour). Sans elle, l'en-tête prend la couleur de l'image du haut et le reste du guide suit la couleur d'accentuation du lecteur. `cadrage="gauche"` ou `cadrage="centre"` corrige le cadrage de cette image.
 - Les faces DF11 (260 × 310) restent entières, à la taille choisie dans le message. Une vraie photo, large ou haute, placée dans `[floatl]` remplit presque la moitié de la carte ; « gauche » ou « droite » dans son nom (`![photo droite|…]`) indique où se trouve le joueur.
 - « ! » après un nom : poste à renforcer. Postes : GB, DD, DC, DG, ALD, ALG, MDC, MD, MG, MC, MOD, MOC, MOG, AD, AG, BT.
 - « Blessé : » et « Recrue : », facultatifs : poste et nom, puis le texte et le retour séparés par « | ». Un blessé du onze porte une croix ; un autre est cité dans la fiche de celui qui joue à son poste. La recrue prend la place du blessé, sinon du poste à renforcer. Toucher un joueur ouvre sa fiche, remplie avec les tableaux et les portraits du guide.
+- « Banc : », facultatif : poste, un ou deux noms, puis une phrase. Un joueur en gras dans le texte de la tactique devient cliquable et ouvre sa fiche s'il est sur le terrain. Un joueur prêté porte un « P ».
 - Effectif en un seul tableau, facultatif : ajouter une colonne « Groupe » avec C (joueur clé), P (prêté) ou J (jeune talent) ; « C, J » pour deux onglets. Un joueur sans lettre n'apparaît dans aucun onglet, mais sa fiche sert sur le terrain. Les trois tableaux séparés marchent toujours. Les noms de colonnes d'un export sont compris aussi (Joueur, Position, Nation, 2ème nat, Montant transfert, Expire le), avec les nations en lettres (« FRA », « Guinée ») transformées en drapeaux (`lib/nations.js`).
+- Texte sous un tableau de joueurs : un commentaire reste sous son onglet ; un portrait (une image au nom du joueur, puis son texte) passe dans « À suivre de près ». Au-delà de 1 000 signes, le portrait a sa petite fiche, une ligne dans le sommaire et « Lire la suite » sur téléphone.
+- Forces et faiblesses : le bloc `bilan` n'est pas obligatoire, deux titres « Les forces » et « Les faiblesses » suivis chacun d'une liste suffisent.
+- Challenge détaillé : « V1 – … » et « V2 – … » deviennent deux cartes, un tableau « Étape | Objectif » devient un parcours numéroté.
+- Transfert : `## Nom - Club` donne le nom et le club. Une citation en italique (`> *…*`) devient la remarque de l'auteur, et un paragraphe qui commence par « Autres idées » a sa propre carte.
+- Recommandations : une seule phrase écrite tout en gras est mise en grand.
+- Système du résumé automatique : lu dans le nom de l'image du terrain, sinon dans le texte s'il n'en cite qu'un seul.
 - Photo d'en-tête : une image nommée « entete », `![entete|1600x1000](…)`, sous la bannière. La bannière reste l'image du sujet dans les listes.
 - Recommandations : une liste numérotée (`1. Le conseil : le détail`) devient des cartes.
 - En bas de page : jusqu'à quatre autres sujets de la même sous-catégorie, les derniers actifs, avec leur vignette.

@@ -36,7 +36,7 @@ export function sansCapitales(texte) {
 }
 
 // « JEAN-PIERRE CAILLOT » → « Jean-Pierre Caillot »
-function nomPropre(texte) {
+export function nomPropre(texte) {
   return texte === texte.toUpperCase()
     ? texte.toLowerCase().replace(/(^|[\s\-'’(])(\p{L})/gu, (_, avant, lettre) => avant + lettre.toUpperCase())
     : texte;
@@ -105,7 +105,8 @@ const joliMontant = (texte) =>
   texte
     .replace(/\s*(p\/m|\/\s*m(ois)?)\s*$/i, "")
     .replace(/(\d)\.(?=\d)/g, "$1,")
-    .replace(/(\d)\s*([mk])\s*€/gi, (_, chiffre, unite) => `${chiffre} ${unite.toUpperCase()}€`)
+    // « 5.6 - 7.8M » : l'euro n'est pas toujours écrit
+    .replace(/(\d)\s*([mk])(?:\s*€|(?!\s*[\p{L}€]))/giu, (_, chiffre, unite) => `${chiffre} ${unite.toUpperCase()}€`)
     .replace(/(\d) ([MK]€) - (.*\2)$/, "$1 - $3");
 
 // Un seul tableau pour tout l'effectif : la colonne « Groupe » range chaque joueur.
@@ -185,8 +186,29 @@ export function lireRole(code) {
   return role ? { role: EQUIVALENTS[role] ?? role, cotes } : null;
 }
 
+// « D, AL DG » et « M, MO G » : des côtés écrits à part valent aussi pour les postes d'avant
+function rendreCotes(texte) {
+  let cotes = "";
+  return texte
+    .split(/[,;]/)
+    .reverse()
+    .map((brut) => {
+      const [, codes, apart] = brut.trim().match(/^([A-Z/]+)\s+([DGC]{1,3})$/i) ?? [];
+      if (codes) {
+        cotes = apart;
+        return `${codes} (${apart})`;
+      }
+      if (cotes && /^(D|AL|M|MO|A)$/i.test(brut.trim())) {
+        return `${brut.trim()} (${cotes})`;
+      }
+      cotes = "";
+      return brut;
+    })
+    .reverse();
+}
+
 export function lirePostes(texte) {
-  return texte.split(/[,;]/).flatMap((groupe) => {
+  return rendreCotes(texte).flatMap((groupe) => {
     const [, codes, communs] = groupe.match(/^([^(]*)(?:\(([^)]*)\))?/);
     return codes.split("/").flatMap((code) => {
       const lu = lireRole(code.trim());
@@ -207,7 +229,9 @@ const EMPREINTES = [
 ];
 
 export function lireNiveau(image) {
-  const nom = NIVEAUX.findIndex((niveau) => image.alt.toLowerCase().startsWith(niveau));
+  // Sans nom dans le message, le forum garde celui du fichier sur le lien d'agrandissement
+  const titre = (image.alt || image.closest("a")?.title || "").toLowerCase();
+  const nom = NIVEAUX.findIndex((niveau) => titre.startsWith(niveau));
   const empreinte = image.src.match(/([0-9a-f]{12})[0-9a-f]{28}/)?.[1];
   return nom + 1 || (empreinte ? EMPREINTES.findIndex((liste) => liste.includes(empreinte)) + 1 : 0);
 }

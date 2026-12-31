@@ -1,7 +1,7 @@
 import { i18n } from "discourse-i18n";
 import lireImage from "./couleur-image";
-import { cle, estPhotoEntete, lireFiche, lireJoueurs, lireNiveau, lirePostes, sansCapitales } from "./guide";
-import { couper, creer, lireEssentiel, presenterBilan, presenterConseils, presenterEssentiel } from "./guide-blocs";
+import { cle, estPhotoEntete, lireFiche, lireJoueurs, lireNiveau, lirePostes, nomPropre, sansCapitales } from "./guide";
+import { couper, creer, lireEssentiel, presenterAttention, presenterBilan, presenterConseils, presenterEssentiel, presenterQuestion, presenterRegles, toutEnGras, trouverBilan } from "./guide-blocs";
 import etat from "./guide-etat";
 import proposerSuite from "./guide-suite";
 import presenterTactique from "./guide-terrain";
@@ -119,15 +119,38 @@ function enParagraphes(noeuds) {
   return sortie;
 }
 
-// Le système conseillé, lu dans le nom de l'image du terrain (« 4231 », « 433Reims »)
+// Sur place : le texte écrit juste après une image flottante reçoit son paragraphe
+function reunir(noeuds) {
+  let p;
+  return noeuds.flatMap((noeud) => {
+    const enLigne = noeud.nodeType === 3 || (noeud.nodeType === 1 && noeud.matches("a, b, strong, em, i, span:not([data-wrap])"));
+    if (!enLigne || (!p && !noeud.textContent.trim())) {
+      p = null;
+      return noeud;
+    }
+    const nouveau = !p;
+    if (nouveau) {
+      noeud.before((p = creer("p")));
+    }
+    p.append(noeud);
+    return nouveau ? p : [];
+  });
+}
+
+const estSysteme = (suite) => [...suite].reduce((somme, n) => somme + Number(n), 0) === 10;
+
+// Le système conseillé, lu dans le nom de l'image du terrain (« 4231 », « 433Reims »),
+// sinon dans le texte, s'il n'en cite qu'un seul (« un 3-4-3 de contre-attaque »)
 function lireSysteme(parties) {
   const tactique = parties.find(({ cle: nom }) => /^tactique/.test(nom));
   const chiffres = tactique?.noeuds
     .filter(({ nodeType }) => nodeType === 1)
     .flatMap((noeud) => [...noeud.querySelectorAll("img:not(.emoji)")])
     .map(({ alt }) => alt.match(/(?<!\d)\d(?:-?\d){2,4}(?!\d)/)?.[0].replace(/-/g, ""))
-    .find((suite) => suite && [...suite].reduce((somme, n) => somme + Number(n), 0) === 10);
-  return chiffres && [...chiffres].join("-");
+    .find((suite) => suite && estSysteme(suite));
+  const ecrits = tactique?.noeuds.map((n) => n.textContent).join(" ").match(/(?<![\d-])\d(?:-\d){2,4}(?![\d-])/g) ?? [];
+  const [ecrit, ...autres] = new Set(ecrits.filter((suite) => estSysteme(suite.replace(/-/g, ""))));
+  return chiffres ? [...chiffres].join("-") : autres.length ? undefined : ecrit;
 }
 
 function presenterFiche(message, intro) {
@@ -166,7 +189,7 @@ function presenterFiche(message, intro) {
   return { ...fiche, logo };
 }
 
-function presenterInfrastructures({ noeuds }) {
+function presenterInfrastructures({ titre, noeuds }) {
   const cadre = noeuds.find((n) => n.nodeType === 1 && n.matches(".md-table"));
   const [entete, ligne] = cadre?.querySelectorAll("tr") ?? [];
   const cartes = [...(ligne?.cells ?? [])].map((case_, rang) => {
@@ -192,7 +215,8 @@ function presenterInfrastructures({ noeuds }) {
   }
   // La légende à quatre icônes est remplacée par une phrase
   noeuds.find((n) => n.nodeType === 1 && n.matches("blockquote") && /bronze/i.test(n.textContent))?.remove();
-  cadre.replaceWith(creer("p", "fms-chapo", t("paliers")), creer("div", "fms-infras", ...cartes));
+  titre.after(creer("p", "fms-chapo", t("paliers")));
+  cadre.replaceWith(creer("div", "fms-infras", ...cartes));
 }
 
 const X = { GB: 6, D: 17, AL: 25, MD: 27, M: 35, MO: 44, BT: 53, A: 48 };
@@ -236,6 +260,8 @@ function presenterEffectif(groupes) {
   let colonne = "valeur";
   let sens = -1;
   const liste = creer("div", "fms-effectif-liste");
+  // Ce que l'auteur a écrit sous ce tableau suit son onglet
+  const commentaire = creer("div", "fms-effectif-texte");
   const onglets = groupes.map((g) => {
     const bouton = creer("button", "fms-onglet", `${g.nom} `, creer("em", "", String(g.joueurs.length)));
     bouton.type = "button";
@@ -271,15 +297,82 @@ function presenterEffectif(groupes) {
     const comparer = (a, b) =>
       (typeof a[champ] === "string" ? a[champ].localeCompare(b[champ]) : a[champ] - b[champ]) * sens;
     liste.replaceChildren(...[...groupe.joueurs].sort(comparer).map((joueur) => ligneJoueur(joueur, maximum)));
+    commentaire.replaceChildren(...groupe.textes);
+    commentaire.hidden = !groupe.textes.length;
   }
 
+  groupes.forEach(({ textes }) => textes.forEach((n) => n.remove()));
   dessiner();
   return creer(
     "div",
     "fms-effectif-guide",
     creer("div", "fms-onglets-guide", ...onglets),
-    creer("div", "fms-effectif-cadre", creer("div", "fms-joueur-ligne --entetes", ...entetes), liste)
+    creer("div", "fms-effectif-cadre", creer("div", "fms-joueur-ligne --entetes", ...entetes), liste, commentaire)
   );
+}
+
+// Sous un tableau de joueurs : les portraits de ceux du tableau (leur photo, puis leur texte),
+// et le reste, qui est le commentaire du tableau
+function trierTextes({ noeuds }, tableau, joueurs, roleDe) {
+  const portraits = [];
+  const textes = [];
+  let portrait;
+  noeuds.forEach((noeud, rang) => {
+    if (noeud === tableau || (noeud.nodeType === 1 && (noeud.matches("[data-wrap]") || noeud.querySelector("[data-wrap], iframe, video")))) {
+      portrait = null;
+      return;
+    }
+    const [image] = portraitsDe([noeud]).filter((img) => img.closest(".floatl, .floatr"));
+    if (image) {
+      const alt = cle(image.alt);
+      const debut = cle(noeuds.slice(rang + 1).map((n) => n.textContent).join(" ").trim().slice(0, 60));
+      const joueur =
+        joueurs.find((j) => alt && [cle(j.nom), cle(j.prenom + j.nom)].includes(alt)) ??
+        joueurs.find((j) => j.nom.length > 3 && debut.includes(cle(j.nom)));
+      portrait = joueur && { section: "portrait", cle: "", joueur, role: roleDe(joueur), noeuds: [noeud] };
+      if (portrait) {
+        portraits.push(portrait);
+        return;
+      }
+    }
+    (portrait?.noeuds ?? textes).push(noeud);
+  });
+  return { portraits, textes: enParagraphes(textes).map(presenterAttention) };
+}
+
+// « ## Isaak touré - FC Lorient » : le nom de la recrue et son club, en sous-titre
+const PARTICULES = "de|du|da|di|dos|del|des|van|von|der|den|la|le|el|al|ben|ter|ten";
+function lireRecrue(noeuds) {
+  const titre = noeuds.find((n) => n.nodeType === 1 && !estVide(n));
+  const [, nom, club] =
+    (titre?.matches("h2, h3, h4") && titre.textContent.trim().match(/^(\p{L}[\p{L}'’.-]+(?: \p{L}[\p{L}'’.-]*){1,3})\s+[-–—|]\s+(\S.*)$/u)) || [];
+  if (!nom) {
+    return null;
+  }
+  titre.remove();
+  const majuscules = new RegExp(`(^|\\s)(?!(?:${PARTICULES})\\s)(\\p{Ll})`, "gu");
+  return { titre, nom: nomPropre(nom).replace(majuscules, (_, avant, lettre) => avant + lettre.toUpperCase()), club: sansCapitales(club) };
+}
+
+// Au transfert : une citation en italique est la remarque de l'auteur, « Autres idées… » a sa carte
+function trierTransfert(paragraphes, auteur) {
+  let idees;
+  const textes = paragraphes.flatMap((n) => {
+    const italiques = n.matches("blockquote") ? [...n.querySelectorAll("em, i")].map((e) => e.textContent).join("") : "";
+    if (italiques && cle(italiques) === cle(n.textContent)) {
+      const contenu = [...n.querySelectorAll("p")].flatMap((p) => [...p.childNodes]);
+      n.remove();
+      return creer("p", "fms-guide-remarque", creer("b", "", auteur ? t("remarque_de", { auteur }) : t("remarque")), " ", ...contenu);
+    }
+    const debut = n.nodeName === "P" && document.createTreeWalker(n, NodeFilter.SHOW_TEXT).nextNode();
+    if (!idees && debut && /^\s*autres (idées|pistes)/i.test(debut.data)) {
+      debut.data = debut.data.replace(/^\s*autres (idées|pistes)(\s+pour\s+vous)?\s*[:,–-]?\s*/i, "").replace(/^\p{Ll}/u, (lettre) => lettre.toUpperCase());
+      idees = creer("div", "fms-guide-idees", creer("h3", "", t("autres_idees")), n);
+      return [];
+    }
+    return n;
+  });
+  return { textes, idees };
 }
 
 // Le nom d'un joueur mis en avant : écrit dans le titre ou dans « L'essentiel », sinon le joueur
@@ -305,14 +398,15 @@ function trouverNom({ titre, noeuds, cle: nom }, joueurs, essentiel) {
   return { nom: choisi || (joueur && `${joueur.prenom} ${joueur.nom}`.trim()), joueur };
 }
 
-function presenterVedette(partie, joueurs, essentiel) {
+function presenterVedette(partie, joueurs, essentiel, auteur) {
   const petits = portraitsDe(partie.noeuds);
   const portraits = petits.length ? petits : photosDe(partie.noeuds);
   if (portraits.length !== 1) {
     return false;
   }
-  const { nom, joueur } = trouverNom(partie, joueurs, essentiel);
-  const role = sansCapitales(couper(partie.titre.textContent)[0]);
+  const recrue = partie.section === "transfert" ? lireRecrue(partie.noeuds) : null;
+  const { nom, joueur } = recrue ?? (partie.joueur ? { nom: `${partie.joueur.prenom} ${partie.joueur.nom}`.trim(), joueur: partie.joueur } : trouverNom(partie, joueurs, essentiel));
+  const role = recrue?.club ?? partie.role ?? sansCapitales(couper(partie.titre.textContent)[0]);
   // Une face DF11 (260 × 310) reste entière, à la taille choisie par l'auteur
   const { width, height } = portraits[0];
   const face = Math.abs(width / height - 260 / 310) < 0.02;
@@ -322,9 +416,26 @@ function presenterVedette(partie, joueurs, essentiel) {
     // « ![photo droite|…] » : le joueur n'est pas au milieu de la photo
     image.style.objectPosition = `${cote === "gauche" ? 15 : 85}% 20%`;
   }
+  let paragraphes = enParagraphes(
+    partie.noeuds.filter((n) => n !== recrue?.titre && (n.nodeType === 3 || !n.matches(".floatl, .floatr") || !estVide(n)))
+  );
+  if (partie.section === "transfert") {
+    const { textes, idees } = trierTransfert(paragraphes, auteur);
+    paragraphes = textes;
+    partie.idees = idees;
+  }
+  partie.nom = nom;
+  partie.portrait = image.src;
   if (face) {
     image.style.width = `${width}px`;
     image.style.aspectRatio = width / height;
+  }
+  // Un long texte : la photo et les chiffres restent à côté
+  const longueur = paragraphes.reduce((somme, n) => somme + n.textContent.trim().length, 0);
+  if (partie.section === "portrait" || (partie.section !== "transfert" && longueur > 1000)) {
+    partie.longue = true;
+    partie.vedette = vedetteLongue(partie, joueur, role, image, paragraphes);
+    return true;
   }
   const photo = creer("div", "fms-vedette__photo", image);
   const chiffres = joueur && creer(
@@ -341,13 +452,41 @@ function presenterVedette(partie, joueurs, essentiel) {
     // Sans nom, le transfert a déjà son titre juste au-dessus
     nom || partie.section !== "transfert" ? creer("h3", "fms-vedette__nom", nom || role) : null,
     nom ? creer("p", "fms-vedette__role", role + age) : null,
-    ...enParagraphes(partie.noeuds.filter((n) => n.nodeType === 3 || !n.matches(".floatl, .floatr") || !estVide(n))),
+    ...paragraphes,
     chiffres || null
   );
-  partie.nom = nom;
-  partie.portrait = image.src;
   partie.vedette = creer("div", `fms-vedette${face ? " --face" : petits.length ? "" : " --photo"}`, photo, texte);
   return true;
+}
+
+// Portrait détaillé. Sur téléphone, seul le début du texte est déplié.
+function vedetteLongue({ nom }, joueur, role, image, paragraphes) {
+  const lignes = [
+    ["age", joueur?.age && t("ans", { count: joueur.age })],
+    ["poste", joueur?.poste],
+    ["valeur", joueur?.valeur],
+    joueur?.pret ? ["statut", t("prete")] : ["contrat", joueur?.contrat],
+  ].filter(([, valeur]) => valeur);
+  const lire = creer("div", "fms-lire", ...paragraphes.map(presenterQuestion));
+  const bouton = creer("button", "fms-lire__bouton", t("lire_suite"));
+  bouton.type = "button";
+  bouton.addEventListener("click", () => {
+    lire.classList.add("--ouvert");
+    bouton.remove();
+  });
+  return creer(
+    "div",
+    "fms-vedette --longue",
+    creer("div", "fms-vedette__fiche", image, lignes.length ? creer("dl", "", ...lignes.map(([label, valeur]) => creer("div", "", creer("dt", "", t(label)), creer("dd", "", String(valeur))))) : null),
+    creer(
+      "div",
+      "fms-vedette__texte",
+      creer("h3", "fms-vedette__nom", nom || role),
+      nom && role ? creer("p", "fms-vedette__role", role) : null,
+      lire,
+      bouton
+    )
+  );
 }
 
 function presenterChallenge(partie) {
@@ -370,9 +509,20 @@ function presenterChallenge(partie) {
     }
   });
   const reste = partie.noeuds.filter((n) => n !== sousTitre && !(n.nodeType === 1 && n.matches(".floatl, .floatr") && estVide(n)));
-  carte.append(visuel, creer("div", "", creer("h3", "", nom ? t("challenge_nom", { nom }) : t("challenge")), ...enParagraphes(reste)));
+  const blocs = enParagraphes(reste);
+  // Un challenge détaillé (règles, étapes) : la présentation dans la carte, la suite en dessous
+  const detaille =
+    blocs.some((n) => n.matches("ul, ol, .md-table")) && blocs.reduce((somme, n) => somme + n.textContent.trim().length, 0) > 1200;
+  let total = 0;
+  const coupe = detaille ? blocs.findIndex((n, i) => (total += n.textContent.trim().length) > 620 && i > 0 || !n.matches("p") || toutEnGras(n)) : -1;
+  const presentation = coupe < 0 ? blocs : blocs.slice(0, coupe);
+  carte.append(visuel, creer("div", "", creer("h3", "", nom ? t("challenge_nom", { nom }) : t("challenge")), ...presentation));
   sousTitre?.remove();
   partie.titre.after(carte);
+  if (coupe >= 0) {
+    carte.classList.add("--detaille");
+    carte.after(presenterRegles(blocs.slice(coupe)));
+  }
   // Le nom est déjà dans la carte
   partie.titre.classList.add("--discret");
 }
@@ -427,9 +577,14 @@ export default function presenterGuide(message, outils) {
     (n) => !n.matches(".fms-guide-banniere, [data-wrap='essentiel'], br") && !estVide(n)
   );
   // Sinon, le mot d'accueil (« Bonjour à tous… ») passe devant ce titre
+  const bonjour = debut[0]?.matches("p") && /^(bonjour|bonsoir|salut|hello|coucou|bienvenue)/.test(cle(debut[0].textContent));
+  const rangFiche = debut.findIndex((n) => n.matches(".fms-fiche-club"));
+  // « Bonjour à tous ! » tout seul : la suite est encore l'introduction, si le club est présenté après la fiche
+  const longAccueil =
+    bonjour && debut[0].textContent.trim().length < 60 && debut.slice(0, rangFiche).every((n) => n.matches("p")) && debut[rangFiche + 1]?.matches("p");
   const accueil = club
     ? debut.slice(0, Math.max(debut.indexOf(club.titre), 0))
-    : debut.slice(0, debut[0]?.matches("p") && /^(bonjour|bonsoir|salut|hello|coucou|bienvenue)/.test(cle(debut[0].textContent)) ? 1 : 0);
+    : debut.slice(0, bonjour ? Math.max(longAccueil ? rangFiche : 1, 1) : 0);
   accueil.forEach((n) => n.classList.add("fms-guide-intro"));
   const premier = debut[accueil.length];
   if (premier && !premier.matches("h1")) {
@@ -444,19 +599,23 @@ export default function presenterGuide(message, outils) {
     const tableau = partie.noeuds.find((n) => n.nodeType === 1 && lireJoueurs(n));
     if (tableau) {
       const tous = lireJoueurs(tableau);
+      const nomGroupe = { jeunestalents: "jeunes", joueurscles: "cles", joueurspretes: "pretes" }[partie.cle];
+      const rangDe = (joueur) => joueur.groupes[0] ?? nomGroupe;
+      tous.forEach((joueur) => (joueur.pret = joueur.groupes.includes("pretes") || nomGroupe === "pretes"));
       effectif.push(...tous);
+      const { portraits, textes } = trierTextes(partie, tableau, tous, (joueur) => (rangDe(joueur) ? t(`role_${rangDe(joueur)}`) : ""));
+      partie.portraits = portraits;
       if (tous.some(({ groupes: rangs }) => rangs.length)) {
         // Un joueur sans groupe n'est dans aucun onglet, mais sa fiche sert sur le terrain
         ["cles", "pretes", "jeunes"].forEach((rang) => {
           const choisis = tous.filter(({ groupes: rangs }) => rangs.includes(rang));
           if (choisis.length) {
-            groupes.push({ nom: t(rang), joueurs: choisis, partie, tableau });
+            groupes.push({ nom: t(rang), joueurs: choisis, partie, tableau, textes });
           }
         });
         return;
       }
-      const nom = { jeunestalents: "jeunes", joueurscles: "cles", joueurspretes: "pretes" }[partie.cle];
-      groupes.push({ nom: nom ? t(nom) : sansCapitales(partie.titre.textContent), joueurs: tous, partie, tableau });
+      groupes.push({ nom: nomGroupe ? t(nomGroupe) : sansCapitales(partie.titre.textContent), joueurs: tous, partie, tableau, textes });
       return;
     }
     const traductions = ["infras", "tactique", "bilan", "challenge", "recommandations", "transfert"];
@@ -468,30 +627,39 @@ export default function presenterGuide(message, outils) {
       presenterInfrastructures(partie);
     } else if (section === "challenge") {
       presenterChallenge(partie);
+    } else if (section === "bilan") {
+      trouverBilan(partie.noeuds);
     } else if (section === "recommandations") {
       partie.noeuds.filter((n) => n.nodeName === "OL").forEach(presenterConseils);
+      // Une seule phrase écrite tout en gras : celle à retenir
+      const fortes = partie.noeuds.filter((n) => toutEnGras(n) && n.textContent.trim().length > 40 && n.textContent.trim().length < 220);
+      if (fortes.length === 1) {
+        fortes[0].classList.add("fms-guide-phrase");
+      }
     }
   });
 
-  const vedettes = suite.filter(
-    (partie) => ["joueur", "jeune", "transfert"].includes(partie.section) && presenterVedette(partie, effectif, resume)
-  );
+  const vedettes = suite
+    .flatMap((partie) => [...(partie.portraits ?? []), partie])
+    .filter((partie) => ["joueur", "jeune", "transfert", "portrait"].includes(partie.section) && presenterVedette(partie, effectif, resume, post?.username));
+  const aSuivre = vedettes.filter(({ section }) => section !== "transfert");
+  // Une photo à gauche, la suivante à droite
+  aSuivre.forEach(({ vedette }, rang) => vedette.classList.toggle("--droite", rang % 2 === 1));
   const transfert = suite.find(({ section }) => section === "transfert");
   if (transfert) {
     nommer(transfert.titre, t("transfert"), "transfert");
     if (transfert.vedette) {
-      transfert.titre.after(transfert.vedette);
+      transfert.titre.after(transfert.vedette, ...(transfert.idees ? [transfert.idees] : []));
     }
   }
 
   // Un seul bloc pour tous les tableaux de joueurs, puis les joueurs mis en avant
   if (groupes.length) {
-    const aSuivre = vedettes.filter(({ section }) => section !== "transfert");
     const debut = groupes[0].partie.titre;
     debut.before(nouveauTitre(t("effectif"), "effectif"), presenterEffectif(groupes));
     if (aSuivre.length) {
       debut.before(nouveauTitre(t("suivre"), "suivre"), ...aSuivre.map(({ vedette }) => vedette));
-      aSuivre.forEach(({ titre }) => titre.remove());
+      aSuivre.forEach(({ titre }) => titre?.remove());
     }
     groupes.forEach(({ partie, tableau }) => {
       partie.titre.remove();
@@ -502,11 +670,13 @@ export default function presenterGuide(message, outils) {
   // Sans bloc « essentiel », un résumé fait de ce que le guide dit déjà
   if (!essentiel) {
     const nomDe = (section) => suite.find((partie) => partie.section === section)?.nom;
+    const jeunes = aSuivre.filter(({ joueur, role }) => joueur && role === t("role_jeunes")).map(({ joueur }) => joueur.nom);
     const lignes = [
       ["systeme", systeme],
       ["joueur_a_suivre", nomDe("joueur")],
-      ["jeune_a_suivre", nomDe("jeune")],
+      nomDe("jeune") || jeunes.length < 2 ? ["jeune_a_suivre", nomDe("jeune") ?? jeunes[0]] : ["jeunes_a_suivre", t("et", { debut: jeunes.slice(0, -1).join(", "), fin: jeunes.at(-1) })],
       ["challenge_court", nomDe("challenge")],
+      ["transfert_court", nomDe("transfert")],
       ["budget", fiche?.lignes.find(({ nom }) => cle(nom) === "budgettransferts")?.valeur],
     ].filter(([, valeur]) => valeur);
     if (lignes.length > 2) {
@@ -521,19 +691,34 @@ export default function presenterGuide(message, outils) {
       presenterEssentiel(bloc, aller);
       message.prepend(bloc);
     } else if (bloc.dataset.wrap === "tactique") {
-      const portraits = vedettes.filter(({ nom }) => nom).map(({ nom, portrait }) => ({ nom, image: portrait }));
-      presenterTactique(bloc, effectif, portraits);
+      const portraits = vedettes.filter(({ nom }) => nom).map(({ nom, portrait, vedette, section }) => ({ nom, image: portrait, element: section === "transfert" ? null : vedette }));
+      const partie = suite.find(({ noeuds }) => noeuds.includes(bloc));
+      presenterTactique(bloc, effectif, portraits, reunir(partie?.noeuds ?? []).filter((n) => n.nodeName === "P"));
     } else if (bloc.dataset.wrap === "bilan") {
       presenterBilan(bloc);
     }
   });
   message.querySelectorAll(":scope > :is(p, br)").forEach((n) => estVide(n) && n.remove());
 
-  const sections = [...message.querySelectorAll(".fms-guide-titre")].map((element) => ({
+  // « : », « ! » et « ? » ne passent jamais seuls à la ligne
+  const textes = document.createTreeWalker(message, NodeFilter.SHOW_TEXT);
+  while (textes.nextNode()) {
+    const noeud = textes.currentNode;
+    if (/ [:;!?»]/.test(noeud.data) && !noeud.parentElement.closest("code, pre")) {
+      noeud.data = noeud.data.replace(/ (?=[:;!?»])/g, "\u00a0");
+    }
+  }
+
+  const titres = [...message.querySelectorAll(".fms-guide-titre")].map((element) => ({
     nom: element.textContent,
     element,
   }));
-  const puces = creer("nav", "fms-guide-puces", ...sections.map(({ nom, element }) => {
+  // Des portraits détaillés ont chacun leur ligne dans le sommaire de droite
+  const joueurs = aSuivre.some(({ longue }) => longue) ? aSuivre.filter(({ nom }) => nom) : [];
+  const sections = titres.flatMap((section) =>
+    section.element.id === "fms-suivre" ? [section, ...joueurs.map(({ nom, vedette }) => ({ nom, element: vedette, sous: true }))] : section
+  );
+  const puces = creer("nav", "fms-guide-puces", ...titres.map(({ nom, element }) => {
     const bouton = creer("button", "", nom);
     bouton.type = "button";
     bouton.addEventListener("click", () => element.scrollIntoView({ block: "start" }));

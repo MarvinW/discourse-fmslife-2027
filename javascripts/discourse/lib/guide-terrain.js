@@ -89,15 +89,61 @@ const memePoste = (a, b) => couloir(a) === couloir(b);
 
 const nomPoste = ({ role, cote }) => t(`poste_${role}_${cote}`.toLowerCase());
 
-export default function presenterTactique(bloc, effectif = [], portraits = []) {
+// Dans le texte, le nom d'un joueur du terrain ouvre sa fiche (une fois par paragraphe)
+function rendreCliquables(paragraphes, joueurs, montrer) {
+  const pions = new Map(
+    joueurs.map(({ nom, pion }) => [sansInitiale(nom).replace(/’/g, "'"), pion]).filter(([nom]) => nom.length > 2)
+  );
+  const noms = [...pions.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map((nom) => nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"));
+  if (!noms.length) {
+    return;
+  }
+  const modele = new RegExp(`(?<![\\p{L}-])(${noms.join("|")})(?![\\p{L}-])`, "u");
+  paragraphes.forEach((p) => {
+    const vus = new Set();
+    const marche = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    const textes = [];
+    while (marche.nextNode()) {
+      if (!marche.currentNode.parentElement.closest("a, button, code")) {
+        textes.push(marche.currentNode);
+      }
+    }
+    textes.forEach((texte) => {
+      const morceaux = texte.data.split(modele);
+      if (morceaux.length < 2) {
+        return;
+      }
+      // split avec un groupe : un morceau sur deux est un nom
+      texte.replaceWith(
+        ...morceaux.map((morceau, rang) => {
+          const pion = rang % 2 ? pions.get(morceau.replace(/’/g, "'")) : null;
+          if (!pion || vus.has(pion)) {
+            return morceau;
+          }
+          vus.add(pion);
+          const bouton = creer("button", "fms-cite", morceau);
+          bouton.type = "button";
+          bouton.addEventListener("click", () => montrer(pion));
+          return bouton;
+        })
+      );
+    });
+  });
+}
+
+export default function presenterTactique(bloc, effectif = [], portraits = [], autour = []) {
   const blesses = [];
+  const banc = [];
   const recrues = [];
   const systemes = [];
   const oublis = [];
   bloc.querySelectorAll("li").forEach((li) => {
     // « Blessé : DD T.Santos | ce que ça change | retour », « Recrue : DD K.Sildillia | pourquoi »
     const [mot, suite] = couper(li.textContent);
-    const genre = /^blesse/.test(cle(mot)) ? blesses : /^(recrue|transfert|renfort)/.test(cle(mot)) ? recrues : null;
+    // « Banc : MC Dupont et Durand | ce qu'ils apportent »
+    const genre = /^(banc|remplacant|surlebanc)/.test(cle(mot)) ? banc : /^blesse/.test(cle(mot)) ? blesses : /^(recrue|transfert|renfort)/.test(cle(mot)) ? recrues : null;
     if (genre && suite) {
       const [qui, texte = "", retour = ""] = suite.split("|").map((morceau) => morceau.trim());
       const joueur = lireJoueur(qui);
@@ -201,7 +247,7 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
   }
 
   function dehors({ target }) {
-    if (!terrain.isConnected || !target.closest?.(".fms-pion, .fms-pion-fiche, .fms-pion-blesses")) {
+    if (!terrain.isConnected || !target.closest?.(".fms-pion, .fms-pion-fiche, .fms-pion-blesses, .fms-cite")) {
       fermer();
     }
   }
@@ -220,10 +266,17 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
     pion?.focus({ preventScroll: true });
   }
 
-  function remplirFiche(joueur) {
+  function trouverConnu(joueur) {
     const connus = effectif.filter(({ prenom, nom }) => memePersonne(joueur.nom, prenom, nom));
     // Deux joueurs possibles : aucun chiffre plutôt que ceux d'un autre
-    const connu = connus.every((c) => c.prenom === connus[0].prenom && c.age === connus[0].age) ? connus[0] : null;
+    return connus.every((c) => c.prenom === connus[0].prenom && c.age === connus[0].age) ? connus[0] : null;
+  }
+
+  // La recrue n'est pas au club : elle ne porte jamais la marque d'un prêté
+  const estPrete = (joueur) => !joueur.arrivee && !!trouverConnu(joueur)?.pret;
+
+  function remplirFiche(joueur) {
+    const connu = trouverConnu(joueur);
     const portrait = trouverPortrait(joueur.nom, portraits);
     const nom = connu ? `${connu.prenom} ${connu.nom}`.trim() : (portrait?.nom ?? joueur.blesse?.nom ?? joueur.nom);
     const chiffres = connu
@@ -243,6 +296,9 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
     } else if (joueur.faible) {
       notes.push(creer("p", "", t("poste_a_renforcer")));
     }
+    if (estPrete(joueur)) {
+      notes.push(creer("p", "", creer("b", "--alerte", t("en_pret_ici"))));
+    }
     if (joueur.arrivee) {
       notes.push(creer("p", "", joueur.texte ? phrase(joueur.texte) : t("recrue_remplace", { nom: joueur.remplace })));
     }
@@ -260,6 +316,14 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
         pions.get(pion).focus({ preventScroll: true });
       });
     }
+    const lire = portrait?.element ? creer("button", "fms-pion-fiche__lien", t("lire_portrait")) : null;
+    if (lire) {
+      lire.type = "button";
+      lire.addEventListener("click", () => {
+        fermer();
+        portrait.element.scrollIntoView({ block: "start" });
+      });
+    }
     fiche.replaceChildren(
       croix,
       creer(
@@ -272,7 +336,7 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
         ? [creer("div", "fms-vedette__chiffres", ...chiffres.map(([label, valeur]) => creer("span", "", creer("b", "", String(valeur)), t(label))))]
         : []),
       ...notes,
-      ...(essayer ? [essayer] : [])
+      ...[essayer, lire].filter(Boolean)
     );
   }
 
@@ -319,10 +383,10 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
         pion.classList.toggle("--long", joueur.code.length > 2);
         pion.style.setProperty("--x", joueur.x);
         pion.style.setProperty("--y", joueur.y);
-        pion.firstChild.replaceChildren(joueur.code, ...(joueur.blesse ? [creer("em", "fms-croix")] : []));
+        pion.firstChild.replaceChildren(joueur.code, ...(joueur.blesse ? [creer("em", "fms-croix")] : estPrete(joueur) ? [creer("em", "fms-prete")] : []));
         pion.setAttribute(
           "aria-label",
-          [joueur.nom, nomPoste(joueur), joueur.blesse && t("blesse"), joueur.faible && t("a_renforcer"), joueur.arrivee && t("recrue")].filter(Boolean).join(", ")
+          [joueur.nom, nomPoste(joueur), joueur.blesse && t("blesse"), joueur.faible && t("a_renforcer"), estPrete(joueur) && t("en_pret"), joueur.arrivee && t("recrue")].filter(Boolean).join(", ")
         );
       }
     });
@@ -332,6 +396,7 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
       [presents.some((j) => j.blesse && !j.faible), "fms-croix", "blesse"],
       [presents.some((j) => j.faible && !j.blesse), "--faible", "a_renforcer"],
       [presents.some((j) => j.arrivee), "--recrue", "recrue"],
+      [presents.some((j) => estPrete(j) && !j.blesse), "fms-prete", "en_pret"],
     ].filter(([present]) => present);
     legende.hidden = !reperes.length;
     legende.replaceChildren(...reperes.map(([, classe, texte]) => creer("span", "", creer("i", classe), t(texte))));
@@ -352,6 +417,19 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
     terrain.scrollIntoView({ block: "center" });
     ouvrir(trouver(systeme).pion);
   }
+
+  function montrer(pion) {
+    const aPion = ({ joueurs }) => joueurs.some((joueur) => joueur.pion === pion);
+    choisi = aPion(choisi) ? choisi : systemes.find(aPion);
+    avec = false;
+    fermer();
+    terrain.scrollIntoView({ block: "center" });
+    ouvrir(pion);
+  }
+
+  const remplacants = banc.map(({ code, nom, texte }) =>
+    creer("div", "fms-pion-blesse", creer("em", "", code), creer("span", "", creer("b", "", nom), texte ? phrase(texte) : null))
+  );
 
   const liste = blesses.map((blesse) => {
     const cible = systemes.some(({ joueurs }) => joueurs.some((j) => j.blesse === blesse || memePoste(j, blesse)));
@@ -387,8 +465,10 @@ export default function presenterTactique(bloc, effectif = [], portraits = []) {
     erreurs,
     ...(liste.length ? [creer("div", "fms-pion-blesses", creer("h3", "", t("infirmerie")), ...liste)] : []),
     ...systemes.flatMap(({ textes }) => textes),
-    ...communs
+    ...communs,
+    ...(remplacants.length ? [creer("div", "fms-pion-blesses", creer("h3", "", t("banc")), ...remplacants)] : [])
   );
+  rendreCliquables([...systemes.flatMap(({ textes }) => textes), ...communs, ...autour], systemes.flatMap(({ joueurs }) => joueurs), montrer);
   bloc.classList.add("fms-tactique");
   dessiner();
 }
