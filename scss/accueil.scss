@@ -352,7 +352,8 @@ body.fms-page-accueil #whos-online {
 
   img {
     flex: none;
-    width: 120px;
+    /* Suit la largeur de la colonne, sans écraser le titre */
+    width: clamp(120px, 38%, 200px);
     aspect-ratio: 17 / 10;
     border-radius: 10px;
     object-fit: cover;
@@ -374,8 +375,7 @@ body.fms-page-accueil #whos-online {
     align-items: flex-start;
 
     img {
-      width: 84px;
-      border-radius: 8px;
+      width: clamp(112px, 42%, 180px);
     }
 
     h3 {
