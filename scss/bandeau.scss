@@ -87,6 +87,32 @@ a.fms-pastille:is(:link, :visited) {
   color: var(--primary);
 }
 
+/* À droite des pastilles : du texte seul, qui ne leur fait pas concurrence */
+.fms-utiles {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-left: auto;
+  padding-right: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+
+  a:is(:link, :visited) {
+    color: var(--n-doux);
+  }
+
+  a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Le lien remplace la ligne épinglée, dans « Récents » seulement */
+body:has(.fms-utiles.--recents) .topic-list-item.pinned.fms-a-son-lien {
+  display: none;
+}
+
 .fms-pastille[aria-current] {
   background: var(--n-carte-haute);
   font-weight: 600;

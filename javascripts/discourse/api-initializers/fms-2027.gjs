@@ -37,6 +37,7 @@ import installerAccent from "../lib/accent";
 import presenterArticle from "../lib/article";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
+import { numeroSujet } from "../lib/donnees-accueil";
 import { estEpisode } from "../lib/episode";
 import presenterFiches from "../lib/fiches";
 import presenterGuide from "../lib/guide-page";
@@ -168,6 +169,15 @@ export default apiInitializer((api) => {
   api.registerValueTransformer("topic-list-class", ({ value: classes, context }) => {
     if (context.listContext === "discovery") {
       classes.push("fms-liste");
+    }
+    return classes;
+  });
+
+  // Un sujet qui a son lien à droite des pastilles n'est pas répété en tête de « Récents » (bandeau.scss)
+  const avecLien = new Set((settings.liens_utiles ?? []).map(({ url }) => Number(numeroSujet(url))));
+  api.registerValueTransformer("topic-list-item-class", ({ value: classes, context }) => {
+    if (avecLien.has(context.topic?.id)) {
+      classes.push("fms-a-son-lien");
     }
     return classes;
   });

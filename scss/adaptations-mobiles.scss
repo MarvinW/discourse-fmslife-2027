@@ -43,6 +43,18 @@
   flex: none;
 }
 
+.fms-utiles {
+  flex: none;
+  margin-left: 6px;
+  padding-right: 14px;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .topic-list,
 .topic-list .topic-list-body {
   display: block;

@@ -93,6 +93,26 @@ pastilles:
   description:
     fr: "Pastilles de catégories au-dessus de la liste des sujets."
     en: "Category chips above the topic list."
+liens_utiles:
+  type: objects
+  default:
+    - nom: "Soutenir FMSLife"
+      url: "/t/soutiens-fmslife-fr/15707"
+    - nom: "Partenaire Amazon"
+      url: "/t/programme-partenaires-amazon/41"
+  schema:
+    name: "lien"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      url:
+        type: string
+        required: true
+  description:
+    fr: "Petits liens discrets à droite des pastilles. Un sujet épinglé qui y figure n'est plus affiché en tête de « Récents » avec ce thème ; il reste épinglé, et visible partout ailleurs. Vide : aucun lien, les sujets épinglés reviennent."
+    en: "Small quiet links to the right of the chips. A pinned topic listed here is no longer shown at the top of “Latest” with this theme; it stays pinned, and visible everywhere else. Empty: no links, pinned topics come back."
 portes:
   type: objects
   default:
