@@ -7,8 +7,11 @@ import Liked from "discourse/lib/notification-types/liked";
 import Mentioned from "discourse/lib/notification-types/mentioned";
 import Replied from "discourse/lib/notification-types/replied";
 import { getRenderDirector } from "discourse/lib/notification-types-manager";
+import { emojiUnescape } from "discourse/lib/text";
 import { escapeExpression } from "discourse/lib/utilities";
 import { i18n } from "discourse-i18n";
+import { lireEmblemes } from "./emblemes";
+import titreAffiche from "./titre-affiche";
 
 const texte = (cle, options) => i18n(themePrefix(`notifications.${cle}`), options);
 
@@ -27,6 +30,27 @@ const PHRASES = {
 function phrase(nom, cle) {
   const gras = `<b>${escapeExpression(nom)}</b>`;
   return trustHTML(cle ? `${gras} ${escapeExpression(texte(cle))}` : gras);
+}
+
+// Le titre du sujet comme dans les listes : drapeau et écusson devant, sans les images-étiquettes.
+// La saison est écrite dessous, à côté de la catégorie (fms-notif-bas.gjs).
+function titreDuSujet(description) {
+  if (!description) {
+    return description;
+  }
+  const html =
+    typeof description === "string"
+      ? emojiUnescape(escapeExpression(description))
+      : description.toString();
+  const emblemes = lireEmblemes(html)
+    .map(
+      ({ nom, src, ecusson }) =>
+        `<img class="${ecusson ? "--ecusson" : "--drapeau"}" src="${escapeExpression(src)}" alt="${escapeExpression(nom)}">`
+    )
+    .join("");
+  return trustHTML(
+    (emblemes && `<span class="fms-emblemes">${emblemes}</span>`) + titreAffiche(html)
+  );
 }
 
 function regrouperBadges(liste, typeBadge) {
@@ -82,6 +106,10 @@ export default function installerNotifications(api) {
           }
           return phrase(nom, pluriel ? "liked_pluriel" : cle);
         }
+
+        get description() {
+          return titreDuSujet(super.description);
+        }
       };
     });
   });
@@ -103,6 +131,10 @@ export default function installerNotifications(api) {
             return phrase(nom);
           }
           return phrase(nom, count > 1 ? "reaction_pluriel" : "reaction");
+        }
+
+        get description() {
+          return titreDuSujet(super.description);
         }
       }
   );

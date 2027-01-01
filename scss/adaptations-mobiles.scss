@@ -3,7 +3,8 @@
   height: 60px;
 }
 
-.d-header .home-logo-wrapper-outlet .title > a {
+.d-header .home-logo-wrapper-outlet .title > a,
+.no-ember .d-header .title > a {
   width: 92px;
   height: 38px;
 }

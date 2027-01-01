@@ -1,0 +1,346 @@
+/* Page introuvable ou privée. Ouverte depuis un autre site, elle arrive toute faite du serveur, sans
+   le code du thème : tout tient donc dans ces styles, textes français compris. Les autres langues
+   gardent les mots de Discourse. */
+.page-not-found {
+  display: grid;
+  grid-template:
+    "titre dessin"
+    "champ dessin"
+    "retour dessin" / minmax(0, 1fr) 340px;
+  align-content: center;
+  gap: 0 40px;
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: 0 auto 34px;
+  padding: 40px 0 34px 44px;
+  overflow: hidden;
+  border: 1px solid var(--n-trait);
+  border-radius: 24px;
+  background: var(--n-carte);
+
+  .heading,
+  .title_wrapper,
+  > .row {
+    display: contents;
+  }
+
+  h1.title {
+    grid-area: titre;
+    margin: 0 0 22px;
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  &:lang(fr) h1.title {
+    font-size: 0;
+    letter-spacing: 0;
+
+    &::before {
+      content: "Hors-jeu\a0!";
+      display: block;
+      font-size: 46px;
+      letter-spacing: -0.035em;
+    }
+
+    &::after {
+      content: "Cette page n’existe plus, a changé d’adresse ou n’est ouverte qu’à certains membres.";
+      display: block;
+      max-width: 44ch;
+      margin-top: 14px;
+      color: var(--n-doux);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+  }
+
+  /* Un joueur hors-jeu, à la place du dessin de Discourse */
+  .illustration-not-found {
+    position: relative;
+    grid-area: dessin;
+    align-self: center;
+    width: 340px;
+    aspect-ratio: 340 / 250;
+
+    svg {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--n-doux);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 250' fill='none'%3E%3Cg stroke='%23000' stroke-width='2' stroke-opacity='.45'%3E%3Cpath d='M14 260V26h400'/%3E%3Cpath d='M110 26v70h170V26M150 26v28h90V26M165 96a34 34 0 0 0 60 0'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='62' cy='134' r='10'/%3E%3Ccircle cx='136' cy='139' r='10'/%3E%3Ccircle cx='282' cy='136' r='10'/%3E%3C/g%3E%3Cpath d='M126 214C150 180 182 150 204 102' stroke='%23000' stroke-width='2' stroke-dasharray='3 6' stroke-linecap='round'/%3E%3Cpath d='m197 108 8-9 4 12' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='121' cy='222' r='8' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &::after {
+      background: var(--tertiary);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 250' fill='none'%3E%3Cpath d='M0 128h340' stroke='%23000' stroke-width='3' stroke-dasharray='9 8'/%3E%3Ccircle cx='212' cy='82' r='18' stroke='%23000' stroke-width='2' stroke-opacity='.5'/%3E%3Ccircle cx='212' cy='82' r='11' fill='%23000'/%3E%3C/svg%3E");
+    }
+  }
+
+  .page-not-found-search {
+    grid-area: champ;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  form {
+    position: relative;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 0;
+    max-width: 470px;
+    height: 56px;
+    margin: 0;
+    padding: 0 6px 0 0;
+    border: 2px solid var(--n-contour);
+    border-radius: 14px;
+    background: var(--n-fond);
+
+    &:focus-within {
+      border-color: var(--tertiary);
+    }
+  }
+
+  /* L'intitulé du champ reste lu par les lecteurs d'écran */
+  label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .search-input__wrapper {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-input {
+    height: 48px;
+    margin: 0;
+    padding: 0 10px 0 44px;
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--primary);
+    font-size: 16px;
+  }
+
+  .search-input__icon {
+    right: auto;
+    left: 16px;
+    color: var(--n-doux);
+    pointer-events: none;
+  }
+
+  form .btn {
+    flex: none;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-weight: 600;
+  }
+
+  .btn.--home {
+    grid-area: retour;
+    justify-self: start;
+    min-height: 44px;
+    margin: 14px 0 0;
+    padding: 0;
+    background: none;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+
+    &::after {
+      content: "→";
+      margin-left: 8px;
+      color: var(--tertiary);
+    }
+
+    &:hover {
+      color: var(--tertiary);
+    }
+
+    .d-icon {
+      display: none;
+    }
+  }
+}
+
+.page-not-found-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: 0 auto 40px;
+
+  .popular-topics,
+  .recent-topics {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &:lang(fr) h2 {
+    font-size: 0;
+
+    &::before {
+      content: "Ce qui se lit en ce moment";
+      font-size: 18px;
+    }
+  }
+
+  &:lang(fr) .recent-topics h2::before {
+    content: "Derniers messages";
+  }
+
+  .not-found-topic {
+    display: block;
+    margin: 0;
+    padding: 11px 0;
+    border-top: 1px solid var(--n-trait);
+
+    &:nth-of-type(n + 7) {
+      display: none;
+    }
+
+    > a:first-child {
+      display: block;
+      margin: 0;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    > a:first-child:hover {
+      color: var(--tertiary);
+    }
+  }
+
+  .badge-category__wrapper {
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+
+  .badge-category {
+    gap: 7px;
+  }
+
+  .badge-category[class]::before {
+    width: 11px;
+    height: 10px;
+    border-radius: 2px;
+    transform: skewX(-14deg);
+  }
+
+  .badge-category__name {
+    color: oklch(from var(--category-badge-color, var(--n-doux)) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+    font-weight: 600;
+  }
+
+  > div > .btn {
+    margin-top: 4px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--n-doux);
+    font-size: 14px;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .emoji {
+    width: auto;
+    max-width: 28px;
+    height: 20px;
+    margin-right: 2px;
+    object-fit: contain;
+    vertical-align: -4px;
+  }
+
+  /* Les images qui sont des mots : la catégorie est écrite dessous */
+  .emoji:is([title^="story" i], [title^="article" i], [title^="aide" i], [title^="itw" i], [title^="fm1" i], [title^="fm2" i], [title^="fm_" i], [title^="guide" i], [title="fmslifebadge" i], [title^="s1" i], [title^="s2" i], [title^="s3" i], [title^="s4" i], [title^="s5" i], [title^="s6" i], [title^="s7" i], [title^="s8" i], [title^="s9" i], [title="intro" i], [title="graph" i], [title="logos" i], [title="update" i], [title="udpate" i], [title="defi" i], [title="shortlist" i], [title="misc" i], [title="skin" i], [title="kits" i], [title="outils" i], [title="feature" i], [title="player" i], [title="news" i], [title="amazon" i], [title="concours" i], [title="new" i], [title="new1" i], [title="outilstaff" i], [title="staff" i], [title="smileybadge" i], [title="tactic" i], [title="giveaway" i], [title="partner" i], [title="commu" i], [title="new_commu" i], [title="club" i], [title="nation" i], [title="foot" i], [title="music" i], [title="jeux" i], [title="direct" i], [title="live" i], [title="velo" i], [title="f1" i], [title="tennis" i], [title="cinema" i], [title="series" i], [title="manga" i], [title="rugby" i], [title="switch" i], [title="catch" i], [title="pokemon" i], [title="gaming" i], [title="sport" i], [title="informatique" i], [title="quizz" i], [title="steam" i], [title="xbox" i], [title="prono" i], [title="officiel" i], [title="esport" i], [title="hockey" i], [title="mpg" i], [title="nba" i], [title="team" i], [title="interview" i], [title="tdf" i], [title="giro" i], [title="vuelta" i], [title="tournoi" i], [title="wip" i], [title="grootbadge" i], [title="gallery" i], [title="hof_graph" i], [title="vote" i], [title="creation" i], [title="award" i], [title="partie" i], [title="mercato" i], [title="youtube" i], [title="cm01" i]) {
+    display: none;
+  }
+}
+
+/* Ouverte depuis le forum, sur un sujet effacé : il n'y a pas de sujet à quitter */
+body:has(.page-not-found) .fms-retour {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .page-not-found {
+    grid-template:
+      "titre"
+      "champ"
+      "retour"
+      "dessin" / minmax(0, 1fr);
+    padding: 26px 20px 0;
+    border-radius: 18px;
+
+    &:lang(fr) h1.title {
+      margin-bottom: 18px;
+
+      &::before {
+        font-size: 36px;
+      }
+
+      &::after {
+        margin-top: 10px;
+        font-size: 15px;
+      }
+    }
+
+    .search-input {
+      padding-left: 40px;
+    }
+
+    .search-input__icon {
+      left: 13px;
+    }
+
+    form .btn {
+      padding: 0 13px;
+    }
+
+    .illustration-not-found {
+      justify-self: center;
+      width: min(340px, 100%);
+      margin-top: 6px;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .page-not-found-topics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}

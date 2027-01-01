@@ -10,6 +10,7 @@ import FmsBlason from "../components/fms-blason";
 import FmsChapitres from "../components/fms-chapitres";
 import FmsDebutEpisode from "../components/fms-debut-episode";
 import FmsEmblemes from "../components/fms-emblemes";
+import FmsErreur from "../components/fms-erreur";
 import FmsGuideClasse from "../components/fms-guide-classe";
 import FmsGuideCote from "../components/fms-guide-cote";
 import FmsInscription from "../components/fms-inscription";
@@ -30,9 +31,19 @@ import FmsRecitAppel from "../components/fms-recit-appel";
 import FmsRecitAuteur from "../components/fms-recit-auteur";
 import FmsRecitClasse from "../components/fms-recit-classe";
 import FmsRecitHaut from "../components/fms-recit-haut";
+import FmsRechercheDepart from "../components/fms-recherche-depart";
+import FmsRechercheTitres from "../components/fms-recherche-titres";
+import FmsRechercheVide from "../components/fms-recherche-vide";
+import FmsRechercheZones from "../components/fms-recherche-zones";
 import FmsRetour from "../components/fms-retour";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
+import FmsTrouveExtrait from "../components/fms-trouve-extrait";
+import FmsTrouveInfos from "../components/fms-trouve-infos";
+import FmsTrouveRapide from "../components/fms-trouve-rapide";
+import FmsTrouveSaison from "../components/fms-trouve-saison";
+import FmsTrouveTitre from "../components/fms-trouve-titre";
+import FmsVignette from "../components/fms-vignette";
 import FmsZoneListe from "../components/fms-zone-liste";
 import mettreAPart from "../lib/a-part";
 import installerAccent from "../lib/accent";
@@ -106,6 +117,8 @@ const AvatarMobile = <template>
   {{/if}}
 </template>;
 
+const TrouveVignette = <template><FmsVignette @topic={{@outletArgs.post.topic}} /></template>;
+
 const RetourEntete = <template><FmsRetour @style="--entete" /></template>;
 
 const RetourHaut = <template><FmsRetour @style="--haut" /></template>;
@@ -158,6 +171,7 @@ export default apiInitializer((api) => {
   api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);
   api.renderInOutlet("discovery-above", FmsPuces);
   api.renderInOutlet("discovery-list-area", FmsZoneListe);
+  api.renderInOutlet("topic-above-post-stream", FmsErreur);
   api.renderInOutlet("topic-above-post-stream", RetourHaut);
   api.renderInOutlet("topic-above-post-stream", FmsRecitHaut);
   api.renderInOutlet("topic-category-wrapper", FmsRecitAuteur);
@@ -168,6 +182,17 @@ export default apiInitializer((api) => {
   api.renderInOutlet("topic-area-bottom", FmsArticleClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitAppel);
+  // Recherche : la page, puis le menu qui s'ouvre sous le champ de la barre du haut
+  api.renderBeforeWrapperOutlet("full-page-search-filters", FmsRechercheZones);
+  api.renderInOutlet("full-page-search-below-search-header", FmsRechercheTitres);
+  api.renderInOutlet("full-page-search-before-results", FmsRechercheVide);
+  api.renderInOutlet("search-results-topic-avatar-wrapper", TrouveVignette);
+  api.renderInOutlet("search-results-topic-title-suffix", FmsTrouveTitre);
+  api.renderInOutlet("search-result-entry-blurb-wrapper", FmsTrouveExtrait);
+  api.renderBeforeWrapperOutlet("search-result-entry-stats-wrapper", FmsTrouveInfos);
+  api.renderInOutlet("search-menu-results-topic-title-suffix", FmsTrouveRapide);
+  api.renderInOutlet("search-menu-results-topic-tags-wrapper", FmsTrouveSaison);
+  api.renderAfterWrapperOutlet("search-menu-initial-options", FmsRechercheDepart);
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
   api.renderInOutlet("above-category-heading", FmsBandeau);
   api.renderInOutlet("topic-list-before-status", FmsEmblemes);

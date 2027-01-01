@@ -16,7 +16,9 @@
 }
 
 /* Logo : les formes viennent des fichiers du thème, les deux tons de l'accent (base.scss) */
-.d-header .home-logo-wrapper-outlet .title > a {
+/* « .no-ember » : les pages que le serveur envoie toutes faites (page introuvable) */
+.d-header .home-logo-wrapper-outlet .title > a,
+.no-ember .d-header .title > a {
   position: relative;
   display: block;
   width: 104px;
@@ -41,7 +43,8 @@
 
 /* Le logo garde sa taille : c'est la recherche qui rétrécit */
 .d-header .home-logo-wrapper-outlet,
-.d-header .home-logo-wrapper-outlet .title {
+.d-header .home-logo-wrapper-outlet .title,
+.no-ember .d-header .title {
   flex: none;
 }
 

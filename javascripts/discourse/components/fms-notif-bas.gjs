@@ -3,8 +3,10 @@ import { service } from "@ember/service";
 import { trustHTML } from "@ember/template";
 import Category from "discourse/models/category";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
+import FmsTrouveSaison from "./fms-trouve-saison";
 
-// Sous une notification : la catégorie du sujet (quand le forum la connaît déjà) et la date
+// Sous une notification : la catégorie du sujet (quand le forum la connaît déjà),
+// la saison du récit et la date
 export default class FmsNotifBas extends Component {
   @service topicTrackingState;
 
@@ -18,6 +20,10 @@ export default class FmsNotifBas extends Component {
     return etat?.category_id ? Category.findById(etat.category_id) : null;
   }
 
+  get titre() {
+    return this.notification.fancy_title ?? this.notification.data?.topic_title ?? "";
+  }
+
   get couleur() {
     return trustHTML(`--fms-cat:#${this.categorie.color.replace(/[^0-9a-f]/gi, "")}`);
   }
@@ -28,6 +34,7 @@ export default class FmsNotifBas extends Component {
         {{#if this.categorie}}
           <span class="fms-notif-bas__cat" style={{this.couleur}}>{{this.categorie.name}}</span>
         {{/if}}
+        <FmsTrouveSaison @titre={{this.titre}} />
         {{dFormatDate this.notification.created_at format="medium-with-ago" noTitle="true"}}
       </div>
     {{/if}}

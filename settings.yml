@@ -93,6 +93,24 @@ pastilles:
   description:
     fr: "Pastilles de catégories au-dessus de la liste des sujets."
     en: "Category chips above the topic list."
+recherche_zones:
+  type: objects
+  default:
+    - nom: "Archives"
+      url: "/c/archives/13"
+  schema:
+    name: "zone"
+    identifier: nom
+    properties:
+      nom:
+        type: string
+        required: true
+      url:
+        type: string
+        required: true
+  description:
+    fr: "Page de recherche : rubriques proposées en plus de celles des pastilles, pour limiter la recherche en un clic."
+    en: "Search page: sections offered in addition to the category chips, to narrow a search in one click."
 liens_utiles:
   type: objects
   default:

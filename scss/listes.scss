@@ -156,7 +156,7 @@
 }
 
 /* Même repère pour toutes les catégories, y compris celles réglées avec une icône */
-.topic-list .badge-category.--style-icon {
+:is(.topic-list, .fps-result, .search-result-topic, .page-not-found-topics, .fms-lien-infos) .badge-category.--style-icon {
   > .d-icon {
     display: none;
   }

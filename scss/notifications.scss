@@ -204,6 +204,17 @@
     white-space: nowrap;
   }
 
+  .item-description .fms-emblemes {
+    margin-right: 7px;
+    vertical-align: -4px;
+
+    img {
+      height: 18px;
+      max-width: 28px;
+      object-fit: contain;
+    }
+  }
+
   li.notification {
     --fms-type: #6cb2ff;
     display: grid;
