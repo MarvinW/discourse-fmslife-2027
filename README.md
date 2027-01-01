@@ -34,6 +34,13 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Mode Jour** (`lib/couleurs.js`) : les textes trop pâles pour leur fond sont foncés à l'affichage, en gardant leur teinte ; le blanc prend la couleur du texte. Les modules du pack ne changent pas
 - **Bannières au texte blanc** (`lib/images-pales.js`) : en mode Jour, une ombre portée les rend lisibles, dans les messages, le bandeau du récit et l'accueil ; reconnues à leur fond transparent et à leurs pixels clairs
 - **Mode Nuit** (`lib/couleurs.js`) : l'inverse, les textes trop sombres (titres bleu marine, rouge foncé, noirs) sont éclaircis en gardant leur teinte ; le noir et le gris prennent la couleur du texte
+- **Tableaux modernes** (`lib/tableaux-modernes.js`, `scss/tableaux.scss`) : hors récits, chaque tableau prend la présentation de son contenu, reconnu à ses titres de colonnes. Le message n'est pas modifié et l'ordre de l'auteur est gardé
+  - listes de joueurs (`lib/tableaux-joueurs.js`) : au moins « Nom » ou « Joueur » et deux colonnes parmi Prénom, Nationalité, Âge, Poste, Club, Valeur, Salaire, Expire le. À partir de 12 lignes, recherche et filtre par poste ; tri par colonne ; 10 lignes affichées
+  - fiches (`lib/tableaux-fiches.js`) : « Information | Contenu », « Caractéristiques | Valeur », ou deux colonnes dont les noms sont connus (âge, club, stade…). Un nombre entre parenthèses à la fin ressort
+  - palmarès (`lib/tableaux-palmares.js`) : « Compétition | Nombre de titres | Date », et les saisons « Compétition | 2024-2025 | … ». Ces deux-là servent aussi dans les Team Guides
+  - dossiers où copier un fichier : « OS | Chemin d'installation »
+  - pays : « Drapeau | Pays | Niveau » ; l'émoji `:new1:` donne « Nouveau »
+  - tous les autres : une carte ; « V », « N », « D » en couleur. Trop large pour la page, chaque ligne devient un petit bloc
 - **Anciens tableaux restés en texte** (`lib/tableaux-texte.js`) : ceux dont la ligne de tirets n'a pas autant de colonnes que les titres s'affichaient avec des « | » ; ils redeviennent des tableaux à l'affichage, hors récits. Le message n'est pas modifié
 - **Mode Nuit, anciens habillages** : le nom de l'auteur, les liens trop sombres, l'onglet actif sur téléphone et le texte du bouton « Nouveau sujet » restent lisibles quand l'habillage impose une couleur foncée
 - **Ligne choisie** dans une liste : pas de barre au clic, un contour au clavier

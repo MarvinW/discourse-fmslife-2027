@@ -50,6 +50,7 @@ import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
 import installerRangs from "../lib/rangs";
 import suivreTableaux from "../lib/tableaux";
+import presenterTableaux from "../lib/tableaux-modernes";
 import reparerTableaux from "../lib/tableaux-texte";
 import presenterTelechargements from "../lib/telechargements";
 
@@ -127,6 +128,7 @@ export default apiInitializer((api) => {
   api.decorateCookedElement(presenterTelechargements);
   api.decorateCookedElement(presenterBoutique, { onlyStream: true });
   api.decorateCookedElement(presenterLiensSujets, { onlyStream: true });
+  api.decorateCookedElement(presenterTableaux, { onlyStream: true });
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);

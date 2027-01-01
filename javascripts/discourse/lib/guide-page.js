@@ -1,10 +1,11 @@
 import { i18n } from "discourse-i18n";
 import lireImage from "./couleur-image";
-import { cle, estPhotoEntete, lireFiche, lireJoueurs, lireNiveau, lirePostes, nomPropre, sansCapitales } from "./guide";
+import { cle, estPhotoEntete, lireFiche, lireJoueurs, lireNiveau, nomPropre, sansCapitales } from "./guide";
 import { couper, creer, lireEssentiel, presenterAttention, presenterBilan, presenterConseils, presenterEssentiel, presenterQuestion, presenterRegles, toutEnGras, trouverBilan } from "./guide-blocs";
 import etat from "./guide-etat";
 import proposerSuite from "./guide-suite";
 import presenterTactique from "./guide-terrain";
+import miniTerrain from "./mini-terrain";
 
 // Met en page un Team Guide déjà écrit, à partir de sa trame habituelle. Chaque partie est
 // indépendante : si l'une n'a pas la forme attendue, elle reste telle que l'auteur l'a écrite.
@@ -217,21 +218,6 @@ function presenterInfrastructures({ titre, noeuds }) {
   noeuds.find((n) => n.nodeType === 1 && n.matches("blockquote") && /bronze/i.test(n.textContent))?.remove();
   titre.after(creer("p", "fms-chapo", t("paliers")));
   cadre.replaceWith(creer("div", "fms-infras", ...cartes));
-}
-
-const X = { GB: 6, D: 17, AL: 25, MD: 27, M: 35, MO: 44, BT: 53, A: 48 };
-const Y = { G: 7, C: 19, D: 31 };
-
-function miniTerrain(poste) {
-  const points = new Set(lirePostes(poste).filter(({ cote }) => Y[cote]).map(({ role, cote }) => `${X[role]},${Y[cote]}`));
-  if (!points.size) {
-    return null;
-  }
-  const cadre = creer("span", "fms-mini-terrain");
-  cadre.innerHTML = `<svg viewBox="0 0 58 38" aria-hidden="true"><path d="M29 0v38M0 10h8v18H0M58 10h-8v18h8"/>${[...points]
-    .map((point) => `<circle cx="${point.split(",")[0]}" cy="${point.split(",")[1]}" r="3.6"/>`)
-    .join("")}</svg>`;
-  return cadre;
 }
 
 function ligneJoueur(joueur, maximum) {

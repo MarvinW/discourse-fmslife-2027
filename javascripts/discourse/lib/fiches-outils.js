@@ -24,7 +24,8 @@ export function ouvrir(cadre) {
 
 // Gras, couleurs et tailles choisis à la main : la fiche a sa propre présentation
 export function aplatir(racine) {
-  racine.querySelectorAll(FORMES).forEach(ouvrir);
+  // Le nom et la taille d'une image agrandissable restent dans leur cadre caché
+  [...racine.querySelectorAll(FORMES)].filter((n) => !n.closest(".lightbox .meta")).forEach(ouvrir);
   return racine;
 }
 

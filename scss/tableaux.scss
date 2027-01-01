@@ -1,0 +1,1021 @@
+/* Les tableaux hors récits (lib/tableaux-modernes.js). « :not(#fms-aucun) » passe devant les
+   cadres colorés des auteurs et l'ancien style des tableaux, sans viser un seul élément. */
+
+.cooked .fms-tab:not(#fms-aucun) {
+  --n-or: light-dark(#8f5e00, #f2c14e);
+  /* La nuit, clarté minimale : certains habillages imposent une couleur très sombre */
+  --n-accent: light-dark(var(--tertiary), oklch(from var(--tertiary) max(l, 0.72) c h));
+  --n-sur-accent: oklch(from var(--n-accent) clamp(0.2, (0.57 - l) * 1000, 1) 0 h);
+  container-type: inline-size;
+  clear: both;
+  overflow: hidden;
+  margin: 18px 0;
+  padding: 0;
+  border: 1px solid var(--n-trait);
+  border-radius: 18px;
+  background: var(--n-carte);
+  color: var(--primary);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
+
+  [hidden] {
+    display: none;
+  }
+
+  :is(strong, b) {
+    color: inherit;
+    font-weight: 600;
+    text-shadow: none;
+  }
+
+  /* Le nom et le poids du fichier, sous une image agrandissable sortie de son cadre */
+  .lightbox .meta {
+    display: none;
+  }
+
+  /* Sans toucher à la taille : le forum agrandit certains de ses émojis (postes, bannières) */
+  img.emoji {
+    margin: 0;
+    vertical-align: middle;
+  }
+
+  :is(button, input, select) {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--n-accent);
+    outline-offset: 2px;
+  }
+
+  table {
+    display: table;
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: none;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tr {
+    border: 0;
+    background: none;
+  }
+
+  :is(thead, tbody) {
+    border: 0;
+  }
+
+  :is(th, td) {
+    min-width: 0;
+    margin: 0;
+    padding: 11px 10px;
+    border: 0 !important;
+    border-radius: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: left !important;
+    vertical-align: middle;
+
+    &:first-child {
+      padding-left: 18px !important;
+    }
+
+    &:last-child {
+      padding-right: 18px;
+    }
+  }
+
+  td {
+    background: none;
+  }
+
+  th {
+    background: none !important;
+    color: var(--n-doux) !important;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--n-trait);
+  }
+
+  &.--serre {
+    table {
+      font-size: 13px;
+    }
+
+    :is(th, td) {
+      padding: 9px 6px;
+
+      &:first-child {
+        padding-left: 14px !important;
+      }
+
+      &:last-child {
+        padding-right: 14px;
+      }
+    }
+  }
+
+  /* Les pastilles : postes, systèmes */
+  .fms-tab-pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fms-tab-pastille {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 11px;
+    background: var(--n-carte-haute);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    em {
+      margin-left: 3px;
+      color: var(--n-doux);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--secondary);
+      font-weight: 600;
+
+      em {
+        color: inherit;
+        opacity: 0.75;
+      }
+    }
+  }
+
+  .fms-tab-titre {
+    margin: 0;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--n-trait);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+/* Listes de joueurs */
+.cooked .fms-tab.--liste:not(#fms-aucun) {
+  .fms-tab-outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--n-trait);
+  }
+
+  .fms-tab-recherche {
+    position: relative;
+    flex: 1 1 200px;
+    margin: 0;
+
+    .d-icon {
+      position: absolute;
+      top: 12px;
+      left: 13px;
+      width: 16px;
+      height: 16px;
+      color: var(--n-doux);
+    }
+
+    input {
+      width: 100%;
+      height: 40px;
+      margin: 0;
+      padding: 0 12px 0 38px;
+      border: 1px solid var(--n-contour);
+      border-radius: 11px;
+      background: transparent;
+      font-size: 15px;
+
+      &::placeholder {
+        color: var(--n-doux);
+      }
+    }
+  }
+
+  .fms-tab-ordre {
+    display: none;
+    width: auto;
+    height: 40px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--n-contour);
+    border-radius: 11px;
+    background: var(--n-carte);
+    font-size: 14px;
+  }
+
+  thead tr {
+    border-bottom: 1px solid var(--n-trait);
+  }
+
+  th {
+    padding-block: 4px;
+    white-space: nowrap;
+
+    button {
+      min-height: 36px;
+      padding: 0;
+      color: inherit;
+      font-weight: 500;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        margin-left: 5px;
+        border: 4px solid transparent;
+        border-top-color: currentcolor;
+        opacity: 0;
+        transform: translateY(2px);
+      }
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+
+    &[aria-sort] button {
+      color: var(--n-accent);
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &[aria-sort="ascending"] button::after {
+      transform: translateY(-2px) rotate(180deg);
+    }
+  }
+
+  tbody tr:hover {
+    background: var(--n-carte-haute);
+  }
+
+  td {
+    &.--nom {
+      min-width: 128px;
+
+      b {
+        display: block;
+        font-size: 16px;
+      }
+    }
+
+    &.--valeur {
+      font-weight: 600;
+    }
+
+    &:is(.--salaire, .--contrat, .--age) {
+      white-space: nowrap;
+    }
+
+    &:is(.--salaire, .--contrat) {
+      color: var(--n-doux);
+      font-size: 14px;
+    }
+  }
+
+  .--club {
+    color: var(--n-doux);
+    font-size: 14px;
+
+    .emoji {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+  }
+
+  td.--salaire em,
+  .fms-tab-bloc {
+    display: none;
+  }
+
+  .fms-tab-poste {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--n-doux);
+    font-size: 13px;
+  }
+
+  .fms-mini-terrain {
+    width: 52px;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--n-carte-haute);
+
+    path {
+      stroke: var(--n-contour);
+    }
+
+    circle {
+      fill: var(--n-accent);
+    }
+  }
+
+  .--section th {
+    padding-block: 14px 8px;
+    color: var(--primary) !important;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .fms-tab-vide {
+    margin: 0;
+    padding: 24px 18px;
+    color: var(--n-doux);
+  }
+
+  .fms-tab-suite {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    border-top: 1px solid var(--n-trait);
+    border-radius: 0;
+    color: var(--n-accent);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--n-carte-haute);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* Trop étroit pour les colonnes : le nom, le montant, et le reste en dessous */
+  &.--blocs {
+    .fms-tab-recherche {
+      flex-basis: 100%;
+    }
+
+    .fms-tab-ordre {
+      display: block;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .fms-tab-pastilles {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: -18px;
+      padding-inline: 18px;
+      scrollbar-width: none;
+    }
+
+    table,
+    tbody {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 2px 12px;
+      align-items: start;
+      padding: 13px 16px;
+    }
+
+    td {
+      display: none;
+      padding: 0 !important;
+    }
+
+    td.--nom {
+      display: block;
+      grid-row: 1 / 3;
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    td.--poste {
+      display: block;
+      grid-row: 1 / 3;
+      grid-column: 1;
+      padding-top: 3px !important;
+
+      .fms-mini-terrain ~ span {
+        display: none;
+      }
+
+      &:not(:has(.fms-mini-terrain)) {
+        display: none;
+      }
+    }
+
+    .--section {
+      display: block;
+    }
+
+    .--section th {
+      display: block;
+      padding: 0 !important;
+    }
+
+    td:is(.--valeur, .--salaire):not(.--vide) {
+      display: block;
+      grid-column: 3;
+      text-align: right !important;
+    }
+
+    td.--salaire {
+      font-size: 13px;
+
+      em {
+        display: inline;
+        color: inherit;
+        font-style: normal;
+      }
+    }
+
+    /* Sur téléphone, le salaire passe dessous : le nom garde la largeur */
+    @container (max-width: 460px) {
+      td.--salaire:not(.--vide) {
+        grid-row: 3;
+        grid-column: 2 / -1;
+        text-align: left !important;
+      }
+    }
+
+    .fms-tab-bloc {
+      display: block;
+      color: var(--n-doux);
+      font-size: 13px;
+
+      > span {
+        display: block;
+      }
+
+      .--details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 12px;
+        color: var(--primary);
+      }
+
+      em {
+        color: var(--n-doux);
+        font-style: normal;
+      }
+    }
+  }
+}
+
+/* Fiches : une case par information */
+.cooked .fms-tab.--fiche:not(#fms-aucun) {
+  dl {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--n-trait);
+
+    > div {
+      grid-column: span 2;
+      padding: 15px 18px;
+      background: var(--n-carte);
+    }
+
+    > .--demi {
+      grid-column: span 3;
+    }
+
+    > .--plein {
+      grid-column: 1 / -1;
+    }
+  }
+
+  dt {
+    margin: 0;
+    color: var(--n-doux);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 3px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+
+    &.--score {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    > strong:last-child {
+      color: var(--n-accent);
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    img:not(.emoji) {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  @container (max-width: 560px) {
+    dl > div:nth-child(n) {
+      grid-column: 1 / -1;
+      padding: 12px 16px;
+    }
+
+    dd {
+      font-size: 15px;
+    }
+  }
+}
+
+/* Une photo flotte à côté : la fiche garde sa place */
+.cooked :is(.floatl, .floatr) + .fms-tab.--fiche:not(#fms-aucun) {
+  clear: none;
+  /* Sur téléphone, plus de place à côté de la photo : la fiche passe dessous */
+  min-width: min(100%, 290px);
+}
+
+/* Palmarès */
+.cooked .fms-tab-titres:not(#fms-aucun) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  gap: 12px;
+  container-type: normal;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    align-content: start;
+    margin: 0;
+    padding: 17px 18px;
+    border: 1px solid var(--n-trait);
+    border-radius: 18px;
+    background: var(--n-carte);
+  }
+
+  b {
+    color: var(--n-or);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  b.--texte {
+    color: var(--primary);
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  strong {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  .--annees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: var(--primary);
+
+    span {
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--n-carte-haute);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .fms-tab-logos {
+    display: flex;
+    grid-row: 1;
+    grid-column: 2;
+    gap: 6px;
+
+    img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+  }
+}
+
+.cooked .fms-tab.--saisons:not(#fms-aucun) {
+  .fms-tab-defile {
+    overflow-x: auto;
+    padding: 10px 8px;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 5px;
+    font-size: 14px;
+  }
+
+  tbody tr + tr {
+    border: 0;
+  }
+
+  :is(th, td) {
+    padding: 4px 8px !important;
+    text-align: center !important;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    position: sticky;
+    z-index: 1;
+    left: -8px;
+    padding-inline: 8px 10px !important;
+    background: var(--n-carte) !important;
+    color: var(--primary) !important;
+    font-size: 15px;
+    text-align: left !important;
+
+    img {
+      margin-right: 9px;
+    }
+  }
+
+  tbody td {
+    box-sizing: border-box;
+    min-width: 60px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--n-carte-haute);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  td.--non {
+    background: none;
+    color: var(--n-doux);
+  }
+
+  td.--haut {
+    background: color-mix(in srgb, var(--n-accent) 24%, var(--n-carte));
+    font-weight: 600;
+  }
+
+  td.--or {
+    background: color-mix(in srgb, var(--n-or) 26%, var(--n-carte));
+    font-weight: 600;
+  }
+
+  @container (max-width: 560px) {
+    tbody th {
+      overflow: hidden;
+      max-width: 148px;
+      font-size: 13px;
+      white-space: normal;
+    }
+
+    /* Le logo au-dessus du nom, pour ne pas le couper */
+    tbody th img {
+      display: block;
+      margin: 0 0 3px;
+    }
+  }
+}
+
+/* Des logos blancs sur une carte blanche : le même bord sombre que les écussons */
+@container style(--scheme-type: light) {
+  .cooked .fms-tab:not(#fms-aucun) :is(.fms-tab-logos img, .fms-tab-saisons th img) {
+    filter: drop-shadow(0 0 1px rgb(15 23 24 / 0.8)) drop-shadow(0 1px 3px rgb(15 23 24 / 0.4));
+  }
+}
+
+/* Où copier le fichier */
+.cooked .fms-tab.--chemin:not(#fms-aucun) {
+  padding: 18px;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 4px;
+    margin: 16px 0 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+
+    span {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--n-carte-haute);
+      overflow-wrap: anywhere;
+    }
+
+    + li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-right: 5px;
+      border: solid var(--n-doux);
+      border-width: 1.5px 1.5px 0 0;
+      transform: rotate(45deg);
+    }
+
+    &:last-child span {
+      background: color-mix(in srgb, var(--n-accent) 20%, var(--n-carte));
+      font-weight: 600;
+    }
+  }
+
+  .fms-tab-bas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .fms-tab-copier {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: var(--n-accent);
+    color: var(--n-sur-accent);
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+}
+
+/* Listes de pays */
+.cooked .fms-tab-pays:not(#fms-aucun) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(215px, 100%), 1fr));
+  gap: 8px;
+  container-type: normal;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    margin: 0;
+    padding: 8px 13px;
+    border: 1px solid var(--n-trait);
+    border-radius: 13px;
+    background: var(--n-carte);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  > .--neuf {
+    border-color: color-mix(in srgb, light-dark(#1b7f50, #4cc38a) 60%, transparent);
+  }
+
+  li > span {
+    min-width: 0;
+  }
+
+  li > img:not(.emoji) {
+    width: 24px;
+    height: auto;
+  }
+
+  small {
+    display: block;
+    color: var(--n-doux);
+    font-size: 12px;
+    font-weight: 400;
+
+    &.--nouveau {
+      color: light-dark(#1b7f50, #4cc38a);
+      font-weight: 600;
+    }
+  }
+
+  b {
+    display: flex;
+    flex: none;
+    gap: 3px;
+    margin-left: auto;
+
+    &.--serre {
+      gap: 2px;
+    }
+
+    &.--serre i {
+      width: 4px;
+    }
+  }
+
+  i {
+    width: 6px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--n-trait);
+
+    &.--oui {
+      background: var(--n-accent);
+    }
+  }
+}
+
+/* Tous les autres */
+.cooked .fms-tab.--autre:not(#fms-aucun) {
+  thead tr {
+    border-bottom: 1px solid var(--n-trait);
+  }
+
+  tbody tr:hover {
+    background: var(--n-carte-haute);
+  }
+
+  :is(th, td):is(.--nombre, .--action, .--resultat):not(:first-child) {
+    text-align: right !important;
+  }
+
+  td.--nombre {
+    white-space: nowrap;
+  }
+
+  td.--vide {
+    color: var(--n-doux);
+  }
+
+  td img:not(.emoji, .avatar) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .fms-bouton-ligne {
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  .fms-tab-resultat {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--n-carte-haute);
+    font-size: 13px;
+    font-weight: 700;
+
+    &.--v {
+      background: color-mix(in srgb, light-dark(#1b7f50, #4cc38a) 32%, var(--n-carte));
+    }
+
+    &.--d {
+      background: color-mix(in srgb, light-dark(#c4262e, #f2545b) 34%, var(--n-carte));
+    }
+  }
+
+  &.--defile {
+    overflow-x: auto;
+  }
+
+  /* Des images côte à côte, ou une seule colonne : rien à aligner à gauche */
+  &:is(.--photos, .--seul) {
+    :is(th, td, .fms-tab-titre) {
+      text-align: center !important;
+    }
+
+    tbody tr:hover {
+      background: none;
+    }
+
+    .fms-bouton-ligne {
+      justify-content: center;
+    }
+
+    .fms-bouton {
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+
+  &.--photos tbody tr + tr {
+    border-top: 0;
+  }
+
+  &.--blocs {
+    table,
+    tbody {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3px 12px;
+      padding: 13px 16px;
+    }
+
+    td {
+      display: block;
+      grid-column: 1;
+      padding: 0 !important;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      text-align: left !important;
+      white-space: normal;
+
+      &[data-nom]:not(.--cle)::before {
+        content: attr(data-nom) " ";
+        color: var(--n-doux);
+      }
+    }
+
+    td.--vide {
+      display: none;
+    }
+
+    td.--cle {
+      order: -1;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    td:is(.--action, .--resultat) {
+      grid-row: 1 / span 3;
+      grid-column: 2;
+      align-self: center;
+    }
+
+    &.--seul td {
+      grid-column: 1 / -1;
+      text-align: center !important;
+    }
+  }
+}

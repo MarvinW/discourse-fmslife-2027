@@ -180,8 +180,8 @@ export function lireJoueurs(element) {
 }
 
 // Un poste de FM : « M/MO (D) », « D (DC) », et l'ancienne écriture « MOD / BT », « DD », « MDC »
-const ROLE = /^(GB|AL|LO|P(?=[DG]$)|MD|MO|BT|AT|D|M|A(?=[DGC]$))([DGC]{0,3})$/;
-const EQUIVALENTS = { LO: "AL", P: "AL", AT: "BT" };
+const ROLE = /^(GB|GK|AL|LO|P(?=[DG]$)|MD|MO|BT|AT|D|M|A(?=[DGC]$))([DGC]{0,3})$/;
+const EQUIVALENTS = { GK: "GB", LO: "AL", P: "AL", AT: "BT" };
 
 export function lireRole(code) {
   const [, role, cotes] = code.toUpperCase().match(ROLE) ?? [];
