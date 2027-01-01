@@ -33,6 +33,8 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Tableaux larges sur téléphone** (`lib/tableaux.js`) : première colonne fixe, fondu à droite tant qu'il reste des colonnes ; à côté d'une photo, le tableau passe dessous. Les modules du pack ne sont pas concernés
 - **Mode Jour** (`lib/couleurs.js`) : les textes trop pâles pour leur fond sont foncés à l'affichage, en gardant leur teinte ; le blanc prend la couleur du texte. Les modules du pack ne changent pas
 - **Bannières au texte blanc** (`lib/images-pales.js`) : en mode Jour, une ombre portée les rend lisibles, dans les messages, le bandeau du récit et l'accueil ; reconnues à leur fond transparent et à leurs pixels clairs
+- **Mode Nuit** (`lib/couleurs.js`) : l'inverse, les textes trop sombres (titres bleu marine, rouge foncé, noirs) sont éclaircis en gardant leur teinte ; le noir et le gris prennent la couleur du texte
+- **Anciens tableaux restés en texte** (`lib/tableaux-texte.js`) : ceux dont la ligne de tirets n'a pas autant de colonnes que les titres s'affichaient avec des « | » ; ils redeviennent des tableaux à l'affichage, hors récits. Le message n'est pas modifié
 - **Mode Nuit, anciens habillages** : le nom de l'auteur, les liens trop sombres, l'onglet actif sur téléphone et le texte du bouton « Nouveau sujet » restent lisibles quand l'habillage impose une couleur foncée
 - **Ligne choisie** dans une liste : pas de barre au clic, un contour au clavier
 

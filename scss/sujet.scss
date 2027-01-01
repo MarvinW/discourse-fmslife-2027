@@ -493,10 +493,14 @@ body.signup-page .signup-body p {
   }
 }
 
-/* L'inverse, la nuit : les liens trop sombres sont éclaircis */
+/* L'inverse, la nuit : les textes trop sombres sont éclaircis */
 @container style(--scheme-type: dark) {
   .cooked .fms-sombre:not(#fms-aucun) {
     color: oklch(from var(--fms-encre) max(l, 0.72) c h) !important;
+  }
+
+  .cooked .fms-sombre.--sans-teinte:not(a, #fms-aucun) {
+    color: var(--primary) !important;
   }
 }
 

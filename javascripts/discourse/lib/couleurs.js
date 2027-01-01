@@ -1,6 +1,6 @@
 // Beaucoup de récits ont été écrits pour un fond sombre : blanc, jaune, vert fluo… En mode Jour,
 // on repère les textes trop pâles pour leur fond ; sujet.scss les fonce en gardant leur teinte.
-// En mode Nuit, seuls les liens sont vus : d'anciens habillages les colorent trop sombre.
+// En mode Nuit, c'est l'inverse : d'anciens sujets ont des titres bleu marine, rouge foncé ou noirs.
 // Le message n'est pas modifié.
 
 const CONTRASTE_MINIMUM = 3;
@@ -66,27 +66,30 @@ function corriger(message) {
   });
   const mode = getComputedStyle(document.documentElement).getPropertyValue("--scheme-type");
   const jour = mode.trim() === "light";
-  const minimum = jour ? CONTRASTE_MINIMUM : CONTRASTE_LIENS;
   const fonds = new Map();
   const illisibles = [];
-  message.querySelectorAll(jour ? "*" : "a:not(.mention, .lightbox)").forEach((element) => {
+  const vus = new Set();
+  message.querySelectorAll(jour ? "*" : "*:not(.mention, .lightbox)").forEach((element) => {
     // Les modules du pack et les boutons ont leurs propres couleurs, pensées pour leur propre fond ;
     // une étoile vide est pâle exprès
     if (!element.textContent.trim() || element.closest("[data-wrap], .fms-bouton, .fms-fi-etoiles, svg")) {
       return;
     }
     const { color } = getComputedStyle(element);
-    if (color === getComputedStyle(element.parentElement).color) {
+    // Une couleur héritée est déjà vue avec le parent, sauf si l'habillage la redonne à l'enfant
+    if (color === getComputedStyle(element.parentElement).color && !vus.has(element.parentElement)) {
       return;
     }
     const encre = lire(color);
     const fond = lireFond(element, fonds);
+    const minimum = !jour && element.matches("a") ? CONTRASTE_LIENS : CONTRASTE_MINIMUM;
     if (fond && encre[3] > 0 && contraste(poser(encre, fond), fond) < minimum) {
       const [r, v, b] = encre;
       const sansTeinte = Math.max(r, v, b) - Math.min(r, v, b) < 24;
       // Foncer n'aide que sur un fond clair, éclaircir que sur un fond sombre
       if (jour ? clarte(fond) > 0.4 : clarte(fond) < 0.1) {
         illisibles.push([element, color, sansTeinte]);
+        vus.add(element);
       }
     }
   });

@@ -50,6 +50,7 @@ import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
 import installerRangs from "../lib/rangs";
 import suivreTableaux from "../lib/tableaux";
+import reparerTableaux from "../lib/tableaux-texte";
 import presenterTelechargements from "../lib/telechargements";
 
 const AuteurEntete = <template>
@@ -120,6 +121,7 @@ export default apiInitializer((api) => {
 
   // Avant les autres : les parties d'un guide sont refaites, le reste est ensuite traité comme partout
   api.decorateCookedElement(presenterGuide);
+  api.decorateCookedElement(reparerTableaux);
   api.decorateCookedElement(presenterArticle, { onlyStream: true });
   api.decorateCookedElement(presenterFiches, { onlyStream: true });
   api.decorateCookedElement(presenterTelechargements);
