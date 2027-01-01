@@ -113,6 +113,13 @@ body:not(.fms-recit) #topic-title .fms-emblemes {
   }
 }
 
+/* Petite fenêtre : les étiquettes passeraient sur deux lignes et sortiraient de la barre */
+@media (max-width: 1250px) {
+  .d-header .extra-info-wrapper .fms-etiquettes {
+    display: none;
+  }
+}
+
 /* Téléphone : la place va au titre */
 .mobile-view .d-header .extra-info-wrapper {
   gap: 9px;

@@ -684,6 +684,13 @@ guides_categories:
   description:
     fr: "Guides et articles de joueurs : numéros des catégories concernées, sous-catégories comprises. Le premier message y reçoit une présentation selon son contenu : fiche d'un joueur, liste de joueurs, rôle, dictionnaire ou guide pas à pas. Vider la liste revient à l'affichage simple. Les sujets ne sont pas modifiés."
     en: "Guides and player articles: ids of the categories, subcategories included. The first post gets a layout based on its content: player card, player list, role, dictionary or step-by-step guide. Topics are not changed."
+numero_categories:
+  type: list
+  list_type: simple
+  default: "130"
+  description:
+    fr: "Numéro d'épisode dans l'en-tête : numéros des catégories concernées, sous-catégories comprises. Le numéro vient de l'étiquette « episode-27 », sinon de « Episode 27 » dans le titre. Sans numéro, rien ne s'affiche."
+    en: "Episode number in the header: ids of the categories, subcategories included. The number comes from the “episode-27” tag, or from “Episode 27” in the title. Without a number, nothing is shown."
 svg_icons:
   type: list
   list_type: compact

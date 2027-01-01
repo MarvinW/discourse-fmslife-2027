@@ -44,6 +44,30 @@ body:not(.fms-recit) #topic-title:has(.fms-recit-fond) {
   }
 }
 
+/* Le numéro de l'épisode, en grand derrière le titre, à la couleur de la catégorie */
+#topic-title .fms-numero {
+  position: absolute;
+  bottom: -0.17em;
+  left: 0.04em;
+  z-index: -1;
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    light-dark(oklch(from var(--fms-numero, var(--tertiary)) 0.55 c h / 0.26), oklch(from var(--fms-numero, var(--tertiary)) 0.72 c h / 0.34)),
+    light-dark(oklch(from var(--fms-numero, var(--tertiary)) 0.55 c h / 0.08), oklch(from var(--fms-numero, var(--tertiary)) 0.72 c h / 0.07))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: clamp(290px, 23vw, 400px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  padding-right: 0.12em;
+  pointer-events: none;
+  user-select: none;
+}
+
 .topic-post {
   margin-bottom: 10px;
 }

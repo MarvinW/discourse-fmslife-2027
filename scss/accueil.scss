@@ -225,6 +225,13 @@ body.fms-page-accueil #whos-online {
   gap: 12px;
 }
 
+/* Petite fenêtre : à cinq de front, les textes seraient coupés */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .fms-portes {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+}
+
 .fms-porte {
   display: flex;
   align-items: center;

@@ -5,14 +5,13 @@ import { creer } from "./guide-blocs";
 import { nomDuRole } from "./fiches-role";
 import { t } from "./fiches-outils";
 import lireSerie from "./series";
-import nomsTags from "./tags";
+import { numeroEpisode } from "./numero";
 
 // En bas d'un article d'une série : l'épisode d'avant et celui d'après. En bas d'un rôle : tous
 // les autres. La série est lue dans le titre, l'épisode dans l'étiquette « episode-N ».
 
 const PAGES = 4;
 
-const episodeDe = (topic) => Number(nomsTags(topic).map((nom) => nom.match(/^episode-(\d+)$/)?.[1]).find(Boolean)) || 0;
 const serieDe = (topic) => lireSerie(topic.title, topic.tags).serie?.texte;
 
 async function chercher(sujet, serie) {
@@ -42,7 +41,7 @@ function presenterVoisins(topics, rang) {
     "fms-fi-voisins",
     ...voisins.sort((a, b) => a.created_at.localeCompare(b.created_at)).map((topic) => {
       const image = vignette(topic);
-      const numero = episodeDe(topic);
+      const numero = numeroEpisode(topic);
       return lienVers(
         topic,
         "",

@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { on } from "@ember/modifier";
 import { service } from "@ember/service";
+import { trustHTML } from "@ember/template";
 import DUserLink from "discourse/ui-kit/d-user-link";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dDiscourseTags from "discourse/ui-kit/helpers/d-discourse-tags";
@@ -11,6 +12,7 @@ import { mesurerImage } from "../lib/images-pales";
 import { estGuide } from "../lib/guide";
 import { imageEntete } from "../lib/images";
 import { estRecit } from "../lib/liens";
+import { numeroEntete } from "../lib/numero";
 import FmsChiffres from "./fms-chiffres";
 import FmsEmblemes from "./fms-emblemes";
 import FmsGuideEntete from "./fms-guide-entete";
@@ -46,6 +48,15 @@ export default class FmsRecitAuteur extends Component {
     const { id, details } = this.topic;
     const niveau = this.choix?.id === id ? this.choix.niveau : details.notification_level;
     return niveau >= SURVEILLER;
+  }
+
+  get numero() {
+    return numeroEntete(this.topic);
+  }
+
+  get couleur() {
+    const couleur = this.topic.category?.color;
+    return /^[\da-f]{3,6}$/i.test(couleur) ? trustHTML(`--fms-numero: #${couleur};`) : null;
   }
 
   get fond() {
@@ -88,6 +99,7 @@ export default class FmsRecitAuteur extends Component {
       {{else if this.fond}}
         <img class="fms-recit-fond" src={{this.fond}} alt="" {{on "load" mesurerImage}} />
       {{/if}}
+      {{#if this.numero}}<span class="fms-numero" style={{this.couleur}} aria-hidden="true">{{this.numero}}</span>{{/if}}
       <FmsEmblemes @topic={{this.topic}} />
       <FmsSaison @topic={{this.topic}} />
       {{yield}}

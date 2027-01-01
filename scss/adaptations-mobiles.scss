@@ -414,6 +414,10 @@ body:not(.fms-recit) #topic-title:has(.fms-recit-fond) {
   }
 }
 
+#topic-title .fms-numero {
+  font-size: 230px;
+}
+
 .fms-recit-auteur .fms-suivre.btn {
   width: 100%;
   margin: 4px 0 0;

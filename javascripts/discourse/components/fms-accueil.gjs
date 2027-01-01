@@ -6,6 +6,8 @@ import { trustHTML } from "@ember/template";
 import bodyClass from "discourse/helpers/body-class";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
+import DiscourseURL from "discourse/lib/url";
+import { defaultHomepage } from "discourse/lib/utilities";
 import { i18n } from "discourse-i18n";
 import donneesAccueil, { numerosRedaction, suiteAccueil } from "../lib/donnees-accueil";
 import { mesurerImage } from "../lib/images-pales";
@@ -19,6 +21,7 @@ const couleur = (categorie) =>
 
 export default class FmsAccueil extends Component {
   @service currentUser;
+  @service router;
   @service site;
 
   @tracked donnees = null;
@@ -27,7 +30,38 @@ export default class FmsAccueil extends Component {
   constructor() {
     super(...arguments);
     this.charger();
+    document.addEventListener("click", this.avantClic, true);
+    window.addEventListener("popstate", this.apresHistorique);
   }
+
+  willDestroy() {
+    super.willDestroy(...arguments);
+    document.removeEventListener("click", this.avantClic, true);
+    window.removeEventListener("popstate", this.apresHistorique);
+  }
+
+  // Pour Discourse, l'accueil et la liste (« /latest ») sont la même page : selon l'adresse
+  // (« /?utm_source=… ») ou avec la flèche « suivant » du navigateur, il ne change rien.
+  // La page est donc relancée juste avant d'aller vers la liste.
+  get liste() {
+    return `/${defaultHomepage()}`;
+  }
+
+  avantClic = (clic) => {
+    const lien = clic.target.closest?.("a[href]");
+    const ailleurs = clic.button || clic.ctrlKey || clic.metaKey || clic.shiftKey || clic.altKey;
+    if (lien && !ailleurs && lien.origin === window.location.origin && lien.pathname === this.liste) {
+      this.router.refresh();
+    }
+  };
+
+  apresHistorique = () => {
+    const { pathname, search } = window.location;
+    if (pathname === this.liste && !this.isDestroying) {
+      this.router.refresh();
+      DiscourseURL.handleURL(pathname + search);
+    }
+  };
 
   async charger() {
     const donnees = await donneesAccueil();

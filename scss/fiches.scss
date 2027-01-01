@@ -971,7 +971,12 @@ body.fms-page-article {
   }
 }
 
-@media (max-width: 760px) {
+/* Message étroit : téléphone, ou petite fenêtre avec le menu et le sommaire ouverts */
+.cooked.fms-fi {
+  container: fms-fi / inline-size;
+}
+
+@container fms-fi (max-width: 600px) {
   .fms-fi-joueur__haut {
     flex-wrap: wrap;
     gap: 16px;
