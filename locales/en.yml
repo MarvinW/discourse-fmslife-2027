@@ -157,6 +157,8 @@ en:
     telecharger: "Download"
     sur: "Download from %{site}"
     ouvrir: "Open link"
+  boutique:
+    produit: "View product on Amazon"
   guide:
     systeme: "Recommended system"
     joueur_a_suivre: "Player to watch"

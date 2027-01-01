@@ -35,6 +35,7 @@ import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
 import installerAccent from "../lib/accent";
 import presenterArticle from "../lib/article";
+import presenterBoutique from "../lib/boutique";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { numeroSujet } from "../lib/donnees-accueil";
@@ -114,6 +115,7 @@ export default apiInitializer((api) => {
   api.decorateCookedElement(presenterArticle, { onlyStream: true });
   api.decorateCookedElement(presenterFiches, { onlyStream: true });
   api.decorateCookedElement(presenterTelechargements);
+  api.decorateCookedElement(presenterBoutique, { onlyStream: true });
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);

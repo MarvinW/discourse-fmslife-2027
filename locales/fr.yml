@@ -157,6 +157,8 @@ fr:
     telecharger: "Télécharger"
     sur: "Télécharger sur %{site}"
     ouvrir: "Ouvrir le lien"
+  boutique:
+    produit: "Voir le produit sur Amazon"
   guide:
     systeme: "Système conseillé"
     joueur_a_suivre: "Le joueur à suivre"

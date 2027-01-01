@@ -1,0 +1,143 @@
+/* Aperçus de produits Amazon, rangés par lib/boutique.js */
+.cooked aside.onebox.fms-boutique {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--n-contour);
+  box-shadow: none;
+
+  .source {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    color: var(--primary-high);
+    font-size: 13px;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .onebox-body {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 16px;
+    min-height: 96px;
+  }
+
+  // Les photos d'Amazon ont un fond blanc : même carré pour toutes, l'image entière dedans
+  .onebox-body > :is(.aspect-image, img, .fms-boutique-vide) {
+    box-sizing: border-box;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    float: none;
+    width: 96px;
+    max-width: none;
+    height: 96px;
+    max-height: none;
+    margin: 0;
+    padding: 6px;
+    border-radius: 10px;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  // L'espace que Discourse réserve à la photo la repousserait vers le bas
+  .aspect-image::before {
+    display: none;
+  }
+
+  .aspect-image img {
+    position: static;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .onebox-body > .fms-boutique-vide {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--primary-very-low);
+
+    .d-icon {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      color: var(--primary);
+    }
+  }
+
+  &.--sans-photo .onebox-body {
+    grid-template-columns: 48px minmax(0, 1fr);
+    min-height: 48px;
+  }
+
+  .onebox-body > :is(h3, p) {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  h3 a {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--primary);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+
+  .onebox-body > p:not([hidden]) {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 6px;
+    color: var(--primary-high);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .onebox-body > p.fms-boutique-prix {
+    color: var(--primary);
+    font-size: 15px;
+  }
+
+  .onebox-metadata {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .cooked aside.onebox.fms-boutique {
+    padding: 12px;
+
+    &:not(.--sans-photo) .onebox-body {
+      grid-template-columns: 76px minmax(0, 1fr);
+      column-gap: 12px;
+      min-height: 76px;
+    }
+
+    .onebox-body > :is(.aspect-image, img) {
+      width: 76px;
+      height: 76px;
+    }
+
+    h3 {
+      font-size: 15px;
+    }
+  }
+}
