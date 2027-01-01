@@ -70,8 +70,9 @@ function corriger(message) {
   const fonds = new Map();
   const illisibles = [];
   message.querySelectorAll(jour ? "*" : "a:not(.mention, .lightbox)").forEach((element) => {
-    // Les modules du pack et les boutons ont leurs propres couleurs, pensées pour leur propre fond
-    if (!element.textContent.trim() || element.closest("[data-wrap], .fms-bouton, svg")) {
+    // Les modules du pack et les boutons ont leurs propres couleurs, pensées pour leur propre fond ;
+    // une étoile vide est pâle exprès
+    if (!element.textContent.trim() || element.closest("[data-wrap], .fms-bouton, .fms-fi-etoiles, svg")) {
       return;
     }
     const { color } = getComputedStyle(element);

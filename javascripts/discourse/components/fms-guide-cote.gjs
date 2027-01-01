@@ -9,7 +9,7 @@ import { estGuide } from "../lib/guide";
 import etat from "../lib/guide-etat";
 
 // À droite d'un Team Guide : la fiche du club et le sommaire, avec la partie en cours de lecture.
-// À droite d'un article partagé : son sommaire seul.
+// À droite d'un article partagé, d'un guide ou d'une fiche : son sommaire seul.
 export default class FmsGuideCote extends Component {
   @tracked rang = 0;
 
@@ -66,6 +66,10 @@ export default class FmsGuideCote extends Component {
     return present && guide?.sujet === this.topic.id ? guide : null;
   }
 
+  get titre() {
+    return this.guide.titre ?? i18n(themePrefix("article.sommaire"));
+  }
+
   get sections() {
     return this.guide.sections.map((section, i) => ({ ...section, actuelle: i === this.rang }));
   }
@@ -74,7 +78,7 @@ export default class FmsGuideCote extends Component {
     {{#if this.guide}}
       <div class="fms-guide-cote" {{this.observer}}>
         {{#if this.guide.logo}}<img class="fms-fiche-club__logo" src={{this.guide.logo}} alt="" />{{/if}}
-        {{#if this.guide.article}}<h2>{{i18n (themePrefix "article.sommaire")}}</h2>{{else}}<dl>
+        {{#if this.guide.article}}<h2>{{this.titre}}</h2>{{else}}<dl>
           {{#each this.guide.lignes as |ligne|}}
             <div><dt>{{ligne.nom}}</dt><dd>{{#if ligne.drapeau}}<img class="emoji" src={{ligne.drapeau}} alt="" /> {{/if}}{{ligne.valeur}}</dd></div>
           {{/each}}

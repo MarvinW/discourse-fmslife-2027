@@ -38,6 +38,7 @@ import presenterArticle from "../lib/article";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { estEpisode } from "../lib/episode";
+import presenterFiches from "../lib/fiches";
 import presenterGuide from "../lib/guide-page";
 import etendreImages from "../lib/images";
 import installerMenu from "../lib/menu";
@@ -110,6 +111,7 @@ export default apiInitializer((api) => {
   // Avant les autres : les parties d'un guide sont refaites, le reste est ensuite traité comme partout
   api.decorateCookedElement(presenterGuide);
   api.decorateCookedElement(presenterArticle, { onlyStream: true });
+  api.decorateCookedElement(presenterFiches, { onlyStream: true });
   api.decorateCookedElement(presenterTelechargements);
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);

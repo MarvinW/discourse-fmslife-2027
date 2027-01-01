@@ -677,6 +677,13 @@ articles_sites:
   description:
     fr: "Articles partagés : sites dont tu publies les articles en français. Un sujet qui se termine par un lien vers l'un d'eux prend la présentation « article » : carte de l'original, titres et contour à la couleur de la catégorie. Un sujet qui commence par la citation « INFORMATIONS : Cet article vous est proposé… » la prend aussi, quel que soit le site."
     en: "Shared articles: sites whose articles you publish in French. A topic ending with a link to one of them gets the “article” layout: card for the original, headings and outline in the category color."
+guides_categories:
+  type: list
+  list_type: simple
+  default: "90|130"
+  description:
+    fr: "Guides et articles de joueurs : numéros des catégories concernées, sous-catégories comprises. Le premier message y reçoit une présentation selon son contenu : fiche d'un joueur, liste de joueurs, rôle, dictionnaire ou guide pas à pas. Vider la liste revient à l'affichage simple. Les sujets ne sont pas modifiés."
+    en: "Guides and player articles: ids of the categories, subcategories included. The first post gets a layout based on its content: player card, player list, role, dictionary or step-by-step guide. Topics are not changed."
 svg_icons:
   type: list
   list_type: compact

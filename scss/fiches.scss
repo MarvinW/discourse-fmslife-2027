@@ -1,0 +1,1081 @@
+/* Guides et articles de joueurs : fiche d'un joueur, listes, rôles, dictionnaires, guides pas à
+   pas (lib/fiches.js). La base est celle d'un article (article.scss), à la couleur de la catégorie. */
+body.fms-page-article {
+  --fi-trait: var(--n-article-trait, var(--tertiary));
+  --fi-texte: var(--n-article-texte, var(--tertiary));
+  /* Le choisi : assez foncé pour un texte blanc, dans les deux modes */
+  --fi-plein: oklch(from var(--fi-trait) 0.5 c h);
+  --fi-technique: light-dark(#8a5a00, #f2bd55);
+  --fi-mental: light-dark(#1f5fc0, #7fb2ff);
+  --fi-physique: light-dark(#b8223f, #ff8b9f);
+}
+
+.topic-post .cooked.fms-fi {
+  strong,
+  b {
+    color: var(--primary);
+  }
+
+  /* Une vidéo ou un tableur intégré : pas de vieille bordure, pas de débordement */
+  iframe {
+    max-width: 100%;
+    border: 0;
+  }
+
+  /* Certaines étiquettes de saison colorent l'italique : ici, une seule couleur */
+  em {
+    color: inherit;
+  }
+
+  /* La légende sous une image, centrée par l'auteur */
+  > div:not([class])[style*="center"] {
+    margin: 10px 0 22px;
+  }
+
+  [class^="fms-fi-"] :is(ul, dl, dd),
+  dl[class^="fms-fi-"],
+  ul[class^="fms-fi-"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [class^="fms-fi-"] :is(li, dt, dd) {
+    margin: 0;
+  }
+
+  > h3 {
+    margin-top: 1.5em;
+  }
+
+  .fms-fi-chapo {
+    margin-bottom: 24px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .fms-fi-credits {
+    margin: 0 0 20px;
+    color: var(--n-doux);
+    font-size: 14px;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .fms-fi-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 8px 0 24px;
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+
+  .fms-fi-large {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 22px;
+
+    :is(.lightbox-wrapper, a) {
+      display: block;
+      width: 100%;
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      border-radius: 14px;
+    }
+  }
+
+  /* Les faces restent entières, à leurs proportions */
+  .fms-fi-visage {
+    display: block;
+    flex: none;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+  }
+}
+
+.fms-fi-etiquette {
+  display: block;
+  color: var(--n-doux);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fms-fi-etoiles {
+  --fi-etoile: light-dark(#a86a00, #f6c04d);
+  --fi-eteinte: color-mix(in oklab, var(--n-doux) 32%, transparent);
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  font-size: 18px;
+  line-height: 1;
+
+  i {
+    color: var(--fi-etoile);
+    font-style: normal;
+  }
+
+  .--vide {
+    color: var(--fi-eteinte);
+  }
+
+  .--demi {
+    background: linear-gradient(90deg, var(--fi-etoile) 50%, var(--fi-eteinte) 50%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.topic-post .cooked.fms-fi .fms-fi-puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  li {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  img.emoji {
+    width: 11px;
+    height: 11px;
+    margin: 0 0 0 4px;
+  }
+}
+
+/* L'ancre d'un titre remplacé par la carte */
+.topic-post .cooked.fms-fi [class^="fms-fi-"] > a.anchor {
+  position: absolute;
+  visibility: hidden;
+}
+
+/* Fiche d'un joueur */
+.fms-fi-joueur {
+  clear: both;
+  overflow: hidden;
+  margin: 0 0 34px;
+  border-radius: 20px;
+  background: var(--n-carte-haute);
+  scroll-margin-top: calc(var(--header-offset, 60px) + 20px);
+}
+
+.fms-fi-joueur__haut {
+  display: flex;
+  gap: 22px;
+  padding: 20px;
+
+  .cooked & .fms-fi-visage {
+    align-self: flex-start;
+    width: 168px;
+  }
+}
+
+.fms-fi-joueur__corps {
+  flex: 1;
+  min-width: 0;
+}
+
+.fms-fi-joueur__nom {
+  display: block;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.topic-post .fms-fi-identite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 8px 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  img.emoji {
+    margin: 0;
+  }
+
+  .fms-fi-puces li {
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.fms-fi-faits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 12px 18px;
+
+  dt {
+    color: var(--n-doux);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .cooked & dd {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.fms-fi-terrain {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 136px;
+  height: 200px;
+  border: 1px solid var(--n-contour);
+  border-radius: 10px;
+
+  i {
+    position: absolute;
+    border: 1px solid var(--n-contour);
+  }
+
+  .--rond {
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+
+  .--milieu {
+    top: 50%;
+    right: 0;
+    left: 0;
+    border-width: 1px 0 0;
+  }
+
+  :is(.--haut, .--bas) {
+    right: 26%;
+    left: 26%;
+    height: 26px;
+  }
+
+  .--haut {
+    top: -1px;
+  }
+
+  .--bas {
+    bottom: -1px;
+  }
+
+  b {
+    position: absolute;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--fi-trait) 34%, var(--n-carte-haute));
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    translate: -50% -50%;
+  }
+
+  .cooked.fms-fi & b.--principal {
+    background: var(--fi-plein);
+    color: #fff;
+  }
+}
+
+.fms-fi-forces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--n-trait);
+
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .topic-post .cooked & .fms-fi-puces {
+    margin-top: 8px;
+  }
+
+  .topic-post .cooked.fms-fi & .--plus li {
+    background: color-mix(in oklab, #2fa56b 24%, transparent);
+  }
+}
+
+.fms-fi-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: color-mix(in oklab, var(--fi-trait) 20%, transparent);
+
+  b {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .fms-fi-etoiles {
+    font-size: 26px;
+  }
+}
+
+/* Captures et messages */
+.topic-post .cooked.fms-fi .fms-fi-galerie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 24px;
+
+  &:has(+ .fms-fi-legende) {
+    margin-bottom: 0;
+  }
+
+  &.--trois {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &:not(.--trois) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  :is(.lightbox-wrapper, a) {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Le nombre de clics, posé sur l'image */
+  > a[data-clicks]::after {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  &.--trois img,
+  > :not(:last-child:nth-child(odd)) img {
+    aspect-ratio: var(--forme);
+    object-fit: cover;
+  }
+}
+
+.fms-fi-messages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+
+  .topic-post & a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: var(--n-carte-haute);
+    color: var(--primary);
+    font-size: 15px;
+
+    &:hover {
+      background: color-mix(in oklab, var(--fi-trait) 16%, var(--n-carte-haute));
+    }
+  }
+
+  .topic-post .cooked.fms-fi & em {
+    margin-left: auto;
+    color: var(--n-doux);
+    font-size: 13px;
+    font-style: normal;
+  }
+}
+
+/* Un programme d'entraînement a une colonne par jour : il tient sans défiler sur ordinateur */
+.topic-post .cooked.fms-fi .md-table table:has(tr > :nth-child(7)) {
+  font-size: 13px;
+
+  :is(th, td) {
+    padding: 8px 5px;
+  }
+}
+
+/* Listes de joueurs */
+.fms-fi-bande {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px 10px;
+  margin: 26px 0 34px;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    text-align: left;
+  }
+
+  .cooked & img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  button:hover b {
+    text-decoration: underline;
+  }
+
+  b {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .fms-fi-etoiles {
+    margin-top: auto;
+    font-size: 14px;
+  }
+}
+
+.topic-post .cooked.fms-fi .fms-fi-carte {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 22px;
+  margin: 0 0 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--n-carte-haute);
+  scroll-margin-top: calc(var(--header-offset, 60px) + 20px);
+
+  > .fms-fi-visage {
+    grid-row: 1 / 3;
+    width: 172px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+}
+
+.fms-fi-carte__haut > :first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topic-post .fms-fi-carte__texte {
+  font-size: 16px;
+  line-height: 1.6;
+
+  p {
+    margin: 0 0 0.8em;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Guides */
+.topic-post .fms-fi-objectifs {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border-left: 5px solid var(--fi-trait);
+  border-radius: 18px;
+  background: var(--n-carte-haute);
+  font-size: 16px;
+  line-height: 1.5;
+
+  .cooked & ul {
+    margin-top: 8px;
+  }
+
+  .cooked & li {
+    position: relative;
+    margin: 6px 0;
+    padding-left: 26px;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    top: 0.35em;
+    left: 4px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--fi-texte);
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+
+  p {
+    margin: 8px 0 0;
+  }
+}
+
+.fms-fi-poids {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--n-carte-haute);
+
+  .cooked.fms-fi & ul {
+    margin-top: 6px;
+  }
+
+  .cooked & li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 0;
+    font-size: 16px;
+    line-height: 1.4;
+
+    + li {
+      border-top: 1px solid var(--n-trait);
+    }
+  }
+
+  li span {
+    display: flex;
+    gap: 5px;
+  }
+
+  i {
+    width: 20px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--fi-texte);
+  }
+
+  .--vide {
+    background: color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+}
+
+/* Rôles et postes */
+.topic-post .fms-fi-jeu {
+  clear: both;
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--n-carte-haute);
+
+  p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+.fms-fi-mentalites {
+  > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+    padding: 13px 0;
+    border-top: 1px solid var(--n-trait);
+  }
+
+  dt {
+    color: var(--fi-texte);
+    font-weight: 700;
+  }
+
+  .cooked & dd {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+.fms-fi-attributs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 26px;
+
+  &:has(+ .fms-fi-legende) {
+    margin-bottom: 0;
+  }
+
+  > div {
+    padding: 15px 16px 17px;
+    border-radius: 16px;
+    background: var(--n-carte-haute);
+  }
+
+  .--technique {
+    --fi-genre: var(--fi-technique);
+  }
+
+  .--mental {
+    --fi-genre: var(--fi-mental);
+  }
+
+  .--physique {
+    --fi-genre: var(--fi-physique);
+  }
+
+  .fms-fi-etiquette {
+    color: var(--fi-genre);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .topic-post .cooked.fms-fi & .fms-fi-puces {
+    margin-top: 8px;
+
+    li {
+      background: color-mix(in oklab, var(--fi-genre) 15%, transparent);
+    }
+  }
+}
+
+.fms-fi-pistes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 26px;
+
+  > div {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--n-carte-haute);
+  }
+
+  .cooked.fms-fi & ul {
+    margin-top: 9px;
+  }
+
+  .cooked & li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--n-trait);
+    line-height: 1.35;
+  }
+
+  b {
+    display: block;
+    font-size: 16px;
+  }
+
+  small {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+}
+
+/* Dictionnaires */
+.fms-fi-recherche {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+
+  input[type="search"] {
+    flex: 1;
+    height: auto;
+    margin: 0;
+    padding: 11px 15px;
+    border: 1px solid var(--n-contour);
+    border-radius: 11px;
+    background: var(--n-carte-haute);
+    color: var(--primary);
+    font-size: 16px;
+
+    &::placeholder {
+      color: var(--n-doux);
+      opacity: 1;
+    }
+  }
+
+  span {
+    color: var(--n-doux);
+    font-size: 14px;
+  }
+}
+
+.fms-fi-dico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+
+  &.--textes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.topic-post .fms-fi-entree {
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: var(--n-carte-haute);
+
+  &[hidden] {
+    display: none;
+  }
+
+  .cooked & h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cooked & li {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  > ul:first-of-type:has(em) li {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) 50px;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    hyphens: none;
+    overflow-wrap: normal;
+  }
+
+  li b {
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  li em {
+    position: relative;
+    height: 6px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
+  }
+
+  li em i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 4px;
+    background: var(--fi-texte);
+  }
+
+  p {
+    margin: 9px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .fms-fi-libre {
+    color: var(--n-doux);
+    font-size: 13px;
+  }
+
+  .--textes > & {
+    padding: 20px 22px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .fms-fi-definition {
+      font-weight: 600;
+    }
+
+    .fms-fi-usage {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--n-trait);
+      font-size: 15px;
+    }
+  }
+}
+
+.fms-fi-rangs {
+  margin: 24px 0 28px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: color-mix(in oklab, var(--fi-trait) var(--fi-part, 0%), var(--n-carte-haute));
+    line-height: 1.35;
+  }
+
+  > :nth-child(1) {
+    --fi-part: 50%;
+  }
+
+  > :nth-child(2) {
+    --fi-part: 39%;
+  }
+
+  > :nth-child(3) {
+    --fi-part: 29%;
+  }
+
+  > :nth-child(4) {
+    --fi-part: 19%;
+  }
+
+  > :nth-child(5) {
+    --fi-part: 10%;
+  }
+
+  small {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+  }
+}
+
+/* La suite, en bas de page */
+.topic-post .fms-fi-serie:not(:empty) {
+  clear: both;
+  margin: 44px 0 10px;
+  padding-top: 26px;
+  border-top: 1px solid var(--n-trait);
+
+  .cooked & h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--primary);
+  }
+}
+
+.fms-fi-voisins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+    min-height: 78px;
+    border-radius: 14px;
+    background: var(--n-carte-haute);
+  }
+
+  a:hover {
+    background: color-mix(in oklab, var(--fi-trait) 16%, var(--n-carte-haute));
+  }
+
+  .cooked & img {
+    flex: none;
+    width: 124px;
+    height: 78px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  span {
+    padding: 10px 14px 10px 0;
+    line-height: 1.3;
+  }
+
+  span:first-child {
+    padding-left: 16px;
+  }
+
+  small {
+    display: block;
+    color: var(--n-doux);
+    font-size: 13px;
+  }
+
+  b {
+    font-size: 15px;
+  }
+}
+
+.fms-fi-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  a {
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: var(--n-carte-haute);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  a:hover {
+    background: color-mix(in oklab, var(--fi-trait) 16%, var(--n-carte-haute));
+  }
+
+  .topic-post & a[aria-current] {
+    background: var(--fi-plein);
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 760px) {
+  .fms-fi-joueur__haut {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+
+    .cooked & .fms-fi-visage {
+      width: 104px;
+    }
+
+    .fms-fi-identite {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  .fms-fi-joueur__corps {
+    display: contents;
+  }
+
+  .fms-fi-joueur__nom {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+    font-size: 22px;
+  }
+
+  .fms-fi-faits {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .fms-fi-terrain {
+    width: 128px;
+    height: 188px;
+  }
+
+  .fms-fi-forces,
+  .fms-fi-attributs,
+  .fms-fi-pistes,
+  .fms-fi-dico,
+  .fms-fi-messages,
+  .fms-fi-voisins,
+  .fms-fi-rangs > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fms-fi-forces {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .fms-fi-rangs > div {
+    gap: 8px;
+  }
+
+  .fms-fi-recherche {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .fms-fi-bande {
+    display: flex;
+    overflow: auto hidden;
+    margin-right: -14px;
+    scrollbar-width: none;
+
+    button {
+      flex: none;
+      width: 104px;
+    }
+  }
+
+  .topic-post .cooked.fms-fi .fms-fi-carte {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 12px 14px;
+    padding: 16px;
+
+    > .fms-fi-visage {
+      grid-row: 1;
+      width: 92px;
+    }
+
+    > .fms-fi-carte__texte {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      font-size: 19px;
+    }
+  }
+
+  .fms-fi-carte__haut > :first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .fms-fi-mentalites > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}

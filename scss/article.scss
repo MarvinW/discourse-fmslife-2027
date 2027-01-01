@@ -78,8 +78,10 @@ body.fms-page-article {
       transform: skewX(-18deg);
     }
 
+    /* Invisible mais en place : le sommaire posé par l'auteur vise cette ancre */
     > a.anchor {
-      display: none;
+      position: absolute;
+      visibility: hidden;
     }
   }
 

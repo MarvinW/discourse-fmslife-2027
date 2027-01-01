@@ -91,6 +91,16 @@ function presenterSource({ lien, texte, titre }) {
   return carte;
 }
 
+// Les grands titres portent la couleur : le niveau le plus employé et ceux au-dessus
+export function marquerParties(message, niveau) {
+  const titres = [...message.querySelectorAll(":scope > :is(h1, h2, h3, h4)")];
+  const compte = (nom) => titres.filter(({ nodeName }) => nodeName === nom).length;
+  const [employe] = ["H1", "H2", "H3", "H4"].sort((a, b) => compte(b) - compte(a));
+  const parties = titres.filter(({ nodeName }) => nodeName <= (niveau ?? employe));
+  parties.forEach((titre) => titre.classList.add("fms-article-partie"));
+  return parties;
+}
+
 export default function presenterArticle(message, outils) {
   const post = outils?.getModel?.();
   if (
@@ -143,12 +153,7 @@ export default function presenterArticle(message, outils) {
   }
   lien?.element.remove();
 
-  // Les grands titres portent la couleur : le niveau le plus employé et ceux au-dessus
-  const titres = [...message.querySelectorAll(":scope > :is(h1, h2, h3, h4)")];
-  const compte = (niveau) => titres.filter(({ nodeName }) => nodeName === niveau).length;
-  const [courant] = ["H1", "H2", "H3", "H4"].sort((a, b) => compte(b) - compte(a));
-  const parties = titres.filter(({ nodeName }) => nodeName <= courant);
-  parties.forEach((titre) => titre.classList.add("fms-article-partie"));
+  const parties = marquerParties(message);
 
   // Après l'affichage : la colonne de droite est déjà dessinée. L'auteur qui a posé son sommaire garde le sien.
   setTimeout(() => {
