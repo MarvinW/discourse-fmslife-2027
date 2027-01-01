@@ -158,6 +158,8 @@ fr:
     telecharger: "Télécharger"
     sur: "Télécharger sur %{site}"
     ouvrir: "Ouvrir le lien"
+  lien:
+    message: "Message n° %{numero}"
   boutique:
     produit: "Voir le produit sur Amazon"
   guide:

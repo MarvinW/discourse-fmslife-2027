@@ -1,0 +1,158 @@
+/* Liens vers un sujet du forum, présentés en cartes par lib/liens-sujets.js */
+.cooked .fms-lien-sujet {
+  container-type: inline-size;
+  position: relative;
+  margin: 14px 0;
+  border: 1px solid var(--n-contour);
+  border-radius: var(--n-r);
+  background: var(--n-carte-haute);
+  transition: border-color 0.18s;
+
+  &:hover {
+    border-color: var(--tertiary);
+  }
+
+  .fms-lien-corps {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 18px;
+    padding: 12px;
+  }
+
+  .fms-lien-vignette {
+    display: grid;
+    grid-row: 1 / span 3;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 17 / 10;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--fms-lien-couleur, var(--primary)) 22%, var(--n-carte));
+
+    img {
+      margin: 0;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+  }
+
+  .fms-lien-vignette.--image img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  .fms-lien-vignette.--entiere img {
+    object-fit: contain;
+  }
+
+  .fms-lien-titre {
+    grid-column: 2;
+    margin-top: 2px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+
+    a {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--primary);
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &:hover .fms-lien-titre a {
+    color: var(--tertiary);
+  }
+
+  // Toute la carte ouvre le sujet, sauf la catégorie
+  .fms-lien-titre a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .fms-lien-titre a:focus-visible {
+    outline: none;
+  }
+
+  &:has(.fms-lien-titre a:focus-visible) {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 2px;
+  }
+
+  .fms-lien-infos {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 2;
+    gap: 4px 12px;
+    align-items: center;
+    margin-top: 6px;
+    color: var(--n-doux);
+    font-size: 13px;
+    line-height: 1.4;
+
+    .badge-category__wrapper {
+      position: relative;
+      z-index: 1;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .badge-category,
+    .badge-category__name {
+      color: inherit;
+      font-size: inherit;
+    }
+  }
+
+  .fms-lien-extrait {
+    display: -webkit-box;
+    grid-column: 2;
+    overflow: hidden;
+    margin-top: 8px;
+    color: var(--n-doux);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+
+    .emoji {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @container (max-width: 480px) {
+    .fms-lien-corps {
+      grid-template-columns: 112px minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      column-gap: 12px;
+    }
+
+    .fms-lien-vignette {
+      grid-row: 1 / span 2;
+    }
+
+    .fms-lien-titre {
+      margin-top: 0;
+      font-size: 15px;
+    }
+
+    .fms-lien-extrait {
+      grid-column: 1 / -1;
+    }
+  }
+}

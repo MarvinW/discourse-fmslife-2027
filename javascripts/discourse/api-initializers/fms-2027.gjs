@@ -44,6 +44,7 @@ import { estEpisode } from "../lib/episode";
 import presenterFiches from "../lib/fiches";
 import presenterGuide from "../lib/guide-page";
 import etendreImages from "../lib/images";
+import presenterLiensSujets from "../lib/liens-sujets";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
@@ -123,6 +124,7 @@ export default apiInitializer((api) => {
   api.decorateCookedElement(presenterFiches, { onlyStream: true });
   api.decorateCookedElement(presenterTelechargements);
   api.decorateCookedElement(presenterBoutique, { onlyStream: true });
+  api.decorateCookedElement(presenterLiensSujets, { onlyStream: true });
   api.decorateCookedElement(etendreImages, { onlyStream: true });
   api.decorateCookedElement(suivreTableaux);
   installerCouleurs(api);

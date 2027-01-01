@@ -114,6 +114,10 @@ Trois blocs facultatifs, simples listes si le thème n'est pas actif :
 - En bas de page : jusqu'à quatre autres sujets de la même sous-catégorie, les derniers actifs, avec leur vignette.
 - Code : `lib/guide.js` (lecture), `lib/guide-page.js` (mise en page), `lib/guide-blocs.js` (blocs), `lib/guide-terrain.js` (tactique), `lib/guide-suite.js` (fin de page), `scss/guide.scss`.
 
+## Liens vers un sujet du forum
+
+L'adresse d'un sujet, seule sur sa ligne, s'affiche en petite carte : vignette du sujet, titre sans émojis, catégorie et deux lignes de texte (`lib/liens-sujets.js`, `scss/liens-sujets.scss`). Sans vignette, l'avatar de l'auteur sur la couleur de la catégorie. Les vraies citations, les liens dans une phrase et les messages enregistrés ne changent pas. L'aperçu de l'éditeur garde la présentation de Discourse.
+
 ## Composants
 
 À attacher : V2 FMSLife_Pack, Topic Thumbnails, DiscoTOC, Discourse gifs, Slick gallery.

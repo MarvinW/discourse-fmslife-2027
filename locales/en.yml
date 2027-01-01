@@ -158,6 +158,8 @@ en:
     telecharger: "Download"
     sur: "Download from %{site}"
     ouvrir: "Open link"
+  lien:
+    message: "Post %{numero}"
   boutique:
     produit: "View product on Amazon"
   guide:
