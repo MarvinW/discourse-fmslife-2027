@@ -18,6 +18,26 @@
   display: none;
 }
 
+/* Visiteur sur un téléphone étroit : le logo ne rétrécit plus, le bouton du menu sortait de l'écran */
+@media (max-width: 385px) {
+  .d-header .auth-buttons .login-button {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .fms-menu-visiteur .d-header .d-header-icons .btn {
+    width: 38px;
+    min-width: 38px;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 345px) {
+  .fms-menu-visiteur .d-header .before-header-panel-outlet {
+    display: none;
+  }
+}
+
 .fms-bandeau {
   min-height: 104px;
   border-radius: 16px;

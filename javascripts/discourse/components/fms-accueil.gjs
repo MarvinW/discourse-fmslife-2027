@@ -12,6 +12,7 @@ import { i18n } from "discourse-i18n";
 import donneesAccueil, { numerosRedaction, suiteAccueil } from "../lib/donnees-accueil";
 import { mesurerImage } from "../lib/images-pales";
 import { categorieDe } from "../lib/liens";
+import { petiteCopie } from "../lib/portes";
 
 // Sous un titre : sa série en étiquette, sinon sa catégorie
 const Origine = <template>{{#if @sujet.serie}}<span class="fms-balise" style={{@sujet.serie.style}}>{{@sujet.serie.texte}}</span> {{else}}{{@sujet.categorie.name}}, {{/if}}</template>;
@@ -85,7 +86,9 @@ export default class FmsAccueil extends Component {
       const categorie = categorieDe(porte.url);
       return {
         ...porte,
-        image: categorie?.uploaded_logo?.url ?? categorie?.parentCategory?.uploaded_logo?.url,
+        image: petiteCopie(
+          categorie?.uploaded_logo?.url ?? categorie?.parentCategory?.uploaded_logo?.url
+        ),
       };
     });
   }
