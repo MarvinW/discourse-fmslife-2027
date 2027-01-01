@@ -98,8 +98,10 @@ liens_utiles:
   default:
     - nom: "Soutenir FMSLife"
       url: "/t/soutiens-fmslife-fr/15707"
+      icone: "hand-holding-heart"
     - nom: "Partenaire Amazon"
       url: "/t/programme-partenaires-amazon/41"
+      icone: "cart-shopping"
   schema:
     name: "lien"
     identifier: nom
@@ -110,9 +112,11 @@ liens_utiles:
       url:
         type: string
         required: true
+      icone:
+        type: string
   description:
-    fr: "Petits liens discrets à droite des pastilles. Un sujet épinglé qui y figure n'est plus affiché en tête de « Récents » avec ce thème ; il reste épinglé, et visible partout ailleurs. Vide : aucun lien, les sujets épinglés reviennent."
-    en: "Small quiet links to the right of the chips. A pinned topic listed here is no longer shown at the top of “Latest” with this theme; it stays pinned, and visible everywhere else. Empty: no links, pinned topics come back."
+    fr: "Boutons à droite des pastilles, simples liens sur téléphone. L'icône est facultative (par exemple « heart » ; elle doit figurer dans « svg_icons »). Un sujet épinglé qui y figure n'est plus affiché en tête de « Récents » avec ce thème ; il reste épinglé, et visible partout ailleurs. Vide : aucun lien, les sujets épinglés reviennent."
+    en: "Buttons to the right of the chips, plain links on phones. The icon is optional (for example “heart”; it must be listed in “svg_icons”). A pinned topic listed here is no longer shown at the top of “Latest” with this theme; it stays pinned, and visible everywhere else. Empty: no links, pinned topics come back."
 portes:
   type: objects
   default:

@@ -22,7 +22,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Barre du bas** sur téléphone (réglage `barre_mobile`)
 - **Saison des récits** : lue dans les émojis du titre (`:s1:`, `:s2:`, `:intro:`…) et affichée en badge. Les titres ne sont pas modifiés
 - **Statut des récits** : une étiquette avec une plume selon la sous-catégorie (réglage `plumes`) : ouverte, fermée, légendaire, communautaire. Les tags `plumedor`, `plumedargent` et `plumedebronze` (réglages `tag_plume_…`) passent devant pour les stories du mois
-- **Liens discrets** à droite des pastilles (réglage `liens_utiles`) : des sujets à garder sous la main. S'ils sont épinglés, ils ne sont plus répétés en tête de « Récents » ; l'épinglage ne change pas
+- **Liens utiles**, en boutons à droite des pastilles (réglage `liens_utiles`) : des sujets à garder sous la main. S'ils sont épinglés, ils ne sont plus répétés en tête de « Récents » ; l'épinglage ne change pas
 - **Bannière de catégorie** : reprend l'image de fond et la description réglées dans la catégorie, avec les sous-catégories en pastilles
 - **Notifications** : phrases claires, badges regroupés, nouvelles et déjà vues séparées. Les avatars demandent le réglage du forum `show user menu avatars`
 - **Page utilisateur** : carte aux couleurs du rang, quatre chiffres, sujets phares en images, autres statistiques repliées

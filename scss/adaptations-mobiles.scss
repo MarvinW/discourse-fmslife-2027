@@ -43,15 +43,24 @@
   flex: none;
 }
 
+/* Téléphone : du texte seul, au bout des pastilles */
 .fms-utiles {
   flex: none;
+  gap: 18px;
   margin-left: 6px;
   padding-right: 14px;
 
-  a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+  a:is(:link, :visited) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--n-doux);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .d-icon {
+    display: none;
   }
 }
 

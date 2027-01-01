@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { service } from "@ember/service";
 import { trustHTML } from "@ember/template";
+import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 import { categorieDe } from "../lib/liens";
 
@@ -22,7 +23,7 @@ export default class FmsPuces extends Component {
     });
   }
 
-  // À droite, sans fond : des sujets à garder sous la main sans les voir en tête de liste
+  // À droite : des sujets à garder sous la main sans les voir en tête de liste
   get utiles() {
     return settings.liens_utiles ?? [];
   }
@@ -39,7 +40,7 @@ export default class FmsPuces extends Component {
         {{/each}}
         {{#if this.utiles.length}}
           <span class={{this.classeUtiles}}>
-            {{#each this.utiles as |lien|}}<a href={{lien.url}}>{{lien.nom}}</a>{{/each}}
+            {{#each this.utiles as |lien|}}<a href={{lien.url}}>{{#if lien.icone}}{{dIcon lien.icone}}{{/if}}{{lien.nom}}</a>{{/each}}
           </span>
         {{/if}}
       </nav>

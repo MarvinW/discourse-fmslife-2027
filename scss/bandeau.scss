@@ -87,24 +87,49 @@ a.fms-pastille:is(:link, :visited) {
   color: var(--primary);
 }
 
-/* À droite des pastilles : du texte seul, qui ne leur fait pas concurrence */
+/* À droite des pastilles : des boutons à la couleur d'accentuation, à ne pas prendre pour des catégories */
 .fms-utiles {
   display: flex;
-  gap: 18px;
-  align-items: center;
+  gap: 8px;
   margin-left: auto;
-  padding-right: 4px;
-  font-size: 14px;
-  white-space: nowrap;
 
   a:is(:link, :visited) {
-    color: var(--n-doux);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in oklab, var(--tertiary) 55%, transparent);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--tertiary) 13%, transparent);
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .d-icon {
+    color: var(--tertiary);
   }
 
   a:hover {
-    color: var(--primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    border-color: var(--tertiary);
+    background: color-mix(in oklab, var(--tertiary) 24%, transparent);
+  }
+}
+
+/* Écran moyen : un peu plus serrés, pour rester sur la ligne des pastilles */
+@media (max-width: 1400px) {
+  .fms-utiles {
+    a:is(:link, :visited) {
+      padding: 0 12px;
+      font-size: 14px;
+    }
+
+    .d-icon {
+      display: none;
+    }
   }
 }
 
