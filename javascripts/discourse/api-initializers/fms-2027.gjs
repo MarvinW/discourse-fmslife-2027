@@ -34,6 +34,7 @@ import FmsRetour from "../components/fms-retour";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
+import mettreAPart from "../lib/a-part";
 import installerAccent from "../lib/accent";
 import presenterArticle from "../lib/article";
 import presenterBoutique from "../lib/boutique";
@@ -120,6 +121,7 @@ export default apiInitializer((api) => {
   completerTextes();
   oublierLogosMasques(api);
   ouvrirDepuisLaCarte(api);
+  mettreAPart(api);
 
   // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
   api.registerValueTransformer("post-class", ({ value, context }) =>

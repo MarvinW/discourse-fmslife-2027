@@ -701,6 +701,13 @@ articles_sites:
   description:
     fr: "Articles partagés : sites dont tu publies les articles en français. Un sujet qui se termine par un lien vers l'un d'eux prend la présentation « article » : carte de l'original, titres et contour à la couleur de la catégorie. Un sujet qui commence par la citation « INFORMATIONS : Cet article vous est proposé… » la prend aussi, quel que soit le site."
     en: "Shared articles: sites whose articles you publish in French. A topic ending with a link to one of them gets the “article” layout: card for the original, headings and outline in the category color."
+categories_a_part:
+  type: list
+  list_type: simple
+  default: "Zone d'assistance|Support|Aide|Aide & Support|Aide et Support|Aide & Supports|Aide & Supports FM20|Aide eSport"
+  description:
+    fr: "Sous-catégories à part : leurs sujets ne s'affichent pas dans la liste de la catégorie mère, ni dans son compteur « Tout ». Elles gardent leur pastille, leur page et leur place dans « Récents ». Écris leur nom exact (ou leur numéro) : un nom vaut pour toutes les sous-catégories qui le portent, y compris les prochaines. Vide : tout est mélangé."
+    en: "Separate subcategories: their topics are left out of the parent category's list and of its “All” count. They keep their pill, their own page and their place in “Latest”. Use the exact name (or the id): a name covers every subcategory that has it, future ones included. Empty: everything is mixed."
 guides_categories:
   type: list
   list_type: simple

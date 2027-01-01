@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { trustHTML } from "@ember/template";
 import { i18n } from "discourse-i18n";
+import { compterSujets } from "../lib/a-part";
 
 // Bannière compacte + sous-catégories en pastilles. Dans une sous-catégorie, les pastilles
 // restent celles de la catégorie mère : on passe de l'une à l'autre sans revenir en arrière.
@@ -25,7 +26,7 @@ export default class FmsBandeau extends Component {
   }
 
   get compte() {
-    const count = this.categorie.totalTopicCount ?? this.categorie.topic_count;
+    const count = compterSujets(this.categorie);
     return count
       ? i18n(themePrefix("bandeau.sujets"), { count })
       : null;
@@ -46,7 +47,7 @@ export default class FmsBandeau extends Component {
       pastille(
         this.mere,
         i18n(themePrefix("bandeau.tout")),
-        this.mere.totalTopicCount
+        compterSujets(this.mere)
       ),
       ...filles.map((fille) => pastille(fille, fille.name, fille.topic_count)),
     ];
