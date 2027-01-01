@@ -5,7 +5,10 @@
   width: 9px;
   height: 14px;
   border-radius: 2px;
-  background: var(--category-badge-color, var(--n-doux));
+  background: light-dark(
+    var(--category-badge-color, var(--n-doux)),
+    oklch(from var(--category-badge-color, var(--n-doux)) max(l, 0.62) c h)
+  );
   transform: skewX(-18deg);
 }
 

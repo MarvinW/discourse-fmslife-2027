@@ -154,6 +154,13 @@ body:not(.fms-recit) #topic-title .fms-emblemes {
   display: none;
 }
 
+/* Les étiquettes « jelly_… » ne servent qu'à choisir un cadre : elles restent sur le sujet, et dans
+   les listes de choix de l'éditeur, mais le lecteur ne les voit plus. */
+.discourse-tag[data-tag-name^="jelly_" i]:not(.select-kit *),
+.tag-box:has(> .discourse-tag[data-tag-name^="jelly_" i]) {
+  display: none;
+}
+
 .topic-list .discourse-tag,
 #topic-title .discourse-tag {
   --n-teinte: 190;

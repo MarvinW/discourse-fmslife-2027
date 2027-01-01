@@ -37,6 +37,7 @@ import FmsZoneListe from "../components/fms-zone-liste";
 import installerAccent from "../lib/accent";
 import presenterArticle from "../lib/article";
 import presenterBoutique from "../lib/boutique";
+import ouvrirDepuisLaCarte from "../lib/carte-cliquable";
 import installerCouleurs from "../lib/couleurs";
 import repererImagesPales from "../lib/images-pales";
 import { numeroSujet } from "../lib/donnees-accueil";
@@ -45,6 +46,7 @@ import presenterFiches from "../lib/fiches";
 import presenterGuide from "../lib/guide-page";
 import etendreImages from "../lib/images";
 import presenterLiensSujets from "../lib/liens-sujets";
+import oublierLogosMasques from "../lib/logos-masques";
 import installerMenu from "../lib/menu";
 import installerNotifications from "../lib/notifications";
 import { masquerTagsPlumes } from "../lib/plume";
@@ -53,6 +55,7 @@ import suivreTableaux from "../lib/tableaux";
 import presenterTableaux from "../lib/tableaux-modernes";
 import reparerTableaux from "../lib/tableaux-texte";
 import presenterTelechargements from "../lib/telechargements";
+import completerTextes from "../lib/textes-oublies";
 
 const AuteurEntete = <template>
   <th class="topic-list-data fms-auteur" scope="col"><span
@@ -114,6 +117,9 @@ export default apiInitializer((api) => {
   installerRangs(api);
   installerNotifications(api);
   masquerTagsPlumes();
+  completerTextes();
+  oublierLogosMasques(api);
+  ouvrirDepuisLaCarte(api);
 
   // Mode lecture : les échanges de l'auteur avec ses lecteurs s'effacent, les épisodes restent
   api.registerValueTransformer("post-class", ({ value, context }) =>
@@ -179,6 +185,7 @@ export default apiInitializer((api) => {
     api.addNavigationBarItem({
       name: "fms-mes-sujets",
       displayName: i18n(themePrefix("liste.mes_recits")),
+      title: i18n(themePrefix("liste.mes_recits_aide")),
       href: `/u/${membre.username_lower ?? membre.username}/activity/topics`,
       customFilter: (category, args) => !category && !args?.tagId,
     });

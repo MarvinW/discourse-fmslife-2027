@@ -39,6 +39,12 @@
   }
 }
 
+/* Le logo garde sa taille : c'est la recherche qui rétrécit */
+.d-header .home-logo-wrapper-outlet,
+.d-header .home-logo-wrapper-outlet .title {
+  flex: none;
+}
+
 .d-header #site-logo {
   width: 100%;
   height: 100%;
@@ -75,7 +81,7 @@
 
 .header-search--enabled .d-header .search-input {
   min-height: 44px;
-  border: 1px solid transparent;
+  border: 1px solid light-dark(color-mix(in srgb, var(--primary) 48%, transparent), transparent);
   border-radius: 12px;
   background: var(--n-carte);
 }
@@ -190,6 +196,20 @@
   height: 14px;
   border-radius: 2px;
   transform: skewX(-18deg);
+}
+
+/* La nuit, une couleur de catégorie très sombre (le bleu marine de Guides) est éclaircie : même teinte,
+   clarté minimale. Le jour, rien ne change. Même règle pour les autres losanges (listes.scss, accueil.scss). */
+.badge-category.--style-square::before {
+  background: light-dark(
+    var(--category-badge-color, var(--n-doux)),
+    oklch(from var(--category-badge-color, var(--n-doux)) max(l, 0.62) c h)
+  );
+}
+
+/* Menu : la couleur est écrite sur l'élément lui-même, d'où « !important » */
+.sidebar-section-link-prefix .prefix-square {
+  background: light-dark(currentcolor, oklch(from currentcolor max(l, 0.62) c h)) !important;
 }
 
 /* Filtres et onglets */
@@ -416,5 +436,41 @@ body:is(.navigation-topics, .navigation-category) .list-controls .category-bread
   button[aria-pressed="true"] {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
+  }
+}
+
+/* Discord et Soutenir, dans le menu d'un visiteur : seulement quand l'en-tête ne les montre pas */
+.sidebar-section-link-wrapper:has(> .sidebar-section-link.--etroit) {
+  display: none;
+}
+
+/* Tablette tenue droite : le logo et la recherche d'abord. Soutenir et Discord passent dans le menu,
+   « Nouveau sujet » ne garde que son « + ». */
+@media (max-width: 1000px) {
+  .d-header .fms-liens,
+  .d-header .fms-outils > a.btn {
+    display: none;
+  }
+
+  .sidebar-section-link-wrapper:has(> .sidebar-section-link.--etroit) {
+    display: block;
+  }
+
+  .d-header .fms-creer.btn {
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+
+    .d-icon {
+      margin: 0;
+    }
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 }

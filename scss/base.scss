@@ -41,7 +41,8 @@ body {
   --d-sidebar-section-border-color: var(--n-trait);
   --d-sidebar-row-height: 2.3em;
   --d-sidebar-highlight-background: var(--n-carte-haute);
-  --d-sidebar-active-background: var(--n-carte-haute);
+  /* Le pack la remplace par un aplat dans certaines rubriques (Tactiques) : le losange disparaissait */
+  --d-sidebar-active-background: var(--n-carte-haute) !important;
   --d-sidebar-active-color: var(--primary);
   --d-sidebar-active-icon-color: var(--primary);
   --d-content-background: transparent;
@@ -61,6 +62,20 @@ body {
     --n-lumiere: 24%;
     --n-lumiere-forte: 42%;
     --n-ombre: 0 18px 50px rgb(20 35 34 / 0.16);
+
+    /* Discourse calcule ces nuances à partir de la palette : trop claires pour du texte (2,6 à 4,2:1).
+       Même teinte, plus foncée. Elles servent aussi aux modules du pack et aux menus. */
+    --primary-medium: oklch(from var(--primary) 0.5 0.045 h);
+    --primary-high: oklch(from var(--primary) 0.44 0.045 h);
+    --primary-600: var(--primary-medium);
+    --primary-700: oklch(from var(--primary) 0.47 0.045 h);
+    --primary-800: var(--primary-high);
+    --primary-med-or-secondary-med: var(--primary-medium);
+    --primary-med-or-secondary-high: var(--primary-medium);
+    --primary-high-or-secondary-low: var(--primary-high);
+    --metadata-color: var(--primary-medium);
+    --excerpt-color: var(--primary-high);
+    --tag-text-color: var(--primary-high);
   }
 }
 
@@ -115,6 +130,44 @@ body.fms-guide-couleur #main-outlet {
 :focus-visible {
   outline: 2px solid var(--tertiary);
   outline-offset: 2px;
+}
+
+/* Au clavier, un contour net sur tout ce qui se choisit. Discourse le retire de ses boutons et de son
+   menu par des règles plus précises, d'où « !important ». Un élément qui a déjà son propre repère
+   règle --n-focus sur « none » ; --n-focus-ecart rentre le contour là où il serait coupé. */
+:is(
+  a,
+  button,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemradio"],
+  input:is([type="checkbox"], [type="radio"], [type="color"]),
+  .select-kit-header,
+  .select-kit-row
+):focus-visible {
+  outline: var(--n-focus, 2px solid var(--tertiary)) !important;
+  outline-offset: var(--n-focus-ecart, 2px) !important;
+}
+
+:is(
+  .sidebar-wrapper,
+  .hamburger-panel,
+  .user-menu,
+  .select-kit-body,
+  .search-menu-panel,
+  .fms-pastilles,
+  .home-logo-wrapper-outlet,
+  .d-header .extra-info-wrapper,
+  .nav-pills,
+  .topic-list-thumbnail,
+  .topic-map__users-list,
+  .topic-post .names,
+  .stream-post-category
+) {
+  --n-focus-ecart: -2px;
 }
 
 .btn {

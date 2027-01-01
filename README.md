@@ -19,6 +19,7 @@ Thème Discourse autonome (pas un composant). Idée directrice : un fond calme, 
 - **Produits Amazon** (`lib/boutique.js`) : tous les aperçus prennent la même petite carte (photo, titre, prix), y compris ceux enregistrés sans titre ou sans image et les longues adresses sans aperçu. Le lien et son code partenaire ne changent pas
 - **Étiquettes tirées des tags** (réglage `etiquettes_tags`, `lib/etiquettes-tags.js`) : un titre sans émoji prend les étiquettes de ses tags, avec les mêmes mots et couleurs (`fm27` + `challenge` = [FM27] [Challenge]). Les émojis encore présents dans un titre passent devant ; les récits ne changent pas
 - **Séries d'articles** (réglage `series`, `lib/series.js`) : « Discover Wonder - Endrick » s'affiche « Endrick » avec l'étiquette « Discover Wonder », dans les listes, l'accueil et la page du sujet. Les titres enregistrés ne changent pas
+- **Confort et lisibilité** : toute la carte d'un sujet est cliquable (`lib/carte-cliquable.js`), un contour suit le lien choisi au clavier (`scss/base.scss`), les logos de catégorie masqués ne sont plus chargés (`lib/logos-masques.js`), les tags `jelly_…` restent sur les sujets sans s'afficher
 - **Grilles d'images** : mêmes textes que l'accueil, étiquettes sur leur ligne sous l'auteur
 - **Inscription** : trois raisons de s'inscrire à côté du formulaire de Discourse
 - **Barre du bas** sur téléphone (réglage `barre_mobile`)

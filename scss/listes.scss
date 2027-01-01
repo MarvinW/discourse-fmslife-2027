@@ -22,6 +22,22 @@
   outline-offset: -2px;
 }
 
+/* En grille, le texte touche le bord de la carte : le contour s'écarte */
+.topic-list.topic-thumbnails-grid .topic-list-item.selected:is(:focus-visible, :has(a.title:focus-visible)) {
+  border-color: transparent;
+  border-radius: 10px;
+  outline-offset: 5px;
+}
+
+.topic-list .topic-list-item.selected a.title:focus-visible {
+  --n-focus: none;
+}
+
+/* Un clic n'importe où sur la carte ouvre le sujet (lib/carte-cliquable.js) */
+.topic-list .topic-list-item {
+  cursor: pointer;
+}
+
 .topic-list .topic-list-item .main-link a.title {
   margin-right: 8px;
   padding: 0;
@@ -151,7 +167,10 @@
     width: 9px;
     height: 14px;
     border-radius: 2px;
-    background: var(--category-badge-color);
+    background: light-dark(
+      var(--category-badge-color, var(--n-doux)),
+      oklch(from var(--category-badge-color, var(--n-doux)) max(l, 0.62) c h)
+    );
     transform: skewX(-18deg);
   }
 }
@@ -326,7 +345,10 @@
     width: 11px;
     height: 20px;
     border-radius: 3px;
-    background: var(--category-badge-color, var(--n-doux));
+    background: light-dark(
+      var(--category-badge-color, var(--n-doux)),
+      oklch(from var(--category-badge-color, var(--n-doux)) max(l, 0.62) c h)
+    );
     opacity: 0.55;
     transform: skewX(-18deg);
   }

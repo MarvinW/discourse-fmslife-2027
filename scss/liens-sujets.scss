@@ -84,7 +84,7 @@
   }
 
   .fms-lien-titre a:focus-visible {
-    outline: none;
+    --n-focus: none;
   }
 
   &:has(.fms-lien-titre a:focus-visible) {

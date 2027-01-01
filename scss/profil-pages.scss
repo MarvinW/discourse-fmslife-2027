@@ -263,6 +263,16 @@ body.fms-profil {
     text-align: left;
   }
 
+  /* Titre d'un groupe (« Palette de couleurs ») : un navigateur pose une légende sur le bord du cadre */
+  .user-preferences fieldset > legend.control-label {
+    float: left;
+    width: 100%;
+
+    + * {
+      clear: both;
+    }
+  }
+
   .user-preferences .controls {
     margin-left: 0;
     color: var(--primary);

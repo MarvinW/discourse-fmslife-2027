@@ -26,6 +26,7 @@ fr:
     auteur: "Auteur"
     rubriques: "Rubriques"
     mes_recits: "Mes sujets"
+    mes_recits_aide: "Les sujets que tu as créés"
     nouveau: "Nouveau"
     nouveaux:
       one: "%{count} nouveau"

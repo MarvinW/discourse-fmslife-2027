@@ -1178,7 +1178,7 @@ body.fms-page-guide .topic-post:has(.fms-guide) {
   }
 
   &:focus-visible {
-    outline: none;
+    --n-focus: none;
   }
 
   &:focus-visible i {

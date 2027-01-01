@@ -493,6 +493,25 @@ body.signup-page .signup-body p {
   }
 }
 
+/* Mode Jour : la catégorie sous le titre, prévue pour un fond sombre dans certaines rubriques (un vert
+   d'eau sur blanc dans Tactiques), et l'accent trop clair de ces mêmes rubriques sous du texte blanc */
+@container style(--scheme-type: light) {
+  :is(#topic-title, .more-topics__browse-more) .badge-category__wrapper .badge-category__name {
+    color: oklch(from var(--category-badge-color) var(--n-ct-l) min(c, var(--n-ct-c)) h);
+  }
+
+  .btn-primary,
+  .skip-links .skip-link,
+  .d-header .auth-buttons .sign-up-button,
+  .mobile-view .d-header .auth-buttons .login-button {
+    background: oklch(from var(--tertiary) min(l, 0.5) c h);
+  }
+
+  #main-outlet .topic-map__stats .number {
+    color: oklch(from var(--tertiary) min(l, 0.5) c h);
+  }
+}
+
 /* L'inverse, la nuit : les textes trop sombres sont éclaircis */
 @container style(--scheme-type: dark) {
   .cooked .fms-sombre:not(#fms-aucun) {

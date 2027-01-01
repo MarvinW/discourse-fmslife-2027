@@ -26,6 +26,7 @@ en:
     auteur: "Author"
     rubriques: "Sections"
     mes_recits: "My topics"
+    mes_recits_aide: "Topics you created"
     nouveau: "New"
     nouveaux:
       one: "%{count} new"

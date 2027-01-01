@@ -35,7 +35,8 @@ export default function installerMenu(api) {
         }
 
         get classNames() {
-          return this.categorie ? "fms-menu__categorie" : "fms-menu__lien";
+          const classe = this.categorie ? "fms-menu__categorie" : "fms-menu__lien";
+          return this.lien.etroit ? `${classe} --etroit` : classe;
         }
 
         get route() {
@@ -114,13 +115,16 @@ export default function installerMenu(api) {
         nom: i18n(themePrefix("menu.toutes")),
         route: "discovery.categories",
       },
-      membre && {
+      // Visiteur : ces deux liens sont dans l'en-tête, sauf sur un petit écran (navigation.scss)
+      {
         nom: i18n(themePrefix("entete.discord")),
         url: settings.lien_discord,
+        etroit: !membre,
       },
-      membre && {
+      {
         nom: i18n(themePrefix("entete.soutenir")),
         url: settings.lien_soutien,
+        etroit: !membre,
       },
     ].filter((lien) => lien && (lien.route || lien.url))
   );

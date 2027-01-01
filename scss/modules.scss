@@ -57,3 +57,23 @@
   padding-inline: 0 !important;
   border-inline-width: 0 !important;
 }
+
+/* Mode Jour : les numéros dorés d'un sommaire et les variations des finances étaient trop clairs sur
+   le blanc. Même teinte, plus foncée. */
+@container style(--scheme-type: light) {
+  .cooked .fms-chapitre.fms-visuel .fms-chapitre__sommaire .fms-chapitre__num {
+    color: oklch(from var(--fv-accent) min(l, 0.53) c h);
+  }
+
+  .cooked .fms-finances.fms-visuel {
+    .fms-finances__var.--bon,
+    .fms-finances__section.--revenus .fms-finances__section-tete b {
+      color: oklch(from var(--fi-vert) min(l, 0.43) c h);
+    }
+
+    .fms-finances__var.--mauvais,
+    .fms-finances__section.--depenses .fms-finances__section-tete b {
+      color: oklch(from var(--fi-rouge) min(l, 0.47) c h);
+    }
+  }
+}
