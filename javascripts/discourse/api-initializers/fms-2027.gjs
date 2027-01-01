@@ -30,6 +30,7 @@ import FmsRecitAppel from "../components/fms-recit-appel";
 import FmsRecitAuteur from "../components/fms-recit-auteur";
 import FmsRecitClasse from "../components/fms-recit-classe";
 import FmsRecitHaut from "../components/fms-recit-haut";
+import FmsRetour from "../components/fms-retour";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
 import FmsZoneListe from "../components/fms-zone-liste";
@@ -98,6 +99,12 @@ const AvatarMobile = <template>
   {{/if}}
 </template>;
 
+const RetourEntete = <template><FmsRetour @style="--entete" /></template>;
+
+const RetourHaut = <template><FmsRetour @style="--haut" /></template>;
+
+const RetourBas = <template><FmsRetour @style="--bas" /></template>;
+
 export default apiInitializer((api) => {
   installerAccent();
   installerMenu(api);
@@ -137,10 +144,12 @@ export default apiInitializer((api) => {
   api.renderInOutlet("discovery-navigation-bar-above", FmsTitrePage);
   api.renderInOutlet("discovery-above", FmsPuces);
   api.renderInOutlet("discovery-list-area", FmsZoneListe);
+  api.renderInOutlet("topic-above-post-stream", RetourHaut);
   api.renderInOutlet("topic-above-post-stream", FmsRecitHaut);
   api.renderInOutlet("topic-category-wrapper", FmsRecitAuteur);
   api.renderInOutlet("topic-navigation", FmsChapitres);
   api.renderInOutlet("topic-navigation", FmsGuideCote);
+  api.renderInOutlet("topic-area-bottom", RetourBas);
   api.renderInOutlet("topic-area-bottom", FmsGuideClasse);
   api.renderInOutlet("topic-area-bottom", FmsArticleClasse);
   api.renderInOutlet("topic-area-bottom", FmsRecitClasse);
@@ -148,6 +157,7 @@ export default apiInitializer((api) => {
   api.renderInOutlet("create-account-before-modal-body", FmsInscription);
   api.renderInOutlet("above-category-heading", FmsBandeau);
   api.renderInOutlet("topic-list-before-status", FmsEmblemes);
+  api.renderInOutlet("header-topic-info__before", RetourEntete);
   api.renderInOutlet("header-topic-info__before", FmsEmblemes);
   api.renderInOutlet("header-topic-title-suffix", FmsSaison);
   api.renderInOutlet("topic-list-after-title", FmsSaison);

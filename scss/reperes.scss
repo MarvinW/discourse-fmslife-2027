@@ -122,11 +122,22 @@ body:not(.fms-recit) #topic-title .fms-emblemes {
 
 /* Téléphone : la place va au titre */
 .mobile-view .d-header .extra-info-wrapper {
-  gap: 9px;
+  gap: 6px;
+  padding: 0 4px 0 0;
 
+  // La flèche garde sa surface sous le doigt, sans cadre
+  .fms-retour {
+    border-color: transparent;
+  }
+
+  .header-title {
+    gap: 0;
+  }
+
+  .topic-statuses,
   .fms-saison,
   .categories-wrapper,
-  .fms-emblemes .--drapeau:not(:only-child) {
+  .fms-emblemes {
     display: none;
   }
 }

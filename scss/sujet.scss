@@ -506,3 +506,57 @@ body.signup-page .signup-body p {
     filter: drop-shadow(0 0 1px rgb(15 23 24 / 0.75)) drop-shadow(0 2px 5px rgb(15 23 24 / 0.45));
   }
 }
+
+/* Retour aux sujets récents (components/fms-retour) */
+.fms-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--n-contour);
+  border-radius: 10px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  .d-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--tertiary);
+  }
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--tertiary);
+    background: var(--n-carte);
+    color: var(--primary);
+  }
+
+  &.--haut {
+    margin: 4px 0 14px;
+  }
+
+  &.--bas {
+    margin: 8px 0 24px;
+  }
+
+  /* Barre du haut : la flèche seule, le nom est lu par les lecteurs d'écran */
+  &.--entete {
+    flex: none;
+    justify-content: center;
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

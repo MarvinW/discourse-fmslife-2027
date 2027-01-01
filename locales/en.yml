@@ -65,6 +65,7 @@ en:
     appel_texte: "Get notified when the next episode is out."
     creer_compte: "Create an account"
   sujet:
+    retour: "Latest topics"
     messages:
       one: "post"
       other: "posts"

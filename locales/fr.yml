@@ -65,6 +65,7 @@ fr:
     appel_texte: "Un message quand le prochain épisode sort."
     creer_compte: "Créer un compte"
   sujet:
+    retour: "Sujets récents"
     messages:
       one: "message"
       other: "messages"
