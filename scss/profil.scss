@@ -418,6 +418,37 @@ body.fms-profil {
     font-weight: 600;
   }
 
+  /* Le titre comme dans les listes (fms-resume-titres.gjs) remplace celui de Discourse */
+  .top-sub-section li:has(> .fms-resume-titre) > a:not(.domain, .fms-resume-titre) {
+    display: none;
+  }
+
+  .fms-resume-titre {
+    .fms-emblemes {
+      margin-right: 7px;
+      vertical-align: -3px;
+    }
+
+    .fms-emblemes img {
+      height: 20px;
+      max-width: 30px;
+      object-fit: contain;
+    }
+
+    > span:has(+ .fms-etiquettes) {
+      margin-right: 10px;
+    }
+
+    .fms-etiquettes {
+      margin: 0;
+      vertical-align: 1px;
+    }
+
+    .fms-etiquettes > * {
+      font-size: 12.5px;
+    }
+  }
+
   .top-sub-section .topic-info {
     color: var(--n-doux);
     font-size: 14px;

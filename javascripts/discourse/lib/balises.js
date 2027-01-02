@@ -16,16 +16,18 @@ const MOTS = {
     guide: "Guide", aide: "Aide", aide_graph: "Aide", graph: "Graph", article_fm: "Article",
     logos: "Logos", update: "Update", udpate: "Update", itw_fm: "ITW", defi: "Défi",
     shortlist: "Shortlist", misc: "Misc", skin: "Skin", kits: "Kits", outils: "Outils",
-    feature: "Feature", player: "Player",
+    feature: "Feature", player: "Player", face: "Faces", kitsi: "Kits", kcc: "Contest", top: "Top",
+    gardien: "Gardien", central: "Central", lateral: "Latéral", milieu: "Milieu", num10: "Num 10",
+    ailier: "Ailiers", buteur: "Buteur",
   },
   rouge: {
     guide_fms: "Guide", guidestaff: "Guides", news: "News", aide_fms: "Aide", itw: "ITW",
     amazon: "Amazon", fmslifebadge: "FMSLife", concours: "Concours", new: "New", new1: "New",
-    outilstaff: "Outils", staff: "Staff", smileybadge: "Smiley",
+    outilstaff: "Outils", staff: "Staff", smileybadge: "Smiley", academiecla: "Académie",
   },
   vert: {
     tactic: "Tactic", aide_tactique: "Aide", article: "Article", article_tactic: "Article",
-    giveaway: "Giveaway", partner: "Partner",
+    giveaway: "Giveaway", partner: "Partner", academietac: "Académie", academiesto: "Académie",
   },
   orange: {
     commu: "Commu", aide_commu: "Aide", new_commu: "New", club: "Club", nation: "Nation", foot: "Foot",
@@ -35,7 +37,7 @@ const MOTS = {
     informatique: "Info", quizz: "Quizz", steam: "Steam", xbox: "Xbox", prono: "Prono",
     officiel: "Officiel", esport: "Esport", hockey: "Hockey", mpg: "MPG", nba: "NBA",
     team: "Team", interview: "Interview", tdf: "TDF", giro: "Giro", vuelta: "Vuelta",
-    tournoi: "Tournoi", wip: "WIP", grootbadge: "Groot",
+    tournoi: "Tournoi", wip: "WIP", grootbadge: "Groot", els: "ELS",
   },
   rose: { gallery: "Gallery", hof_graph: "HOF", vote: "Vote", creation: "Création" },
   jaune: { award: "Award", partie: "Partie", mercato: "Mercato" },
@@ -69,6 +71,14 @@ function lireBalise(nom) {
   const cle = nom.toLowerCase();
   if (BALISES.has(cle)) {
     return BALISES.get(cle);
+  }
+  // Épreuves de l'Académie : « epreuve3cla » (Classic, rouge), « epreuvefsto » (finale Story, vert)
+  const [, epreuve, section] = cle.match(/^epreuve([\df])(cla|sto)$/) ?? [];
+  if (epreuve) {
+    return {
+      texte: epreuve === "f" ? "Finale" : `Épreuve ${epreuve}`,
+      couleur: section === "cla" ? COULEURS.rouge : COULEURS.vert,
+    };
   }
   const [, version, suite] = cle.match(/^fm(\d\d)_?([a-z]*)$/) ?? [];
   if (!version) {

@@ -35,13 +35,13 @@ export default class FmsVignette extends Component {
   }
 
   get classe() {
-    return `fms-vignette${this.chargee ? " --image" : ""}${this.entiere ? " --entiere" : ""}`;
+    return `fms-trouve-vignette${this.chargee ? " --image" : ""}${this.entiere ? " --entiere" : ""}`;
   }
 
   <template>
     <span class={{this.classe}} style={{this.couleur}} aria-hidden="true" {{this.chercher @topic.id @largeur}}>
-      {{#if this.embleme}}<img class="fms-vignette__embleme" src={{this.embleme}} alt="" />{{else}}<i class="fms-marque"></i>{{/if}}
-      {{#if this.url}}<img class="fms-vignette__image" src={{this.url}} alt="" {{on "load" this.poser}} {{on "error" this.oublier}} />{{/if}}
+      {{#if this.embleme}}<img class="fms-trouve-vignette__embleme" src={{this.embleme}} alt="" />{{else}}<i class="fms-marque"></i>{{/if}}
+      {{#if this.url}}<img class="fms-trouve-vignette__image" src={{this.url}} alt="" {{on "load" this.poser}} {{on "error" this.oublier}} />{{/if}}
     </span>
   </template>
 }

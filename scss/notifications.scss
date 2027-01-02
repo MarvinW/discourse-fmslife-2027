@@ -256,7 +256,10 @@
     padding-bottom: 32px;
   }
 
+  /* Devant le lien : au survol, son fond cacherait la catégorie et la date */
   .fms-notif-bas {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-self: end;
     gap: 10px;

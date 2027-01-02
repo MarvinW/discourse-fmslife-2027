@@ -35,6 +35,7 @@ import FmsRechercheDepart from "../components/fms-recherche-depart";
 import FmsRechercheTitres from "../components/fms-recherche-titres";
 import FmsRechercheVide from "../components/fms-recherche-vide";
 import FmsRechercheZones from "../components/fms-recherche-zones";
+import FmsResumeTitres from "../components/fms-resume-titres";
 import FmsRetour from "../components/fms-retour";
 import FmsSaison from "../components/fms-saison";
 import FmsTitrePage from "../components/fms-titre-page";
@@ -163,6 +164,7 @@ export default apiInitializer((api) => {
   api.renderInOutlet("user-location-and-website", FmsProfilDepuis);
   api.renderInOutlet("user-profile-controls", FmsProfilModifier);
   api.renderInOutlet("above-user-summary-stats", FmsProfilResume);
+  api.renderInOutlet("below-user-summary-stats", FmsResumeTitres);
   api.renderInOutlet("before-composer-fields", FmsEditeurReponse);
   api.renderInOutlet("before-composer-controls", FmsEditeurBrouillon);
   api.renderInOutlet("composer-fields", FmsEditeurBalises);
